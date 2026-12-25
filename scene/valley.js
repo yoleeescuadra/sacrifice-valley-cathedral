@@ -1,5 +1,5 @@
 import * as THREE from './three.module.js';
-const options=new URLSearchParams(location.search),fil=options.get('lang')==='fil';
+const options=new URLSearchParams(location.search);
 const destinations=['cathedral','bridge','cross','steps','sanctuary','dome','angel','shrine','santiago'];
 const ASSETS={"concrete.jpg":"art/concrete.webp","earth.jpg":"art/earth.webp","grass.jpg":"art/grass.webp","iron.jpg":"art/iron.webp","marble.jpg":"art/marble.webp","road.jpg":"art/road.webp","roof.jpg":"art/roof.webp","sky.jpg":"art/sky.webp","stone.jpg":"art/stone.webp","wall.jpg":"art/wall.webp"},AMBIENCE=new Audio().canPlayType('audio/mp4; codecs="mp4a.40.2"')?'art/courtyard.m4a':'art/courtyard.wav';
 const lite=matchMedia('(pointer:coarse)').matches || innerWidth<=720 || (navigator.deviceMemory||8)<=4;
@@ -3903,57 +3903,9 @@ function makeFinish(){
  }
 }
 let finish=null;
-const hudWords={"Cathedral":"Katedral","Bridge":"Tulay","Hillside cross":"Krus sa burol","Aisle angel":"Anghel sa pasilyo","Side shrine":"Dambana sa gilid","Santiago":"Santiago","Courtyard":"Patyo","Sanctuary":"Santuwaryo","Above the dome":"Ibabaw ng simboryo","Cathedral dome":"Simboryo ng katedral","Approach road":"Daan papasok","Valley road":"Daan sa lambak","Side stage":"Entablado sa gilid","Village":"Nayon","Cathedral steps":"Hagdan ng katedral","Cathedral courtyard":"Patyo ng katedral","Walk":"Lakad","Fly":"Lipad","Tour":"Libot","Stop":"Itigil","On foot":"Naglalakad","Enable outdoor ambience":"Buksan ang tunog ng paligid","Mute outdoor ambience":"Patayin ang tunog ng paligid","Enter through the open gate to the right of the sign.":"Pumasok sa bukas na tarangkahan sa kanan ng karatula.","Walk through the open gate to the right of the sign.":"Dumaan sa bukas na tarangkahan sa kanan ng karatula.","The next gate to the right is open.":"Bukas ang kasunod na tarangkahan sa kanan.","Walking · Drag to look around":"Naglalakad · Mag-drag para lumingon","Walking · Swipe to look around":"Naglalakad · Mag-swipe para lumingon","Drone · Use Q and E to change altitude":"Drone · Q para bumaba, E para umangat","Drone · Use + and − to change altitude":"Drone · + para umangat, − para bumaba","Guided tour · Move or drag to take control":"Paglilibot · Gumalaw o mag-drag para ikaw ang kumontrol.","Open Views for close-ups of the statues.":"Buksan ang Tanawin para makita nang malapitan ang mga rebulto.","Sound could not start in this browser.":"Hindi gumana ang tunog sa browser na ito.","Full screen is unavailable in this window.":"Hindi magamit ang buong screen sa window na ito."};
-function hudText(text){return fil?(hudWords[text]??text):text}
-function setupVisitorHud(){
-    const byId=id=>document.getElementById(id);
-    const label=(node,en,ph)=>node.setAttribute('aria-label',fil?ph:en);
-    const tool=(id,en,ph,key)=>{
-      const e=byId(id);
-      if(!e)return;
-      label(e,en,ph);
-      e.title=(fil?ph:en)+(key?' ('+key+')':'');
-    };
-    document.documentElement.lang=fil?'fil':'en';
-    const touch=matchMedia('(pointer:coarse)').matches;
-    label(byId('world'),
-      touch?'Explore Sacrifice Valley Cathedral. Move with the left pad and swipe to look around.':
-      'Explore Sacrifice Valley Cathedral. Move with WASD or arrows. Drag or use IJKL to look around. F switches between walking and flying. Press ? for controls.',
-      touch?'Tuklasin ang Sacrifice Valley Cathedral. Gamitin ang bilog sa kaliwa para gumalaw. Mag-swipe para lumingon.':
-      'Tuklasin ang Sacrifice Valley Cathedral. Gumalaw gamit ang WASD o mga arrow key. Mag-drag o gamitin ang IJKL para lumingon. Pindutin ang F para maglakad o lumipad at ? para sa mga kontrol.');
-    tool('audio','Enable outdoor ambience','Buksan ang tunog ng paligid','M');
-    tool('help','Show controls','Ipakita ang mga kontrol','?');
-    tool('full','Full screen','Buong screen');
-    tool('places','Views · Choose a viewpoint','Tanawin · Pumili ng lugar','V');
-    label(byId('viewList'),'Choose a viewpoint','Pumili ng tanawin');
-    label(byId('manual').querySelector('.close'),'Close controls','Isara ang mga kontrol');
-    label(byId('pad'),'Drag to move','I-drag para gumalaw');
-    label(byId('lift').querySelector('[data-key="KeyE"]'),'Climb','Umangat');
-    label(byId('lift').querySelector('[data-key="KeyQ"]'),'Descend','Bumaba');
-    if(!fil)return;
-    document.querySelector('#identity .eyebrow').textContent='Hermosa  ·  Bataan, Pilipinas';
-    byId('places').lastChild.textContent='Tanawin';
-    byId('loc').textContent='Katedral';
-    const hints=byId('hint').querySelectorAll('span');
-    hints[0].lastChild.textContent=' Galaw';
-    hints[1].firstChild.textContent='Lumingon · I-drag o ';
-    hints[2].lastChild.textContent=' Taas';
-    hints[3].lastChild.textContent=' Bilisan';
-    byId('resetZoom').setAttribute('aria-label','Ibalik ang dating laki');
-    const manual=byId('manual');
-    manual.querySelector('h2').textContent='Tuklasin ang lambak';
-    manual.querySelector('p').textContent='Umakyat sa kurbadong hagdan. Dumaan sa bukas na asul na tarangkahan sa kanan ng pangunahing karatula.';
-    const keys=[
-      ['Gumalaw','WASD o mga arrow'],['Lumingon','Mag-drag o IJKL'],
-      ['Palakihin ang tanawin','I-double-click o + / −'],['Bilisan','Shift'],['Lumipad o maglakad','F'],['Bumaba o umangat','Q / E'],
-      ['Pumili ng tanawin','1 – 9'],['Paglilibot','Space'],['Itago ang mga kontrol','H'],
-      ['Tunog ng paligid','M'],['Unang tanawin','R']
-    ];
-    manual.querySelector('dl').innerHTML=keys.map(([action,key])=>'<dt>'+action+'</dt><dd>'+key+'</dd>').join('');
-    manual.querySelector('.mobilehelp').textContent='Gamitin ang bilog sa kaliwa para gumalaw. Mag-swipe para lumingon. Ilapit o ilayo ang dalawang daliri, o mag-tap nang dalawang beses para mag-zoom. Habang lumilipad, pindutin ang + para umangat o − para bumaba.';
-    manual.querySelector('.note').textContent='Batay ang modelong ito sa reel ng katedral at mga lumang larawan. Tantiya ang mga distansiya, ang daang nag-uugnay sa mga lugar at ang mga detalye sa loob. Ang hilaga ay ayon sa modelo.';
-  }
-setupVisitorHud();
+document.getElementById('world').setAttribute('aria-label',matchMedia('(pointer:coarse)').matches?
+ 'Explore Sacrifice Valley Cathedral. Move with the left pad and swipe to look around.':
+ 'Explore Sacrifice Valley Cathedral. Move with WASD or arrows. Drag or use IJKL to look around. Press F to walk or fly and ? for controls.');
 const views=[
  ['Cathedral',true, 8.2,11.4,47.6, 0,7.05,1],
  ['Bridge',false, 0,0,134, 0,-.33,102],
@@ -4001,17 +3953,16 @@ let touring=false,clock=0,tourTime=0,tipTimeout,stickX=0,stickY=0;
 function aim(v){let d=v.clone().sub(player.p);player.yaw=Math.atan2(-d.x,-d.z);player.pitch=Math.atan2(d.y,Math.hypot(d.x,d.z))}
 function note(s){
  if(matchMedia('(pointer:coarse)').matches)s=s.replace('Use Q and E','Use + and −').replace('Drag to look around','Swipe to look around');
- $('guide').textContent=hudText(s);$('guide').classList.add('show');clearTimeout(tipTimeout);
+ $('guide').textContent=s;$('guide').classList.add('show');clearTimeout(tipTimeout);
  tipTimeout=setTimeout(()=>$('guide').classList.remove('show'),3800)
 }
 function refresh(){
  const f=player.flying;
- $('mode').querySelector('span').textContent=hudText(f?'Walk':'Fly');
- $('mode').title=fil?'Maglakad o lumipad (F)':'Walk or fly (F)';
- $('mode').setAttribute('aria-label',fil?(f?'Lakad sa paligid':'Lipad sa ibabaw ng lambak'):(f?'Walk around the valley':'Fly over the valley'));
+ $('mode').querySelector('span').textContent=f?'Walk':'Fly';
+ $('mode').setAttribute('aria-label',f?'Walk around the valley':'Fly over the valley');
  $('mode').querySelector('use').setAttribute('href',f?'#walkIcon':'#droneIcon');
- $('tour').querySelector('span').textContent=hudText(touring?'Stop':'Tour');
- $('tour').title=(fil?(touring?'Itigil ang paglilibot':'Libot na may gabay'):(touring?'Stop guided tour':'Guided tour'))+' (Space)';
+ $('tour').querySelector('span').textContent=touring?'Stop':'Tour';
+ $('tour').title=(touring?'Stop guided tour':'Guided tour')+' (Space)';
  $('tour').setAttribute('aria-label',$('tour').title);$('tour').classList.toggle('on',touring);
  $('air').hidden=$('lift').hidden=!f;
 }
@@ -4036,7 +3987,7 @@ function jumpTo(i){
   if(canWalk(px,pz))player.p.set(px,ground(px,pz)+1.64,pz);
  }
  player.flying=fly;player.speed=0;aim(V(tx,ty,tz));refresh();
- if(i===3)note('Enter through the open gate to the right of the sign.');
+ if(i===3)note('Open gate on the right →');
 }
 function switchMode(){
  $('statues').hidden=true;
@@ -4056,12 +4007,12 @@ function switchMode(){
   player.pitch=.022;
   if(Math.abs(p.x)<25&&p.z>18&&p.z<56){
    aim(V(6.14,1.64+Math.min(3.22,(p.z-14.8)*.106),14.8));
-   note('Walk through the open gate to the right of the sign.')
-  }else note('Walking · Drag to look around')
+   note('Open gate on the right →')
+  }else note('Drag to look around')
  }else{
   player.flying=true;p.y=Math.max(p.y+6,flightFloor(p.x,p.z)+3);player.pitch=-.23;
   if(Math.hypot(p.x,p.z)<20){jumpTo(5)}
-  note('Drone · Use Q and E to change altitude')
+  note('Use Q and E to fly up or down')
  }
  refresh()
 }
@@ -4127,7 +4078,7 @@ function move(dt){
    if(canWalk(p.x,p.z+dz/n))p.z+=dz/n
   }
   const atDoor=p.z>=15.96&&p.z<=19.3&&Math.abs(p.x)<1.75;
-  if(atDoor&&!wasAtDoor)note('The next gate to the right is open.');
+  if(atDoor&&!wasAtDoor)note('Next gate →');
   wasAtDoor=atDoor;
   const g=ground(p.x,p.z);player.walkTime+=Math.hypot(dx,dz)*3.41;
   p.y=mix(p.y,g+1.64+(len&&!reduced?.026*Math.sin(player.walkTime):0),1-Math.exp(-dt*20));
@@ -4139,8 +4090,7 @@ function display(){
  camera.position.copy(p);camera.rotation.set(pitch,yaw,0,'YXZ');
  const r=Math.hypot(p.x,p.z);
  let loc=r<16&&p.y<7?'Sanctuary':r<20&&p.y>9?'Cathedral dome':p.z>126?'Approach road':p.z>=98?'Bridge':p.z>=74?'Hillside cross':p.z>56?'Valley road':p.x< -19&&p.x> -33&&p.z>8&&p.z<32?'Side stage':Math.abs(p.x)>34||p.z< -20?'Village':r<20?'Cathedral steps':'Cathedral courtyard';
- loc=hudText(loc);
- const alt=flying?'Drone · '+Math.round(p.y-ground(p.x,p.z))+' m':hudText('On foot');
+ const alt=flying?'Drone · '+Math.round(p.y-ground(p.x,p.z))+' m':'On foot';
  if($('loc').textContent!==loc)$('loc').textContent=loc;
  if($('alt').textContent!==alt)$('alt').textContent=alt;
  $('needle').style.transform='rotate('+yaw+'rad)';
@@ -4189,7 +4139,7 @@ function setupControls(){
  const speaker=$('audio');
  function syncAudio(){
   $('soundOn').style.display=enabled?'':'none';$('soundOff').style.display=enabled?'none':'';
-  $('audio').setAttribute('aria-pressed',String(enabled));const soundLabel=hudText(enabled?'Mute outdoor ambience':'Enable outdoor ambience');
+  $('audio').setAttribute('aria-pressed',String(enabled));const soundLabel=enabled?'Mute outdoor ambience':'Enable outdoor ambience';
   $('audio').setAttribute('aria-label',soundLabel);$('audio').title=soundLabel+' (M)';
  }
  function pauseBed(){
@@ -4230,7 +4180,7 @@ function setupControls(){
  addEventListener('pagehide',pauseBed);addEventListener('pageshow',e=>{if(e.persisted)listen()});
  const world=$('world');
  const statues=$('statues');
- statues.querySelector('span').textContent=fil?'Mga rebulto':'See statues';
+ statues.querySelector('span').textContent='See statues';
  statues.onclick=()=>{jumpTo(6);world.focus()};
  const hidePrompt=()=>{statues.hidden=true};
  for(const el of [world,$('pad'),$('mode'),$('tour'),$('places'),$('help')])el.addEventListener('pointerdown',hidePrompt);
@@ -4243,7 +4193,7 @@ function setupControls(){
   }
  };
  for(let i=0;i<views.length;i++){
-  const el=document.createElement('button');el.innerHTML='<b>0'+(i+1)+'</b>'+hudText(views[i][0])+'<small>'+hudText(views[i][1]?'Drone':'Walk')+'</small>';
+  const el=document.createElement('button');el.innerHTML='<b>0'+(i+1)+'</b>'+views[i][0]+'<small>'+(views[i][1]?'Drone':'Walk')+'</small>';
   el.dataset.view=destinations[i];
   el.onclick=()=>{jumpTo(i);world.focus()};$('viewList').appendChild(el)
  }

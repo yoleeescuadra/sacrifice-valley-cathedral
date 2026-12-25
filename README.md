@@ -1,6 +1,6 @@
 # Sacrifice Valley Cathedral
 
-[**Explore the cathedral**](https://yoleeescuadra.github.io/sacrifice-valley-cathedral/) · [Guided tour](https://yoleeescuadra.github.io/sacrifice-valley-cathedral/walk.html?tour=1) · [Filipino](https://yoleeescuadra.github.io/sacrifice-valley-cathedral/?lang=fil) · [Gallery](https://yoleeescuadra.github.io/sacrifice-valley-cathedral/#gallery)
+[**Explore the cathedral**](https://yoleeescuadra.github.io/sacrifice-valley-cathedral/) · [Guided tour](https://yoleeescuadra.github.io/sacrifice-valley-cathedral/walk.html?tour=1) · [Gallery](https://yoleeescuadra.github.io/sacrifice-valley-cathedral/#gallery)
 
 ![A view across the courtyard of Sacrifice Valley Cathedral](gallery/social.jpg)
 

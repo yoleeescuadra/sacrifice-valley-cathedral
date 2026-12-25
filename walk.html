@@ -4,14 +4,14 @@
  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
  <meta name="theme-color" content="#172724"><title>Sacrifice Valley Cathedral</title>
  <link rel="stylesheet" href="walk.css">
- <meta name="description" content="Walk through Sacrifice Valley Cathedral in Bataan, Philippines. Take a guided tour from the dome to the altar, or explore nine views of the cathedral and valley.">
+ <meta name="description" content="Explore Sacrifice Valley Cathedral in Bataan, Philippines, in 3D.">
 <link rel="canonical" href="https://yoleeescuadra.github.io/sacrifice-valley-cathedral/">
 <link rel="icon" href="cathedral.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sacrifice Valley">
 <meta property="og:title" content="Sacrifice Valley Cathedral · A 3D visit">
 <meta property="og:url" content="https://yoleeescuadra.github.io/sacrifice-valley-cathedral/">
-<meta property="og:description" content="Walk through Sacrifice Valley Cathedral in Bataan, Philippines. Take a guided tour from the dome to the altar, or explore nine views of the cathedral and valley.">
+<meta property="og:description" content="Explore Sacrifice Valley Cathedral in Bataan, Philippines, in 3D.">
 <meta property="og:image" content="https://yoleeescuadra.github.io/sacrifice-valley-cathedral/gallery/social.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -39,32 +39,30 @@
  </header>
  <div id="guide" role="status"></div>
  <div id="foot">
-  <div id="hint"><span><kbd>W A S D</kbd> Move</span><span>Look · Drag or <kbd>I J K L</kbd></span><span id="air"><kbd>Q E</kbd> Altitude</span><span><kbd>Shift</kbd> Faster</span></div>
+  <div id="hint"><span><kbd>W A S D</kbd> Move</span><span>Drag to look</span><span id="air"><kbd>Q E</kbd> Altitude</span><span><kbd>Shift</kbd> Faster</span></div>
   <div id="dock">
    <button id="mode" title="Walk or fly (F)"><svg><use href="#walkIcon"/></svg><span>Walk</span></button>
-   <button id="places" aria-controls="viewList" aria-expanded="false" title="Choose a viewpoint (V)"><svg><use href="#viewsIcon"/></svg>Views</button>
+   <button id="places" aria-controls="viewList" aria-label="Views" aria-expanded="false" title="Choose a viewpoint (V)"><svg><use href="#viewsIcon"/></svg>Views</button>
    <button id="tour" title="Guided tour (Space)"><svg><use href="#playIcon"/></svg><span>Tour</span></button>
   </div>
   <div id="telemetry"><div class="dial"><b>N</b><i id="needle"></i></div><div><strong id="loc">Cathedral</strong><small id="alt"></small></div></div>
  </div>
- <button id="statues" hidden><span></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button><div id="viewList" role="group" class="panel" hidden></div>
+ <button id="statues" hidden><span></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button><div id="viewList" role="group" aria-label="Choose a viewpoint" class="panel" hidden></div>
  <div id="manual" role="region" aria-labelledby="controlsTitle" class="panel" hidden>
   <button class="close" aria-label="Close controls">×</button>
-  <h2 id="controlsTitle">Explore the valley</h2>
-  <p>Walk up the curved steps and enter through the open blue gates to the right of the main sign.</p>
-  <dl><dt>Move</dt><dd>WASD or arrows</dd><dt>Look around</dt><dd>Drag or IJKL</dd>
+  <h2 id="controlsTitle">Controls</h2>
+<dl><dt>Move</dt><dd>WASD or arrows</dd><dt>Look around</dt><dd>Drag or IJKL</dd>
   <dt>Zoom</dt><dd>Double-click or + / −</dd><dt>Move faster</dt><dd>Shift</dd><dt>Fly or walk</dt><dd>F</dd>
   <dt>Descend / climb</dt><dd>Q / E</dd><dt>Change view</dt><dd>1 – 9</dd>
   <dt>Guided tour</dt><dd>Space</dd><dt>Hide controls</dt><dd>H</dd>
   <dt>Ambience</dt><dd>M</dd><dt>Reset view</dt><dd>R</dd></dl>
-  <p class="mobilehelp">Use the left pad to move and swipe to look around. Pinch or double-tap to zoom. In flight, + and − change your altitude.</p>
-  <p class="note">A visual reconstruction based on the Cathedral reel and historical photographs. Distances, the connecting road and interior details are approximate. North is relative to the model.</p>
- </div>
+  <p class="mobilehelp">Move with the pad. Swipe to look. Pinch or double-tap to zoom. Use + and − to fly higher or lower.</p>
+</div>
  <button id="resetZoom" aria-label="Reset zoom" hidden>1×</button>
- <div id="pad" role="group"><i></i></div><div id="lift"><button data-key="KeyE" aria-label="Climb">+</button><button data-key="KeyQ" aria-label="Descend">−</button></div>
+ <div id="pad" role="group" aria-label="Drag to move"><i></i></div><div id="lift"><button data-key="KeyE" aria-label="Climb">+</button><button data-key="KeyQ" aria-label="Descend">−</button></div>
  <div id="scrub"><i></i></div>
 </div>
-<div id="loading"><svg><use href="#mark"/></svg><h2>Sacrifice Valley Cathedral</h2><p id="loadText">Preparing the cathedral…</p><a id="leave" href="./#gallery">View the gallery</a></div>
+<div id="loading"><svg><use href="#mark"/></svg><h2>Sacrifice Valley Cathedral</h2><p id="loadText">Loading…</p><a id="leave" href="./#gallery">Gallery</a></div>
 <dialog id="send" aria-labelledby="cta">
  <section>
   <button id="dismiss" aria-label="Close">×</button><h2 id="cta">Share this visit</h2>
@@ -76,13 +74,11 @@
  </section>
 </dialog>
 <script>
-const ph=new URLSearchParams(location.search).get('lang')==='fil';
 const loading=document.getElementById('loading'),loadMsg=document.getElementById('loadText');
-if(ph)loadMsg.textContent='Inihahanda ang katedral…';
 function problem(){
  try{if(parent!==window&&parent.cathedralVisit?.frame.contentWindow===window){parent.cathedralVisit.sound.pause();parent.cathedralVisit.early?.remove()}}catch{}
  loading.inert=false;loading.classList.remove('done');
- loadMsg.textContent=ph?'Hindi makapagsimula ang 3D. Subukan sa browser na may WebGL 2 o tingnan ang mga larawan.':'3D could not start. Try a browser with WebGL 2 or browse the gallery below.';
+ loadMsg.textContent='3D requires WebGL 2. Try the gallery.';
 }
 addEventListener('error',problem);
 addEventListener('unhandledrejection',problem);

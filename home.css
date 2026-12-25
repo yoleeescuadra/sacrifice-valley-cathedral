@@ -37,7 +37,7 @@ h1 em{font-weight:400;color:var(--gold)}
 .browse{margin:auto;min-height:44px;width:max-content;color:#dae2d9;font-size:13px}
 .browse svg{width:17px}
 .browse:hover,#visit:hover,.line a:hover,footer a:hover{text-decoration:underline;text-underline-offset:4px}
-#gallery{max-width:1510px;margin:auto;padding:clamp(28px,5vw,80px) 5vw 20px}
+#gallery{min-height:100svh;max-width:1510px;margin:auto;padding:clamp(28px,5vw,80px) 5vw 20px}
 .line{gap:12px}
 .line a,footer a{flex-shrink:0;min-height:44px}
 h2{font-size:clamp(30px,4vw,56px);text-wrap:balance}
@@ -58,7 +58,7 @@ footer{margin-top:32px;border-top:1px solid var(--edge);padding:22px 0;gap:4%;fo
 footer p{max-width:80ch}
 @media(min-aspect-ratio:2/1){picture{height:94%}picture img{object-position:50% 71%}.hero:before{background:linear-gradient(#0d21359f,transparent 23%,transparent 43%,#102120eb 85%,#102120 94%)}}
 @media(max-aspect-ratio:3/4){picture{height:100%}picture img{object-position:center 60%}.hero:before{background:linear-gradient(#091e34a6,transparent 25%,transparent 51%,#10212068 61%,#102120f0 86%,#102120)}}
-@media(max-width:860px){.album{grid-template-columns:1fr;gap:12px}.album article{min-height:200px}h3{margin:0 0 6px}#visit{margin-top:7px}.album p{font-size:15px}#strip{gap:4px}#strip button{padding:2px}.intro{padding-bottom:max(24px,env(safe-area-inset-bottom))}}
+@media(max-width:860px){.album{grid-template-columns:1fr;gap:12px}.album article{display:grid;grid-template-columns:1fr auto;align-items:center}.album article .line{grid-column:1/-1}h3{margin:0;font-size:clamp(23px,6vw,34px)}#visit{margin:0;gap:6px}#strip{gap:4px}#strip button{padding:2px}.intro{padding-bottom:max(24px,env(safe-area-inset-bottom))}}
 @media(max-width:610px){
  header{padding: max(20px,env(safe-area-inset-top)) 16px 12px}
  .brand{font-size:21px;gap:7px}.brand span{font-size:8px;letter-spacing:1.2px}.brand svg{height:40px;width:32px}
