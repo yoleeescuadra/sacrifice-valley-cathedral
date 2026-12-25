@@ -19,9 +19,9 @@
 <meta property="og:image:alt" content="Sacrifice Valley Cathedral in the wooded hills of Bataan, rendered in 3D">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://yoleeescuadra.github.io/sacrifice-valley-cathedral/gallery/social.jpg">
-<link rel="stylesheet" href="home.css?v=25bbaf5a0cf4">
+<link rel="stylesheet" href="home.css?v=113b389aae92">
 <script defer src="share.js?v=bf5b11bd4a18"></script>
-<script defer src="home.js?v=6dc59da4c8e1"></script>
+<script defer src="home.js?v=ae15fe4643da"></script>
 </head>
 <body>
 <svg style="display:none" aria-hidden="true"><defs>
@@ -37,15 +37,26 @@
 <main>
  <section class="hero" id="home" aria-labelledby="title">
   <picture>
+    <source type="image/avif" media="(max-aspect-ratio: 3/4)" srcset="gallery/entry-tall.avif">
+    <source type="image/avif" media="(max-width: 1100px), (pointer: coarse)" srcset="gallery/entry.avif">
     <source media="(max-aspect-ratio: 3/4)" srcset="gallery/entry-tall.webp">
     <source media="(max-width: 1100px), (pointer: coarse)" srcset="gallery/entry.webp">
     <img fetchpriority="high" alt="The round cathedral and its bell tower against the wooded hills of Bataan." src="gallery/cover.webp">
   </picture>
   <script>
    if(!location.hash&&!document.hidden&&matchMedia('(pointer: coarse), (max-width: 720px)').matches&&!navigator.connection?.saveData){
-    const warm=document.createElement('link');
-    warm.rel='modulepreload';warm.href='scene/valley.js?v=428d9a5fdd64';warm.fetchPriority='low';
-    document.head.append(warm)
+    const cover=document.querySelector('picture img');
+    const prepare=()=>{
+     if(document.hidden||location.hash||document.documentElement.classList.contains('visiting'))return;
+     const warm=document.createElement('link');
+     warm.rel='modulepreload';warm.href='scene/valley.js?v=31229c152dd0';warm.fetchPriority='low';
+     document.head.append(warm)
+    };
+    // Let the first screen get its image and controls ahead of the tour.
+    const link=navigator.connection;
+    if(!cover.complete&&((link?.downlink>0&&link.downlink<.8)||/2g/.test(link?.effectiveType)))
+     cover.addEventListener('load',prepare,{once:true});
+    else document.addEventListener('DOMContentLoaded',()=>requestAnimationFrame(prepare),{once:true})
    }
   </script>
   <header>

@@ -4,19 +4,16 @@ function compactVisit(){
    !!connection?.saveData || /^(slow-2g|2g|3g)$/.test(connection?.effectiveType) ||
    (connection?.downlink>0&&connection.downlink<2.5)
 }
-// An MP3 prefix gives the music a head start without competing for all of the
-// scene's download time. Keep the browser's standard audio element and controls.
-let loadedTrack;
+// Claim playback on the visitor's own tap. Keep the network available to
+// the 3D view until it has painted, then stream the original mobile file.
 function startMusic(host,url){
  const el=host.sound;
  el.dataset.track=url;
- if(loadedTrack){
-  const cached=URL.createObjectURL(loadedTrack);
-  host.cancelMusic=()=>URL.revokeObjectURL(cached);
-  el.src=cached;
+ if(!window.MediaSource?.isTypeSupported?.('audio/mpeg')){
+  // setupControls opens the native music stream once the scene is built.
+  // A browser that requires a new gesture can resume on the first interaction.
   return
  }
- if(!window.MediaSource?.isTypeSupported?.('audio/mpeg')){el.src=url;return}
  const controller=new AbortController(),signal=controller.signal;
  const source=new MediaSource(),objectUrl=URL.createObjectURL(source);
  const cancel=()=>{controller.abort();URL.revokeObjectURL(objectUrl)};
@@ -35,45 +32,25 @@ function startMusic(host,url){
    const audio=source.addSourceBuffer('audio/mpeg');
    function append(data){
     return new Promise((resolve,reject)=>{
-     audio.onupdateend=resolve;
-     audio.onerror=reject;
+     audio.onupdateend=resolve;audio.onerror=reject;
      audio.appendBuffer(data)
     })
    }
-   const get=range=>fetch(url,{headers:{Range:'bytes='+range},signal});
-   const r=await get('0-48716');
-   if(!r.ok)throw Error('Intro unavailable');
-   const head=await r.arrayBuffer();
-   const parts=[head];
-   await append(head);
-   if(r.status===206){
-    // At 64 kbps this first part contains six seconds. Leave time to
-    // fetch the remainder even if the visitor is on a poor connection.
-    await new Promise(resolve=>setTimeout(resolve,Math.min(2250,2200*(navigator.connection?.downlink||1))));
-    if(signal.aborted)return;
-    const rest=await get(head.byteLength+'-');
-    if(!rest.ok)throw Error('Stream interrupted');
-    if(rest.status===206&&rest.body?.getReader){
-     // Give the player usable frames as they arrive, including below 1 Mbps.
-     const reader=rest.body.getReader();
-     let count=0;
-     while(!signal.aborted){
-      const {value,done}=await reader.read();
-      if(done)break;
-      parts.push(value);count+=value.byteLength;
-      await append(value)
-     }
-     const bytes=Number(rest.headers.get('Content-Length'));
-     if(bytes&&count!==bytes)throw Error('Incomplete music')
-    }else{
-     const tail=await rest.arrayBuffer();
-     parts.push(rest.status===206?tail:tail.slice(head.byteLength));
-     await append(parts[1])
-    }
-   }
+   await host.painted;
    if(signal.aborted)return;
-   source.endOfStream();
-   loadedTrack=new Blob(parts,{type:'audio/mpeg'})
+   if(el.paused)await new Promise(resolve=>el.addEventListener('play',resolve,{once:true,signal}));
+   if(signal.aborted)return;
+   const response=await fetch(url,{signal});
+   if(!response.ok)throw Error('Music unavailable');
+   if(response.body?.getReader){
+    const reader=response.body.getReader();
+    while(!signal.aborted){
+     const {value,done}=await reader.read();
+     if(done)break;
+     await append(value)
+    }
+   }else await append(await response.arrayBuffer());
+   if(!signal.aborted)source.endOfStream()
   }catch{fallback()}
  },{once:true,signal});
  el.src=objectUrl
@@ -148,9 +125,20 @@ function startMusic(host,url){
   const label=()=>{early.textContent=visit.mute?'Unmute':'Mute'};
   const play=()=>{
    if(!sound.src){if(compactVisit())startMusic(visit,'art/quiet-mobile.mp3');else sound.src='art/a-quiet-prayer.mp3'}
-   sound.play().catch(()=>{});
+   if(sound.src)sound.play().catch(()=>{});
   };
-  visit=window.cathedralVisit={frame,sound,mute,early,leave:gallery=>{showAlbum=gallery;history.back()}};
+  const painted=new Promise(resolve=>{
+   frame.addEventListener('load',()=>{
+    const body=frame.contentDocument?.body;
+    if(!body)return;
+    if(body.dataset.ready){resolve();return}
+    const observer=new MutationObserver(()=>{
+     if(body.dataset.ready){observer.disconnect();resolve()}
+    });
+    observer.observe(body,{attributes:true,attributeFilter:['data-ready']})
+   })
+  });
+  visit=window.cathedralVisit={frame,sound,mute,early,painted,leave:gallery=>{showAlbum=gallery;history.back()}};
   early.onclick=()=>{
    visit.mute=!visit.mute;
    try{localStorage.setItem('valley.muted',visit.mute?'1':'0')}catch{}

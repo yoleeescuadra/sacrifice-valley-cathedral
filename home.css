@@ -1,6 +1,10 @@
 :root{--cover:url('gallery/cover.webp')}
 @media(max-width:1100px),(pointer:coarse){:root{--cover:url('gallery/entry.webp')}}
 @media(max-aspect-ratio:3/4){:root{--cover:url('gallery/entry-tall.webp')}}
+@supports(background-image:image-set(url('x') type('image/avif'))){
+ @media(max-width:1100px),(pointer:coarse){:root{--cover:image-set(url('gallery/entry.avif') type('image/avif'),url('gallery/entry.webp') type('image/webp'))}}
+ @media(max-aspect-ratio:3/4){:root{--cover:image-set(url('gallery/entry-tall.avif') type('image/avif'),url('gallery/entry-tall.webp') type('image/webp'))}}
+}
 *{box-sizing:border-box}
 .visiting,.visiting body{overflow:hidden;overscroll-behavior:none}
 #loadingSound{position:fixed;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));z-index:11;background:#102828e6;color:white}
