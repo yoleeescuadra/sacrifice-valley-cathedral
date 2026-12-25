@@ -12,15 +12,18 @@ On touchscreens, use the pad on the left to move, swipe to turn and use + or −
 | --- | --- |
 | WASD or arrows | Move |
 | Drag or IJKL | Look around |
+| Double-click or + and − | Zoom |
 | F, then Q or E in flight | Switch between walking and flight, descend or climb |
 | Space | Start or stop the tour when the scene has focus |
-| 1–6 | Select a viewpoint |
+| 1–9 | Select a viewpoint |
 | M, H, R | Sound, hide controls, return to the cathedral |
 | ? or Esc | Show help or close a panel |
 
 The 3D scene requires WebGL 2. The gallery works without 3D support. All resources are served from this repository. To run locally, serve the repository root with a static HTTP server.
 
 ## Reconstruction
+
+On a phone, pinch or double-tap to study a face or the folds of a robe. The 1× control resets the zoom. Views 7–9 take you to an aisle angel, the side shrine and Santiago. The figures are individually modeled interpretations of the painted statues in Judgefloro’s April 2016 photographs. Facial features, inscriptions, the objects in some hands and exact positions are estimates where the photographs are unclear.
 
 Exterior footage informed the model. The [historical photographs on Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Church_of_the_Most_Holy_Trinity_and_Nature%27s_Basilica_(Sacrifice_Valley,_Dinalupihan,_Bataan)) informed the gates, tower and interior. The geometry is modeled by eye. Dimensions, interior furnishings, terrain and the connecting road are estimates. The houses, bell tower and altar platform are scenery. The gallery shows renders of this reconstruction.
 

@@ -44,7 +44,7 @@ h2{font-size:clamp(30px,4vw,56px);text-wrap:balance}
 h3{font-size:clamp(28px,3.45vw,50px);margin:1.5vw 0 14px}
 p{color:#d1dcd5}
 #visit{min-height:44px;justify-content:flex-start;color:var(--gold);margin-top:18px;gap:12px}
-#strip{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+#strip{display:grid;grid-template-columns:repeat(9,1fr);gap:12px}
 #strip button{border:1px solid transparent;border-radius:8px;padding:3px;overflow:hidden;background:none;min-height:0}
 #strip img{width:100%;height:auto;border-radius:5px;aspect-ratio:16/9;object-fit:cover;opacity:.68}
 #strip button[aria-current=true]{border-color:var(--gold)}
