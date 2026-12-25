@@ -4,7 +4,7 @@
 
 [**Nature’s Basilica and the mausoleum of Sta. Maria Virginia**](https://yoleeescuadra.github.io/sacrifice-valley-cathedral/natures-basilica.html)
 
-The Basilica link starts a guided walk past the shrines to the mausoleum. Follow the signs downhill to return to the cathedral. From the cathedral courtyard, take the path past the right side of the church. **Share** opens the link and QR code for your current location. Direct visits may need a tap before music starts.
+The Basilica link starts a guided walk past the shrines to the mausoleum. On foot, follow the arrow and green signs or tap the destination to walk there automatically. Tap again or move to stop. Distances follow the path in the 3D world. **Share** opens the link and QR code for your current location. Direct visits may need a tap before music starts.
 
 ![A view across the courtyard of Sacrifice Valley Cathedral](gallery/social.jpg)
 
