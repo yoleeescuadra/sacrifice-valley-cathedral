@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="Sacrifice Valley Cathedral in the wooded hills of Bataan, rendered in 3D">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://yoleeescuadra.github.io/sacrifice-valley-cathedral/gallery/social.jpg">
-<link rel="stylesheet" href="home.css?v=113b389aae92">
+<link rel="stylesheet" href="home.css?v=2037376721c6">
 <script defer src="share.js?v=ed55f1f7e40f"></script>
 <script defer src="home.js?v=ea76a117011c"></script>
 </head>
@@ -31,7 +31,7 @@
  <symbol id="stopIcon" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" stroke="none" fill="currentColor"/></symbol>
  <symbol id="playIcon" viewBox="0 0 24 24"><path d="M6 4v16l14-8z"/></symbol>
  <symbol id="expandIcon" viewBox="0 0 24 24"><path d="M9 3H3v6m18 0V3h-6M3 15v6h6m6 0h6v-6"/></symbol>
-<symbol id="shareIcon" viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></symbol>
+<symbol id="shareIcon" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M22 10.5a1 1 0 0 1 0 1.6l-8.1 6.7a1 1 0 0 1-1.65-.78v-3.3c-4.48.1-7.41 1.75-9.78 4.95-.36.49-1.13.19-1.06-.43C2.1 12.26 5.48 8.1 12.25 7.62v-3.4a1 1 0 0 1 1.65-.76Z"/></symbol>
 <symbol id="gridIcon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
 <symbol id="downIcon" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol></defs></svg>
 <main>
@@ -49,7 +49,7 @@
     const prepare=()=>{
      if(document.hidden||location.hash||document.documentElement.classList.contains('visiting'))return;
      const warm=document.createElement('link');
-     warm.rel='modulepreload';warm.href='scene/valley.js?v=8769111a7c56';warm.fetchPriority='low';
+     warm.rel='modulepreload';warm.href='scene/valley.js?v=0e539c7b9b97';warm.fetchPriority='low';
      document.head.append(warm)
     };
     // Let the first screen get its image and controls ahead of the tour.
@@ -62,7 +62,7 @@
   <header>
     <div class="brand"><svg aria-hidden="true"><use href="#mark"/></svg><div>Hermosa<span>Bataan, Philippines</span></div></div>
     <nav>
-      <button id="share"><svg aria-hidden="true"><use href="#shareIcon"/></svg><span>Share</span></button>
+      <button id="share" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#shareIcon"/></svg><span>Share</span></button>
     </nav>
   </header>
   <div class="intro">
