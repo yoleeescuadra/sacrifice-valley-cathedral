@@ -25,6 +25,8 @@ The 3D scene requires WebGL 2. The gallery works without 3D support. All resourc
 
 On a phone, pinch or double-tap to study a face or the folds of a robe. The 1× control resets the zoom. Choose **See statues** in the sanctuary to visit the aisle angel. The figures are individually modeled interpretations of the painted statues in Judgefloro’s April 2016 photographs. Facial features, inscriptions, the objects in some hands and exact positions are estimates where the photographs are unclear.
 
+The figure of God the Father above the dove follows Judgefloro’s [closer photograph](https://commons.wikimedia.org/wiki/File:01088jfHighway_Churches_Olongapo_Hermosa_Dinalupihan_Bataan_Landmarksfvf_06.JPG) and [wider view of the altar](https://commons.wikimedia.org/wiki/File:01088jfHighway_Churches_Olongapo_Hermosa_Dinalupihan_Bataan_Landmarksfvf_03.JPG). The photographs show the placement, raised arms and broad sleeves. The face, fingers and individual folds are artistic interpretations.
+
 Exterior footage informed the model. The [historical photographs on Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Church_of_the_Most_Holy_Trinity_and_Nature%27s_Basilica_(Sacrifice_Valley,_Dinalupihan,_Bataan)) informed the gates, tower and interior. The geometry is modeled by eye. Dimensions, interior furnishings, terrain and the connecting road are estimates. The houses, bell tower and altar platform are scenery. The gallery shows renders of this reconstruction.
 
 ## Credits

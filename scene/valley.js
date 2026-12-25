@@ -235,7 +235,7 @@ function carved(parent,o,draw){
  animate(()=>{
   if(!pivot){
    g.updateWorldMatrix(true,false);centre.copy(near.geometry.boundingSphere.center).applyMatrix4(g.matrixWorld);
-   range=clamp(g.matrixWorld.getMaxScaleOnAxis()*4.75,3.8,13);
+   range=o.detailRange??clamp(g.matrixWorld.getMaxScaleOnAxis()*4.75,3.8,13);
    pivot=true;
   }
   const d=camera.position.distanceToSquared(centre);
@@ -253,9 +253,9 @@ function portrait(b,o){
  const mid=shade(hair,1.38),brow=shade(hair,.62),iris=o.iris||0x38231b,mouth=o.lips||(soft?0xc56767:shade(skin,.37));
  // Sculpt a vertical section through brow, inset eyes, cheekbones and chin.
  const profile=[[-.071,.009,.013,.028],[-.066,.022,.026,.019],[-.055,soft?.028:.034,.038,.011],[-.041,soft?.037:.041,.045,.006],[-.023,.049,.05,.002],[-.013,.051,.052,0],[-.004,.052,.05,0],[.007,.052,.054,0],[.021,.051,.055,-.001],[.042,.049,.053,-.004],[.056,.039,.045,-.005],[.066,.022,.026,-.006],[.069,.001,.001,-.006]];
- const rows=detail?profile:profile.filter((r,i)=>[0,3,5,8,10,12].includes(i));
+ const rows=profile;
  const fw=(soft?1.015:elder?.957:1)*(o.faceWidth||1);
- if(!detail){
+ if(!detail&&!o.keepProfile){
   oval(skin,0,0,.004,.053*fw,.071,.054);
   if(style!=='shaved'){
    if(!elder)oval(hair,0,.036,-.006,.059*fw,.041,.063);
@@ -272,7 +272,7 @@ function portrait(b,o){
  };
  // Concentrate vertices around the bridge of the nose. The cheeks, brow,
  // nose and chin belong to the same continuous painted surface.
- sheet(skin,48,32,(u,v,i,j)=>{
+ sheet(skin,detail?48:14,detail?32:12,(u,v,i,j)=>{
   const l=v*(rows.length-1),y=interpolate(l,0),w=interpolate(l,1),d=interpolate(l,2),z=interpolate(l,3);
   const theta=2*u-1,a=theta*(1.08+2.06159265*theta*theta);
   const s=Math.sin(a),c=Math.cos(a),f=Math.max(0,c),x=Math.abs(s*w);
@@ -313,6 +313,13 @@ function portrait(b,o){
   }
   oval(soft?0xe38d85:shade(skin,.65),0,-.044,.0515,.009,.00245,.0035,0,12,5);
   strand(shade(mouth,.65),[[-.012,-.041,.05,.0003],[0,-.042,.055,.00061],[.012,-.041,.05,.0003]],5);
+ }else{
+  // A reduced face keeps the altar silhouette from the nave and the gallery.
+  for(const s of [-1,1]){
+   oval(iris,s*.019,-.004,.05,.007,.0036,.003);
+   oval(brow,s*.021,.008,.05,.013,.002,.003,-.15*s);
+  }
+  oval(mouth,0,-.042,.054,.01,.0028,.002);
  }
  // Hairline recedes at the temples. Individual swept locks overlap the cap.
  if(style!=='shaved'){
@@ -499,6 +506,142 @@ function sculpt(parent,o={}){
   head.setPosition(0,.924,.004);
   b.transform(head);portrait(b,o)
  })
+}
+
+// The upper figure is a wall-mounted half-length carving, not a standing
+// figure. Proportions relative to the crossbar in photos 1088-03 and 1088-06.
+function sculptFather(altar){
+ const robe=0xfffbec,fold=0xeee9dc,edge=0xfff8e8,skin=0xc79776;
+ const father=carved(altar,{y:6.158,z:.139,detailRange:9.5},b=>{
+  const {sheet,strand,oval,detail}=b;
+  const rings=[
+   [-.006,.024,.045,-.027],[.008,.095,.101,-.018],[.033,.172,.131,-.014],
+   [.077,.213,.153,-.01],[.158,.268,.164,0],[.247,.295,.166,-.002],
+   [.311,.312,.161,-.002],[.367,.308,.155,-.004],[.423,.272,.136,-.007],
+   [.462,.179,.111,-.003],[.477,.095,.086,.001],[.477,.058,.06,.004]
+  ];
+  // Curved folds gather at the base. The upper folds tuck under the mantle.
+  sheet(robe,detail?72:30,rings.length-1,(u,v,i,j)=>{
+   const [y,xr,zr,off]=rings[j],a=u*TAU,c=Math.cos(a),s=Math.sin(a);
+   const wave=Math.sin(11*a-7*y+.64*Math.sin(3*a))+.45*Math.cos(18*a+7*y);
+   const drape=.018*Math.sin(4*y)*(1-.66*v);
+   return [xr*s*(1+.024*wave),y+drape*Math.cos(4*a),off+zr*c*(1+.065*wave),.83+.139*wave]
+  });
+  // Wide draped sleeves. Each bell has a turned edge and shaded inner lining.
+  for(const s of [-1,1]){
+   const rise=s*.007;
+   // x, y, depth, vertical and front radii, rotation into the lifted forearm
+   const sections=[
+    [.158,.345,-.018,.095,.101,-.06],[.217,.344,-.005,.115,.125,-.03],
+    [.282,.335,.009,.127,.126,.04],[.349,.337,.036,.119,.124,.20],
+    [.391,.348,.06,.126,.125,.50],[.421,.369,.092,.136,.126,.73],
+    [.452,.405,.132,.133,.127,.93],[.47,.435,.155,.133,.126,1.08],
+    [.473,.448,.161,.139,.13,1.13],[.473,.452,.164,.13,.12,1.14],
+    [.464,.432,.15,.115,.107,1.13],[.45,.405,.113,.079,.075,1.103],
+    [.433,.387,.1,.015,.02,1]
+   ];
+   const sleeve=(u,j)=>{
+    const [x,y,z,r,d,p]=sections[j],a=TAU*u;
+    const ripple=Math.cos(7*a-.24*j+s*.34)+.38*Math.sin(11*a+.24*j);
+    const rr=(1+.098*ripple)*r,vertical=rr*Math.cos(a);
+    return [s*(x-Math.sin(p)*vertical),y+rise+.022*Math.min(1,j/8)+Math.cos(p-.18)*vertical-.051*(1-Math.cos(a))*.5-.027*Math.sin(a+1.1)*Math.min(1,j/7),
+      z+d*Math.sin(a)*(1+.094*ripple)-.24*vertical,(j>9?.34:.81)+.161*ripple];
+   };
+   sheet(robe,detail?42:16,12,(u,v,i,j)=>sleeve(u,j));
+   if(detail)sheet(edge,42,2,(u,v,i,j)=>{
+    const p=sleeve(u,j+6);p[0]+=.001*s;p[2]+=.002;return p
+   });
+   // A blessing directed into the nave. The forearms rise diagonally.
+   // Palm normals tilt down. Index and middle fingers extend together
+   // while the two smaller fingers curve into the open hand.
+   const axis=V(s*(.568+.06*s),.593-.054*s,.601).normalize();
+   const across=V().crossVectors(axis,V(-.18*s,-.78,.73)).normalize();
+   const normal=V().crossVectors(across,axis).normalize();
+   const hand=new T.Matrix4().makeBasis(across,axis,normal);
+   hand.setPosition(.526*s,.518+rise,.185);b.transform(hand);
+   strand(skin,[[-.023*s,-.157,-.01,.051],[-.009*s,-.102,-.012,.043],
+    [0,-.065,-.009,.031],[0,-.035,-.004,.03],[0,.001,0,.033]],detail?12:7);
+   oval(skin,0,.004,0,.044,.056,.021,0,detail?16:7,detail?10:5);
+   oval(skin,-s*.02,-.003,.011,.018,.032,.014,s*.34,9,6);
+   for(let k=0;k<2;k++){
+    const x=s*(k-1.5)*.0198,l=k?.116:.119,r=k?.0107:.0113;
+    strand(skin,[[x,.022,.001,r*1.11],[x,.051,.001,r],[x,.079,.002+k*.003,r*.94],
+      [x*.96,l-.017,.004+.009*k,r*.85],[x*.86,l-.004,.009+.015*k,r*.65],[x*.82,l,.012+.016*k,r*.21]],9)
+   }
+   if(detail){
+    for(let k=0;k<2;k++){
+     const x=s*(.011+k*.019),l=.078-k*.01,r=.0104-.001*k;
+     strand(skin,[[x,.021,0,r*1.13],[x,.048,.005,r],
+      [x,l,.02,r*.93],[x*.93,l-.008,.042,r*.82],
+      [x*.76,l-.023,.048,r*.72],[x*.61,l-.034,.046,r*.46],[x*.6,l-.037,.044,r*.2]],8);
+    }
+    strand(skin,[[-s*.021,-.011,.008,.017],[-s*.041,.008,.019,.016],
+     [-s*.046,.026,.035,.013],[-s*.029,.043,.047,.011],[-s*.008,.05,.052,.008],[-s*.003,.051,.052,.003]],9);
+   }else{
+    oval(skin,s*.019,.044,.014,.022,.032,.023,0,6,4);
+    oval(skin,-s*.037,.019,.027,.014,.035,.014,.18*s)
+   }
+   b.transform(null);
+  }
+  // A single continuous cloth crosses the chest and gathers at either shoulder.
+  const shawl=(u,t)=>{
+   const x=2*t-1,h=x*x,flute=Math.sin(14.3*u+2.1*h+.5*x)+.35*Math.cos(22*u-2*t);
+   return [x*(.299-.112*u),mix(.163+.111*u,.406+.043*u,h)+.004*flute,
+     .19+.021*u-.17*h+.014*flute,.78+.148*flute]
+  };
+  sheet(fold,detail?28:10,detail?40:14,shawl,false);
+  if(detail)sheet(edge,2,40,(u,v)=>{
+   const p=shawl(.062*u,v);p[2]+=.002;return p
+  },false);
+  // A cowl surrounds the neck, with folds continuing down from the collar.
+  sheet(fold,detail?44:16,detail?18:7,(u,t)=>{
+   const a=u*TAU,h=Math.cos(a),f=Math.max(h,0),k=Math.sin(Math.PI*t);
+   const fold=Math.sin(17*t+3*h)+.37*Math.sin(6*a+7*t);
+   const r=mix(.223,.088,t)+.012*fold;
+   const y=mix(.394,.49,t)-f*f*(.148-.092*t)+.0069*fold;
+   return [r*Math.sin(a),y,(r*.63+.012*k)*h+.071+.007*fold,.77+.16*fold]
+  });
+  oval(skin,0,.484,.008,.073,.11,.072);
+  // The gaze is inclined towards the nave. Face and beard are interpreted
+  // from the indistinct upper silhouette, with no added crown or halo.
+  const head=new T.Matrix4().makeRotationX(.308);
+  head.scale(V(2.01,2.08,2.04));head.setPosition(0,.628,.054);
+  b.transform(head);
+  portrait(b,{skin,keepProfile:true,hair:0xbfb8a6,hairStyle:'long',beard:'long',faceWidth:1.028,iris:0x4b392e,lips:0x784334});
+  // Waves at the temples and tapered locks follow the two sides of the beard.
+  if(detail)for(const s of [-1,1]){
+   for(let j=0;j<5;j++){
+    const n=j*.007,t=s*(.031+j*.004);
+    strand(j%2?0xc6c2b6:0xe4dfcf,[
+     [s*.047,.041,.036-n,.002],[s*(.054+n*.24),.022,.033-n,.008],
+     [s*(.061+n*.29),-.003,.017-n,.009],[s*(.057+n*.47),-.041,.023-n,.011],
+     [s*(.068+n*.37),-.066,.016-n,.008],[s*(.059+n*.41),-.092,.027-n,.006],
+     [s*(.075+n*.19),-.108,.029-n,.001]
+    ],7);
+    strand(j%2?0xe3dece:0xd6d0bc,[
+     [t,-.018,.031-n*.54,.0012],[t*.86,-.043,.049-n*.66,.0065],
+     [t*.67,-.061,.056-n*.61,.007],[t*.77,-.075,.059-n*.61,.006],
+     [t*.55,-.091,.061-n*.5,.0062],[t*.62,-.113+j*.004,.056-n*.45,.0036],
+     [t*.34,-.139+j*.006,.047-n*.51,.0008]
+    ],7);
+   }
+  }
+  b.transform(null);
+ });
+ father.scale.set(.963,.9,.878);
+ father.name='God the Father';
+ // Preserve the upward glow on the lower drapery without an extra real-time
+ // light source on phones. The light falls off before the face and hands.
+ for(const mesh of father.children){
+  const {position:p,color:c}=mesh.geometry.attributes;
+  for(let i=0;i<p.count;i++){
+   const x=p.getX(i),y=p.getY(i),z=p.getZ(i);
+   const wash=1.41*Math.exp(-9*x*x-14*(y-.015)**2)*smooth(-.07,.1,z);
+   const exposure=.95+wash-.095*smooth(.46,.79,y);
+   c.setXYZ(i,c.getX(i)*exposure,c.getY(i)*exposure,c.getZ(i)*(exposure+.022));
+  }
+ }
+ return father;
 }
 function lightValley(){
  const sky=new T.Mesh(new T.SphereGeometry(1470,lite?48:72,lite?28:42),new T.MeshBasicMaterial({map:maps.sky,side:T.BackSide,fog:false,toneMapped:false,depthWrite:false}));
@@ -3268,7 +3411,16 @@ function makeInterior(ctx){
     add(altar,new T.ExtrudeGeometry(face,{depth:.209,bevelEnabled:false}),ivory,0,0,-.069);
     const arch=new T.CubicBezierCurve3(vec(-3.42,6.12,.14),vec(-2.85,7.35,.14),vec(2.85,7.35,.14),vec(3.42,6.12,.14));
     add(altar,new T.TubeGeometry(arch,24,.034,6,false),blue,0,0,0);
-    box(altar,cornflower,0,6.571,-.058,6.849,.9,.026);
+    const recess=brush(512,88,(g,w,h)=>{
+      const tint=g.createLinearGradient(0,0,0,h);
+      tint.addColorStop(0,'#143344');tint.addColorStop(.6,'#35566a');tint.addColorStop(1,'#537080');
+      g.fillStyle=tint;g.fillRect(0,0,w,h);
+      g.translate(w/2,h*.58);g.scale(1,.71);
+      const shade=g.createRadialGradient(0,0,5,0,0,70);
+      shade.addColorStop(0,'#030e19df');shade.addColorStop(.58,'#030e198f');shade.addColorStop(1,'#030e1900');
+      g.fillStyle=shade;g.fillRect(-78,-85,156,170);
+    });
+    box(altar,surface(0xffffff,recess),0,6.571,-.058,6.849,.9,.026);
   }
   // Heart-shaped mandorla with a painted sky, bordered in oxblood lacquer.
   function heart(radius,z,m){
@@ -3400,7 +3552,9 @@ function makeInterior(ctx){
   carving(cross,moor,[[-1.291,.094,.053,0,-.011],[-1.173,.207,.081,-.011,-.002],[-1.002,.353,.092,0,-.003],[-.943,.326,.101,.014,.013],[-.904,.204,.107,.007,.005],[-.882,.063,.114,-.031,.003],[-.873,.003,.003,-.027,.023]],16,.065);
   corpus(cross,false);
   // White dove facing the nave. Layer the short coverts over the primaries.
-  const dove=group(altar,0,6.455,.217);
+  sculptFather(altar);
+  const dove=group(altar,0,6.003,.24);
+  dove.scale.set(.757,.808,.808);
   const feather=surface(0xfffdf6,null,.35);feather.emissive.set(0x6a6759);
   for(let s of [-1,1]){
     egg(dove,glaze,s*.18,-.009,-.025,.157,.117,.052).rotation.z=s*.322;

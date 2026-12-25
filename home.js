@@ -3,7 +3,7 @@
  const views=[
   ['cathedral','Cathedral','White ribs fan out across the circular roof beside a slender bell tower.'],
   ['steps','Entrance','Curved white steps lead to the open blue gate.'],
-  ['sanctuary','Sanctuary','Light from the dome falls on the altar between white columns.'],
+  ['sanctuary','Sanctuary','God the Father raises both arms above a white dove and a crucifix framed by a red heart.'],
   ['angel','Aisle angel','A winged angel holds gathered cloth beside a column.'],
   ['shrine','Side shrine','The Sacred Heart stands beside a figure in maroon carrying a cross.'],
   ['santiago','Santiago','Santiago wears a blue mantle and holds a book and a staff in the courtyard.'],
@@ -11,7 +11,7 @@
   ['bridge','Bridge','A narrow bridge with white rails leads into the trees.'],
   ['cross','Hillside cross','Gold figures surround a white cross on a wooded hillside.']
  ];
- const imageUrl=(id,thumb=false)=>'gallery/'+id+(thumb?'-thumb':'')+'.webp'+(id==='sanctuary'?'?v=2':'');
+ const imageUrl=(id,thumb=false)=>'gallery/'+id+(thumb?'-thumb':'')+'.webp'+(id==='sanctuary'||id==='steps'?'?v=3':'');
  let at=0;
  function show(i){
   at=(i+views.length)%views.length;
