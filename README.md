@@ -1,0 +1,36 @@
+# Sacrifice Valley Cathedral
+
+[**Explore the cathedral**](https://yoleeescuadra.github.io/sacrifice-valley-cathedral/) · [Guided tour](https://yoleeescuadra.github.io/sacrifice-valley-cathedral/walk.html?tour=1) · [Filipino](https://yoleeescuadra.github.io/sacrifice-valley-cathedral/?lang=fil) · [Gallery](https://yoleeescuadra.github.io/sacrifice-valley-cathedral/#gallery)
+
+![A view across the courtyard of Sacrifice Valley Cathedral](gallery/social.jpg)
+
+Visit the circular church in Bataan, Philippines. Fly around the dome, walk up the curved steps and enter the blue gate to the right of the main sign. Select **Views** to jump to the sanctuary, bridge or hillside cross.
+
+On touchscreens, use the pad on the left to move, swipe to turn and use + or − to change altitude. The tour ends on foot near the altar. Move at any time to take control. Sound is optional.
+
+| Keyboard | Action |
+| --- | --- |
+| WASD or arrows | Move |
+| Drag or IJKL | Look around |
+| F, then Q or E in flight | Switch between walking and flight, descend or climb |
+| Space | Start or stop the tour when the scene has focus |
+| 1–6 | Select a viewpoint |
+| M, H, R | Sound, hide controls, return to the cathedral |
+| ? or Esc | Show help or close a panel |
+
+The 3D scene requires WebGL 2. The gallery works without 3D support. All resources are served from this repository. To run locally, serve the repository root with a static HTTP server.
+
+## Reconstruction
+
+Exterior footage informed the model. The [historical photographs on Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Church_of_the_Most_Holy_Trinity_and_Nature%27s_Basilica_(Sacrifice_Valley,_Dinalupihan,_Bataan)) informed the gates, tower and interior. The geometry is modeled by eye. Dimensions, interior furnishings, terrain and the connecting road are estimates. The houses, bell tower and altar platform are scenery. The gallery shows renders of this reconstruction.
+
+## Credits
+
+The project uses Three.js r180 under the [MIT license](scene/LICENSE.txt). The following [Poly Haven materials](https://polyhaven.com/license) are bundled and shaded for this setting.
+
+- [Kloofendal 48d partly cloudy sky](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky)
+- [White Plaster 02](https://polyhaven.com/a/white_plaster_02), [Concrete Floor 02](https://polyhaven.com/a/concrete_floor_02), [Brushed Concrete 2](https://polyhaven.com/a/brushed_concrete_2)
+- [Corrugated Iron 02](https://polyhaven.com/a/corrugated_iron_02), [Rusty Corrugated Iron](https://polyhaven.com/a/rusty_corrugated_iron)
+- [Sparse Grass](https://polyhaven.com/a/sparse_grass), [Aerial Grass Rock](https://polyhaven.com/a/aerial_grass_rock), [Rock Wall 06](https://polyhaven.com/a/rock_wall_06), [Marble 01](https://polyhaven.com/a/marble_01)
+
+Bird and breeze ambience was generated with Sound and edited into a 23-second loop. No recordings made at the site were used.
