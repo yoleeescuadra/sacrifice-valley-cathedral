@@ -21,7 +21,7 @@
 <meta name="twitter:image" content="https://yoleeescuadra.github.io/sacrifice-valley-cathedral/gallery/social.jpg">
 <link rel="stylesheet" href="home.css?v=25bbaf5a0cf4">
 <script defer src="share.js?v=bf5b11bd4a18"></script>
-<script defer src="home.js?v=fbd024212c8c"></script>
+<script defer src="home.js?v=6dc59da4c8e1"></script>
 </head>
 <body>
 <svg style="display:none" aria-hidden="true"><defs>
@@ -41,6 +41,13 @@
     <source media="(max-width: 1100px), (pointer: coarse)" srcset="gallery/entry.webp">
     <img fetchpriority="high" alt="The round cathedral and its bell tower against the wooded hills of Bataan." src="gallery/cover.webp">
   </picture>
+  <script>
+   if(!location.hash&&!document.hidden&&matchMedia('(pointer: coarse), (max-width: 720px)').matches&&!navigator.connection?.saveData){
+    const warm=document.createElement('link');
+    warm.rel='modulepreload';warm.href='scene/valley.js?v=428d9a5fdd64';warm.fetchPriority='low';
+    document.head.append(warm)
+   }
+  </script>
   <header>
     <div class="brand"><svg aria-hidden="true"><use href="#mark"/></svg><div>Hermosa<span>Bataan, Philippines</span></div></div>
     <nav>

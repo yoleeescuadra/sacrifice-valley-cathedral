@@ -14,7 +14,7 @@
 #back svg{width:22px;height:22px;color:inherit}
 #identity #back+div{pointer-events:none}
 #loading{z-index:5;text-align:center;padding:20px;background:linear-gradient(#0c2226bc,#0c2226ed),var(--cover) center center/cover;pointer-events:auto}
-#loading.done{pointer-events:none;visibility:hidden;transition:opacity .45s,visibility 0s .45s}
+#loading.done{pointer-events:none;visibility:hidden;transition:opacity .16s,visibility 0s .16s}
 #loading p{margin:0}
 #loadSteps{height:3px;border:none;border-radius:6px;width:min(180px,54vw);appearance:none;overflow:hidden;background:#fbf5da40;color:#ffdfa2;accent-color:#ffdfa2}
 #loadSteps::-webkit-progress-bar{background:transparent}

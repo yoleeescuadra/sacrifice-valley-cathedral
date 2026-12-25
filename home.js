@@ -4,6 +4,80 @@ function compactVisit(){
    !!connection?.saveData || /^(slow-2g|2g|3g)$/.test(connection?.effectiveType) ||
    (connection?.downlink>0&&connection.downlink<2.5)
 }
+// An MP3 prefix gives the music a head start without competing for all of the
+// scene's download time. Keep the browser's standard audio element and controls.
+let loadedTrack;
+function startMusic(host,url){
+ const el=host.sound;
+ el.dataset.track=url;
+ if(loadedTrack){
+  const cached=URL.createObjectURL(loadedTrack);
+  host.cancelMusic=()=>URL.revokeObjectURL(cached);
+  el.src=cached;
+  return
+ }
+ if(!window.MediaSource?.isTypeSupported?.('audio/mpeg')){el.src=url;return}
+ const controller=new AbortController(),signal=controller.signal;
+ const source=new MediaSource(),objectUrl=URL.createObjectURL(source);
+ const cancel=()=>{controller.abort();URL.revokeObjectURL(objectUrl)};
+ host.cancelMusic=cancel;
+ const fallback=()=>{
+  if(signal.aborted)return;
+  const time=el.currentTime;
+  cancel();
+  el.src=url;
+  if(time>0)el.currentTime=time;
+  if(!host.mute&&!document.hidden)el.play().catch(()=>{})
+ };
+ el.addEventListener('error',fallback,{once:true,signal});
+ source.addEventListener('sourceopen',async()=>{
+  try{
+   const audio=source.addSourceBuffer('audio/mpeg');
+   function append(data){
+    return new Promise((resolve,reject)=>{
+     audio.onupdateend=resolve;
+     audio.onerror=reject;
+     audio.appendBuffer(data)
+    })
+   }
+   const get=range=>fetch(url,{headers:{Range:'bytes='+range},signal});
+   const r=await get('0-48716');
+   if(!r.ok)throw Error('Intro unavailable');
+   const head=await r.arrayBuffer();
+   const parts=[head];
+   await append(head);
+   if(r.status===206){
+    // At 64 kbps this first part contains six seconds. Leave time to
+    // fetch the remainder even if the visitor is on a poor connection.
+    await new Promise(resolve=>setTimeout(resolve,Math.min(2250,2200*(navigator.connection?.downlink||1))));
+    if(signal.aborted)return;
+    const rest=await get(head.byteLength+'-');
+    if(!rest.ok)throw Error('Stream interrupted');
+    if(rest.status===206&&rest.body?.getReader){
+     // Give the player usable frames as they arrive, including below 1 Mbps.
+     const reader=rest.body.getReader();
+     let count=0;
+     while(!signal.aborted){
+      const {value,done}=await reader.read();
+      if(done)break;
+      parts.push(value);count+=value.byteLength;
+      await append(value)
+     }
+     const bytes=Number(rest.headers.get('Content-Length'));
+     if(bytes&&count!==bytes)throw Error('Incomplete music')
+    }else{
+     const tail=await rest.arrayBuffer();
+     parts.push(rest.status===206?tail:tail.slice(head.byteLength));
+     await append(parts[1])
+    }
+   }
+   if(signal.aborted)return;
+   source.endOfStream();
+   loadedTrack=new Blob(parts,{type:'audio/mpeg'})
+  }catch{fallback()}
+ },{once:true,signal});
+ el.src=objectUrl
+}
 (() => {
  const $=id=>document.getElementById(id);
  const views=[
@@ -73,7 +147,7 @@ function compactVisit(){
   early.id='loadingSound';
   const label=()=>{early.textContent=visit.mute?'Unmute':'Mute'};
   const play=()=>{
-   if(!sound.src)sound.src=compactVisit()?'art/quiet-mobile.mp3':'art/a-quiet-prayer.mp3';
+   if(!sound.src){if(compactVisit())startMusic(visit,'art/quiet-mobile.mp3');else sound.src='art/a-quiet-prayer.mp3'}
    sound.play().catch(()=>{});
   };
   visit=window.cathedralVisit={frame,sound,mute,early,leave:gallery=>{showAlbum=gallery;history.back()}};
@@ -91,7 +165,7 @@ function compactVisit(){
  }
  function exit(){
   if(!visit)return;
-  visit.sound.pause();visit.sound.removeAttribute('src');visit.sound.load();
+  visit.cancelMusic?.();visit.sound.pause();visit.sound.removeAttribute('src');visit.sound.load();
   visit.early.remove();visit.frame.remove();visit=null;delete window.cathedralVisit;
   site.inert=false;document.documentElement.classList.remove('visiting');
   if(showAlbum){openGallery();showAlbum=false;$('gallery').scrollIntoView({behavior:'instant'});$('next').focus({preventScroll:true})}
