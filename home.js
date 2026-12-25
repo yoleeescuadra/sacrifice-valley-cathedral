@@ -60,7 +60,7 @@ function startMusic(host,url){
  const views=[
   ['cathedral','Cathedral','White ribs fan out across the circular roof beside a slender bell tower.'],
   ['steps','Entrance','Curved white steps lead to the open blue gate.'],
-  ['sanctuary','Sanctuary','God the Father raises both arms above a white dove and a crucifix framed by a red heart.'],
+  ['sanctuary','Sanctuary','God the Father extends both hands toward the congregation in blessing above a white dove and a crucifix framed by a red heart.'],
   ['angel','Aisle angel','A winged angel holds gathered cloth beside a column.'],
   ['shrine','Side shrine','The Sacred Heart stands beside a figure in maroon carrying a cross.'],
   ['santiago','Santiago','Santiago wears a blue mantle and holds a book and a staff in the courtyard.'],
@@ -68,7 +68,7 @@ function startMusic(host,url){
   ['bridge','Bridge','A narrow bridge with white rails leads into the trees.'],
   ['cross','Hillside cross','Gold figures surround a white cross on a wooded hillside.']
  ];
- const imageUrl=(id,thumb=false)=>'gallery/'+id+(thumb?'-thumb':'')+'.webp'+(id==='sanctuary'||id==='steps'?'?v=3':'');
+ const imageUrl=(id,thumb=false)=>'gallery/'+id+(thumb?'-thumb':'')+'.webp'+(id==='sanctuary'||id==='steps'?'?v=4':'');
  let at=0,active=false,observer;
  function openGallery(){
   if(active)return;
