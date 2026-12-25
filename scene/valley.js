@@ -1,7 +1,7 @@
 import * as THREE from './three.module.js';
 const options=new URLSearchParams(location.search);
 const destinations=['cathedral','bridge','cross','steps','sanctuary','dome','angel','shrine','santiago'];
-const ASSETS={"concrete.jpg":"art/concrete.webp","earth.jpg":"art/earth.webp","grass.jpg":"art/grass.webp","iron.jpg":"art/iron.webp","marble.jpg":"art/marble.webp","road.jpg":"art/road.webp","roof.jpg":"art/roof.webp","sky.jpg":"art/sky.webp","stone.jpg":"art/stone.webp","wall.jpg":"art/wall.webp"},AMBIENCE=new Audio().canPlayType('audio/mp4; codecs="mp4a.40.2"')?'art/courtyard.m4a':'art/courtyard.wav';
+const ASSETS={"concrete.jpg":"art/concrete.webp","earth.jpg":"art/earth.webp","grass.jpg":"art/grass.webp","iron.jpg":"art/iron.webp","marble.jpg":"art/marble.webp","road.jpg":"art/road.webp","roof.jpg":"art/roof.webp","sky.jpg":"art/sky.webp","stone.jpg":"art/stone.webp","wall.jpg":"art/wall.webp"},HYMN='art/stillness.mp3';
 const lite=matchMedia('(pointer:coarse)').matches || innerWidth<=720 || (navigator.deviceMemory||8)<=4;
 const T=THREE, V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z), TAU=Math.PI*2;
 const clamp=(n,a,b)=>Math.min(b,Math.max(a,n)), smooth=(a,b,v)=>{const u=clamp((v-a)/(b-a),0,1);return u*u*(3-2*u)};
@@ -3513,16 +3513,7 @@ function makeInterior(ctx){
     }
   }
   egg(chair,gilt,0,1.734,-.286,.052,.139,.051);
-  box(chair,aged,0,.967,-.091,.499,.589,.046).rotation.x=-.192;
-  box(chair,iron,0,.967,-.056,.447,.528,.022).rotation.x=-.192;
-  // The contents of the small frame are indistinct in the photos.
-  const frame=group(chair,0,.969,-.043);frame.rotation.x=-.192;
-  box(frame,aged,0,0,.014,.387,.496,.022);
-  box(frame,silver,0,0,.031,.342,.438,.014);
-  egg(frame,iron,0,.06,.037,.099,.123,.012);
-  egg(frame,iron,0,-.127,.038,.16,.081,.012);
-  egg(frame,slate,0,.041,.044,.076,.096,.011);
-  box(frame,pale,0,-.087,.045,.055,.032,.009);
+
   const lectern=group(altar,-2.211,1.38,.429);
   box(lectern,ivory,0,.637,0,.613,1.256,.55);
   cloth(lectern,0,0,.694,.606,.034,1.317,0xfff9f1,.045);
@@ -3960,6 +3951,7 @@ function refresh(){
  const f=player.flying;
  $('mode').querySelector('span').textContent=f?'Walk':'Fly';
  $('mode').setAttribute('aria-label',f?'Walk around the valley':'Fly over the valley');
+ $('tour').querySelector('use').setAttribute('href',touring?'#stopIcon':'#playIcon');
  $('mode').querySelector('use').setAttribute('href',f?'#walkIcon':'#droneIcon');
  $('tour').querySelector('span').textContent=touring?'Stop':'Tour';
  $('tour').title=(touring?'Stop guided tour':'Guided tour')+' (Space)';
@@ -3968,7 +3960,7 @@ function refresh(){
 }
 function closePanels(){
  $('help').setAttribute('aria-expanded','false');
- $('manual').hidden=$('viewList').hidden=true;$('places').setAttribute('aria-expanded','false');$('places').classList.remove('on')
+ $('manual').hidden=true;
 }
 function stop(){if(!touring)return;touring=false;$('scrub').firstElementChild.style.width='0';refresh()}
 function magnify(zoom){
@@ -4132,14 +4124,14 @@ function setupControls(){
  host?.early?.remove();
  const bed=host?.sound||new Audio();
  bed.loop=true;
- if(!host)bed.volume=.32;
+ if(!host)bed.volume=.7;
  let muted=host?.mute||false;
  if(!host){try{muted=localStorage.getItem('valley.muted')==='1'}catch{}}
  let enabled=!muted&&!bed.paused,attempt=0;
  const speaker=$('audio');
  function syncAudio(){
   $('soundOn').style.display=enabled?'':'none';$('soundOff').style.display=enabled?'none':'';
-  $('audio').setAttribute('aria-pressed',String(enabled));const soundLabel=enabled?'Mute outdoor ambience':'Enable outdoor ambience';
+  $('audio').setAttribute('aria-pressed',String(enabled));const soundLabel=enabled?'Mute hymn':'Enable hymn';
   $('audio').setAttribute('aria-label',soundLabel);$('audio').title=soundLabel+' (M)';
  }
  function pauseBed(){
@@ -4148,7 +4140,7 @@ function setupControls(){
  async function listen(manual=false){
   if(document.hidden||muted)return;
   const id=++attempt;
-  if(!bed.src)bed.src=AMBIENCE;
+  if(!bed.src)bed.src=HYMN;
   try{
    await bed.play();
    if(id!==attempt||muted||document.hidden)return;
@@ -4171,11 +4163,6 @@ function setupControls(){
  };
  for(const event of ['pointerdown','touchend','keydown'])addEventListener(event,wake,{passive:true});
  syncAudio();if(!muted&&!enabled)listen();
- animate((time,dt)=>{
-  if(!enabled)return;
-  const {x,y,z}=player.p,open=Math.max(smooth(12,18,Math.hypot(x,z)),smooth(6,10,y));
-  bed.volume=mix(bed.volume,(.32+.42*open)*(1-smooth(16,70,y)*.76),1-Math.exp(-dt*3))
- });
  document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseBed();else listen()});
  addEventListener('pagehide',pauseBed);addEventListener('pageshow',e=>{if(e.persisted)listen()});
  const world=$('world');
@@ -4183,22 +4170,9 @@ function setupControls(){
  statues.querySelector('span').textContent='See statues';
  statues.onclick=()=>{jumpTo(6);world.focus()};
  const hidePrompt=()=>{statues.hidden=true};
- for(const el of [world,$('pad'),$('mode'),$('tour'),$('places'),$('help')])el.addEventListener('pointerdown',hidePrompt);
+ for(const el of [world,$('pad'),$('mode'),$('tour'),$('help')])el.addEventListener('pointerdown',hidePrompt);
  addEventListener('keydown',e=>{if(!['Tab','Enter','Space'].includes(e.code))hidePrompt()});
- const loadTiles=()=>{
-  for(const el of $('viewList').children){
-   if(el.querySelector('img'))continue;
-   const img=new Image();img.alt='';img.width=128;img.height=72;
-   img.src='gallery/'+el.dataset.view+'-thumb.webp';el.prepend(img);
-  }
- };
- for(let i=0;i<views.length;i++){
-  const el=document.createElement('button');el.innerHTML='<b>0'+(i+1)+'</b>'+views[i][0]+'<small>'+(views[i][1]?'Drone':'Walk')+'</small>';
-  el.dataset.view=destinations[i];
-  el.onclick=()=>{jumpTo(i);world.focus()};$('viewList').appendChild(el)
- }
  $('mode').onclick=switchMode;$('tour').onclick=flyover;
- $('places').onclick=()=>{const show=$('viewList').hidden;closePanels();if(show)loadTiles();$('viewList').hidden=!show;$('places').classList.toggle('on',show);$('places').setAttribute('aria-expanded',String(show));if(show)$('viewList').firstElementChild.focus()};
  $('help').onclick=()=>{const show=$('manual').hidden;closePanels();$('manual').hidden=!show;$('help').setAttribute('aria-expanded',String(show))};
  $('manual').querySelector('button').onclick=()=>{closePanels();$('help').focus()};
  $('full').onclick=()=>{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>note('Full screen is unavailable in this window.'))};
@@ -4220,9 +4194,8 @@ function setupControls(){
   if(c==='Space')flyover();
   if(c==='KeyF')switchMode();
   if(c==='KeyH'){closePanels();$('hud').classList.toggle('quiet')}
-  if(c==='KeyV')$('places').click();
   if(c==='Slash')$('help').click();
-  if(c==='Escape'){if(!$('viewList').hidden)$('places').focus();else if(!$('manual').hidden)$('help').focus();stop();closePanels();$('hud').classList.remove('quiet')}
+  if(c==='Escape'){if(!$('manual').hidden)$('help').focus();stop();closePanels();$('hud').classList.remove('quiet')}
  });
  addEventListener('keyup',e=>keys.delete(e.code));
  let drag=null,span=0,tap=null,prior=null;

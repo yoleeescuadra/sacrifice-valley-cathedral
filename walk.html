@@ -3,7 +3,7 @@
 <head>
  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
  <meta name="theme-color" content="#172724"><title>Sacrifice Valley Cathedral</title>
- <link rel="stylesheet" href="walk.css?v=5f1d928f58ac">
+ <link rel="stylesheet" href="walk.css?v=23f62abddd58">
  <meta name="description" content="Explore Sacrifice Valley Cathedral in Bataan, Philippines, in 3D.">
 <link rel="canonical" href="https://yoleeescuadra.github.io/sacrifice-valley-cathedral/">
 <link rel="icon" href="cathedral.svg" type="image/svg+xml">
@@ -26,7 +26,7 @@
  <symbol id="mark" viewBox="0 0 40 48"><path d="M20 1v11m-4.5-7.5h9M10.8 23c0-5 3.2-10.6 9.2-10.6S29.2 18 29.2 23M9 23h22M12 23v6m16-6v6m-11-6v5m6-5v5M2 36l10-7h16l10 7H2zm3 0v8h30v-8M12 36v8m16-8v8m-11 0v-3a3 3 0 016 0v3M2 47h36"/></symbol>
  <symbol id="walkIcon" viewBox="0 0 24 24"><circle cx="14" cy="4" r="1.8"/><path d="m6 14 1-4 5-3 3 5 4 2M6 22l4-6 2-9m-1 7 5 3 1 5"/></symbol>
  <symbol id="droneIcon" viewBox="0 0 24 24"><path d="M8 9H4v-3m12 3h4V6M1 6h6m10 0h6M8 8h8v5H8zm2 5-3 5m7-5 3 5"/><circle cx="12" cy="15.5" r="1.7"/></symbol>
- <symbol id="viewsIcon" viewBox="0 0 24 24"><path d="M12 22C9 18 4 13 4 9a8 8 0 0116 0c0 4-5 9-8 13z"/><circle cx="12" cy="9" r="2.6"/></symbol>
+ <symbol id="stopIcon" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" stroke="none" fill="currentColor"/></symbol>
  <symbol id="playIcon" viewBox="0 0 24 24"><path d="M6 4v16l14-8z"/></symbol>
  <symbol id="expandIcon" viewBox="0 0 24 24"><path d="M9 3H3v6m18 0V3h-6M3 15v6h6m6 0h6v-6"/></symbol>
 <symbol id="shareIcon" viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></symbol>
@@ -35,27 +35,25 @@
 <div id="hud">
  <header>
   <div id="identity"><a href="./" id="back" aria-label="Return to start"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></a><div><h1>Sacrifice Valley Cathedral</h1><div class="eyebrow">Hermosa &nbsp; · &nbsp; Bataan, Philippines</div></div></div>
-  <div class="toptools"><button id="share" aria-label="Share"><svg><use href="#shareIcon"/></svg></button><button id="audio" aria-label="Enable outdoor ambience" aria-pressed="false" title="Outdoor ambience (M)"><svg viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2z"/><path id="soundOff" d="m16 10 5 5m0-5-5 5"/><path id="soundOn" style="display:none" d="M16 9q3 3 0 6m3-9q6 6 0 12"/></svg></button><button id="help" aria-controls="manual" aria-expanded="false" aria-label="Show controls" title="Controls (?)">?</button><button id="full" aria-label="Full screen" title="Full screen"><svg><use href="#expandIcon"/></svg></button></div>
+  <div class="toptools"><button id="share" aria-label="Share"><svg><use href="#shareIcon"/></svg></button><button id="audio" aria-label="Enable hymn" aria-pressed="false" title="Hymn (M)"><svg viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2z"/><path id="soundOff" d="m16 10 5 5m0-5-5 5"/><path id="soundOn" style="display:none" d="M16 9q3 3 0 6m3-9q6 6 0 12"/></svg></button><button id="help" aria-controls="manual" aria-expanded="false" aria-label="Show controls" title="Controls (?)">?</button><button id="full" aria-label="Full screen" title="Full screen"><svg><use href="#expandIcon"/></svg></button></div>
  </header>
  <div id="guide" role="status"></div>
  <div id="foot">
   <div id="hint"><span><kbd>W A S D</kbd> Move</span><span>Drag to look</span><span id="air"><kbd>Q E</kbd> Altitude</span><span><kbd>Shift</kbd> Faster</span></div>
   <div id="dock">
    <button id="mode" title="Walk or fly (F)"><svg><use href="#walkIcon"/></svg><span>Walk</span></button>
-   <button id="places" aria-controls="viewList" aria-label="Views" aria-expanded="false" title="Choose a viewpoint (V)"><svg><use href="#viewsIcon"/></svg>Views</button>
    <button id="tour" title="Guided tour (Space)"><svg><use href="#playIcon"/></svg><span>Tour</span></button>
   </div>
   <div id="telemetry"><div class="dial"><b>N</b><i id="needle"></i></div><div><strong id="loc">Cathedral</strong><small id="alt"></small></div></div>
  </div>
- <button id="statues" hidden><span></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button><div id="viewList" role="group" aria-label="Choose a viewpoint" class="panel" hidden></div>
- <div id="manual" role="region" aria-labelledby="controlsTitle" class="panel" hidden>
+ <button id="statues" hidden><span></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button><div id="manual" role="region" aria-labelledby="controlsTitle" class="panel" hidden>
   <button class="close" aria-label="Close controls">×</button>
   <h2 id="controlsTitle">Controls</h2>
 <dl><dt>Move</dt><dd>WASD or arrows</dd><dt>Look around</dt><dd>Drag or IJKL</dd>
   <dt>Zoom</dt><dd>Double-click or + / −</dd><dt>Move faster</dt><dd>Shift</dd><dt>Fly or walk</dt><dd>F</dd>
   <dt>Descend / climb</dt><dd>Q / E</dd><dt>Change view</dt><dd>1 – 9</dd>
   <dt>Guided tour</dt><dd>Space</dd><dt>Hide controls</dt><dd>H</dd>
-  <dt>Ambience</dt><dd>M</dd><dt>Reset view</dt><dd>R</dd></dl>
+  <dt>Hymn</dt><dd>M</dd><dt>Reset view</dt><dd>R</dd></dl>
   <p class="mobilehelp">Move with the pad. Swipe to look. Pinch or double-tap to zoom. Use + and − to fly higher or lower.</p>
 </div>
  <button id="resetZoom" aria-label="Reset zoom" hidden>1×</button>
@@ -85,5 +83,5 @@ addEventListener('unhandledrejection',problem);
 document.getElementById('world').addEventListener('webglcontextlost',problem);
 </script>
 <script defer src="share.js?v=bf5b11bd4a18"></script>
-<script type="module" src="scene/valley.js?v=2b4d7a3545c5" onerror="problem()"></script>
+<script type="module" src="scene/valley.js?v=5441dc4d0778" onerror="problem()"></script>
 </body></html>

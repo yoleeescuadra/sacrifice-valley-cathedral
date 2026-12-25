@@ -11,19 +11,20 @@
   ['bridge','Bridge','A narrow bridge with white rails leads into the trees.'],
   ['cross','Hillside cross','Gold figures surround a white cross on a wooded hillside.']
  ];
+ const imageUrl=(id,thumb=false)=>'gallery/'+id+(thumb?'-thumb':'')+'.webp'+(id==='sanctuary'?'?v=2':'');
  let at=0;
  function show(i){
   at=(i+views.length)%views.length;
   const [id,name,description]=views[at];
   $('count').textContent='0'+(at+1)+' / 0'+views.length;
   $('viewName').textContent=name;
-  $('photo').src='gallery/'+id+'.webp';$('photo').alt=description;
+  $('photo').src=imageUrl(id);$('photo').alt=description;
   $('visit').href='walk.html?view='+id;
   Array.from($('strip').children).forEach((el,index)=>el.setAttribute('aria-current',String(index===at)));
  }
  views.forEach((item,i)=>{
   const b=document.createElement('button'),img=new Image();b.setAttribute('aria-label',item[1]);
-  img.alt='';img.loading='lazy';img.width=240;img.height=135;img.src='gallery/'+item[0]+'-thumb.webp';
+  img.alt='';img.loading='lazy';img.width=240;img.height=135;img.src=imageUrl(item[0],true);
   b.append(img);b.onclick=()=>show(i);$('strip').append(b);
  });
  $('next').onclick=()=>show(at+1);$('prev').onclick=()=>show(at-1);
@@ -52,12 +53,12 @@
   frame.id='visitFrame';frame.allow='autoplay; fullscreen; web-share';frame.allowFullscreen=true;
   const sound=new Audio();
   let mute=false;try{mute=localStorage.getItem('valley.muted')==='1'}catch{}
-  sound.loop=true;sound.volume=address.searchParams.get('view')==='sanctuary'?.29:.52;
+  sound.loop=true;sound.volume=.7;
   const early=document.createElement('button');
   early.id='loadingSound';
   const label=()=>{early.textContent=visit.mute?'Unmute':'Mute'};
   const play=()=>{
-   if(!sound.src)sound.src=sound.canPlayType('audio/mp4; codecs="mp4a.40.2"')?'art/courtyard.m4a':'art/courtyard.wav';
+   if(!sound.src)sound.src='art/stillness.mp3';
    sound.play().catch(()=>{});
   };
   visit=window.cathedralVisit={frame,sound,mute,early,leave:gallery=>{showAlbum=gallery;history.back()}};

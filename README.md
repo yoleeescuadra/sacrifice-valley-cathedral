@@ -4,9 +4,9 @@
 
 ![A view across the courtyard of Sacrifice Valley Cathedral](gallery/social.jpg)
 
-Visit the circular church in Bataan, Philippines. Choose **Start 3D tour** for a guided visit through the blue gate, or **Go inside** to start on foot in the sanctuary. Select **Views** to jump to the sanctuary, bridge or hillside cross.
+Visit the circular church in Bataan, Philippines. Choose **Start 3D tour** for a guided visit through the blue gate, or **Go inside** to start on foot in the sanctuary. The home gallery opens any of the nine locations in 3D.
 
-On touchscreens, use the pad on the left to move, swipe to turn and use + or − to change altitude. The tour ends on foot near the altar. Move at any time to take control. Courtyard sounds start with the visit. Tap the speaker to mute. This browser remembers your choice.
+On touchscreens, use the pad on the left to move, swipe to turn and use + or − to change altitude. The tour ends on foot near the altar. Move at any time to take control. A quiet organ hymn starts with your visit. Tap the speaker to mute. This browser remembers your choice.
 
 | Keyboard | Action |
 | --- | --- |
@@ -16,14 +16,14 @@ On touchscreens, use the pad on the left to move, swipe to turn and use + or −
 | F, then Q or E in flight | Switch between walking and flight, descend or climb |
 | Space | Start or stop the tour when the scene has focus |
 | 1–9 | Select a viewpoint |
-| M, H, R | Sound, hide controls, return to the cathedral |
+| M, H, R | Mute or unmute, hide controls, return to the cathedral |
 | ? or Esc | Show help or close a panel |
 
 The 3D scene requires WebGL 2. The gallery works without 3D support. All resources are served from this repository. To run locally, serve the repository root with a static HTTP server.
 
 ## Reconstruction
 
-On a phone, pinch or double-tap to study a face or the folds of a robe. The 1× control resets the zoom. Views 7–9 take you to an aisle angel, the side shrine and Santiago. The figures are individually modeled interpretations of the painted statues in Judgefloro’s April 2016 photographs. Facial features, inscriptions, the objects in some hands and exact positions are estimates where the photographs are unclear.
+On a phone, pinch or double-tap to study a face or the folds of a robe. The 1× control resets the zoom. Choose **See statues** in the sanctuary to visit the aisle angel. The figures are individually modeled interpretations of the painted statues in Judgefloro’s April 2016 photographs. Facial features, inscriptions, the objects in some hands and exact positions are estimates where the photographs are unclear.
 
 Exterior footage informed the model. The [historical photographs on Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Church_of_the_Most_Holy_Trinity_and_Nature%27s_Basilica_(Sacrifice_Valley,_Dinalupihan,_Bataan)) informed the gates, tower and interior. The geometry is modeled by eye. Dimensions, interior furnishings, terrain and the connecting road are estimates. The houses, bell tower and altar platform are scenery. The gallery shows renders of this reconstruction.
 
@@ -36,4 +36,4 @@ The project uses Three.js r180 under the [MIT license](scene/LICENSE.txt). The f
 - [Corrugated Iron 02](https://polyhaven.com/a/corrugated_iron_02), [Rusty Corrugated Iron](https://polyhaven.com/a/rusty_corrugated_iron)
 - [Sparse Grass](https://polyhaven.com/a/sparse_grass), [Aerial Grass Rock](https://polyhaven.com/a/aerial_grass_rock), [Rock Wall 06](https://polyhaven.com/a/rock_wall_06), [Marble 01](https://polyhaven.com/a/marble_01)
 
-Bird and breeze ambience was generated with Sound and edited into a 23-second loop. No recordings made at the site were used.
+“Stillness” is an original instrumental organ hymn generated with Sound for this visit. It was not recorded at the cathedral.
