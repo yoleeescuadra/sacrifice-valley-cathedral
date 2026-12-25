@@ -1,3 +1,9 @@
+function compactVisit(){
+ const connection=navigator.connection;
+ return matchMedia('(pointer: coarse), (max-width: 720px)').matches ||
+   !!connection?.saveData || /^(slow-2g|2g|3g)$/.test(connection?.effectiveType) ||
+   (connection?.downlink>0&&connection.downlink<2.5)
+}
 (() => {
  const $=id=>document.getElementById(id);
  const views=[
@@ -12,22 +18,31 @@
   ['cross','Hillside cross','Gold figures surround a white cross on a wooded hillside.']
  ];
  const imageUrl=(id,thumb=false)=>'gallery/'+id+(thumb?'-thumb':'')+'.webp'+(id==='sanctuary'||id==='steps'?'?v=3':'');
- let at=0;
+ let at=0,active=false,observer;
+ function openGallery(){
+  if(active)return;
+  active=true;observer?.disconnect();
+  for(const img of $('strip').querySelectorAll('img'))img.src=img.dataset.src;
+  show(at)
+ }
  function show(i){
   at=(i+views.length)%views.length;
   const [id,name,description]=views[at];
   $('count').textContent='0'+(at+1)+' / 0'+views.length;
   $('viewName').textContent=name;
-  $('photo').src=imageUrl(id);$('photo').alt=description;
+  if(active)$('photo').src=imageUrl(id);
+  $('photo').alt=description;
   $('visit').href='walk.html?view='+id;
   Array.from($('strip').children).forEach((el,index)=>el.setAttribute('aria-current',String(index===at)));
  }
  views.forEach((item,i)=>{
   const b=document.createElement('button'),img=new Image();b.setAttribute('aria-label',item[1]);
-  img.alt='';img.loading='lazy';img.width=240;img.height=135;img.src=imageUrl(item[0],true);
-  b.append(img);b.onclick=()=>show(i);$('strip').append(b);
+  img.alt='';img.loading='lazy';img.width=240;img.height=135;img.dataset.src=imageUrl(item[0],true);
+  b.append(img);b.onclick=()=>{openGallery();show(i)};$('strip').append(b);
  });
- $('next').onclick=()=>show(at+1);$('prev').onclick=()=>show(at-1);
+ $('next').onclick=()=>{openGallery();show(at+1)};$('prev').onclick=()=>{openGallery();show(at-1)};
+ $('gallery').addEventListener('focusin',openGallery);
+ document.querySelector('.browse').addEventListener('click',openGallery);
  $('gallery').onkeydown=e=>{
    if(!['ArrowRight','ArrowLeft'].includes(e.key))return;
    e.preventDefault();show(at+(e.key==='ArrowRight'?1:-1));
@@ -58,7 +73,7 @@
   early.id='loadingSound';
   const label=()=>{early.textContent=visit.mute?'Unmute':'Mute'};
   const play=()=>{
-   if(!sound.src)sound.src='art/a-quiet-prayer.mp3';
+   if(!sound.src)sound.src=compactVisit()?'art/quiet-mobile.mp3':'art/a-quiet-prayer.mp3';
    sound.play().catch(()=>{});
   };
   visit=window.cathedralVisit={frame,sound,mute,early,leave:gallery=>{showAlbum=gallery;history.back()}};
@@ -79,7 +94,7 @@
   visit.sound.pause();visit.sound.removeAttribute('src');visit.sound.load();
   visit.early.remove();visit.frame.remove();visit=null;delete window.cathedralVisit;
   site.inert=false;document.documentElement.classList.remove('visiting');
-  if(showAlbum){showAlbum=false;$('gallery').scrollIntoView({behavior:'instant'});$('next').focus({preventScroll:true})}
+  if(showAlbum){openGallery();showAlbum=false;$('gallery').scrollIntoView({behavior:'instant'});$('next').focus({preventScroll:true})}
   else returnTarget?.focus({preventScroll:true});
  }
  for(const a of document.querySelectorAll('a[data-walk],a#visit')){
@@ -95,4 +110,12 @@
  addEventListener('pagehide',()=>visit?.sound.pause());
  addEventListener('pageshow',e=>{if(e.persisted&&visit&&!visit.mute)visit.sound.play().catch(()=>{})});
  show(0);
+ // Native lazy loading still downloads the next screen on many phones.
+ if(location.hash==='#gallery'||!('IntersectionObserver' in window))openGallery();
+ else {
+  observer=new IntersectionObserver(entries=>{
+   if(entries.some(e=>e.isIntersecting&&e.intersectionRatio>0))openGallery()
+  },{threshold:.01});
+  observer.observe($('photo'))
+ }
 })();

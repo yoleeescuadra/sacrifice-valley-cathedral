@@ -19,9 +19,9 @@
 <meta property="og:image:alt" content="Sacrifice Valley Cathedral in the wooded hills of Bataan, rendered in 3D">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://yoleeescuadra.github.io/sacrifice-valley-cathedral/gallery/social.jpg">
-<link rel="stylesheet" href="home.css?v=938632b24ab5">
+<link rel="stylesheet" href="home.css?v=25bbaf5a0cf4">
 <script defer src="share.js?v=bf5b11bd4a18"></script>
-<script defer src="home.js?v=aea4b6dda817"></script>
+<script defer src="home.js?v=fbd024212c8c"></script>
 </head>
 <body>
 <svg style="display:none" aria-hidden="true"><defs>
@@ -37,7 +37,8 @@
 <main>
  <section class="hero" id="home" aria-labelledby="title">
   <picture>
-    <source media="(max-aspect-ratio: 3/4)" srcset="gallery/cover-tall.webp">
+    <source media="(max-aspect-ratio: 3/4)" srcset="gallery/entry-tall.webp">
+    <source media="(max-width: 1100px), (pointer: coarse)" srcset="gallery/entry.webp">
     <img fetchpriority="high" alt="The round cathedral and its bell tower against the wooded hills of Bataan." src="gallery/cover.webp">
   </picture>
   <header>
@@ -58,7 +59,7 @@
  <section id="gallery" aria-labelledby="gallery-title">
    <div class="line"><h2 id="gallery-title">Gallery</h2><a href="#home"><span>Top</span> ↑</a></div>
    <div class="album">
-    <div class="frame"><img id="photo" width="1280" height="720" alt="Cathedral with a white bell tower and a blue cupola" src="gallery/cathedral.webp" loading="lazy"></div>
+    <div class="frame"><img id="photo" width="1280" height="720" alt="Cathedral with a white bell tower and a blue cupola" decoding="async"></div>
     <article>
      <div class="line"><span class="count" id="count">01 / 09</span><div class="arrows"><button id="prev" aria-label="Previous view">←</button><button id="next" aria-label="Next view">→</button></div></div>
      <h3 id="viewName" aria-live="polite" aria-atomic="true">Cathedral</h3>

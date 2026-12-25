@@ -3,7 +3,7 @@
 <head>
  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
  <meta name="theme-color" content="#172724"><title>Sacrifice Valley Cathedral</title>
- <link rel="stylesheet" href="walk.css?v=6f746f68f622">
+ <link rel="stylesheet" href="walk.css?v=31c270e1cc29">
  <meta name="description" content="Explore Sacrifice Valley Cathedral in Bataan, Philippines, in 3D.">
 <link rel="canonical" href="https://yoleeescuadra.github.io/sacrifice-valley-cathedral/">
 <link rel="icon" href="cathedral.svg" type="image/svg+xml">
@@ -75,7 +75,7 @@
 </div>
 <button type="button" id="endPrayer" aria-label="Leave prayer and return to your view" hidden><span id="prayerHint" aria-hidden="true"><span>Tap anywhere to return</span></span></button>
 <div id="visitVeil" aria-hidden="true"></div>
-<div id="loading"><svg><use href="#mark"/></svg><h2>Sacrifice Valley Cathedral</h2><p id="loadText">Loading…</p><a id="leave" href="./#gallery">Gallery</a></div>
+<div id="loading"><svg><use href="#mark"/></svg><h2>Sacrifice Valley Cathedral</h2><p id="loadText">Loading…</p><progress id="loadSteps" aria-label="Loading the cathedral" value="0" max="15"></progress><button type="button" id="retry" hidden>Retry</button><a id="leave" href="./#gallery">Gallery</a></div>
 <dialog id="send" aria-labelledby="cta">
  <section>
   <button id="dismiss" aria-label="Close">×</button><h2 id="cta">Share this visit</h2>
@@ -87,16 +87,50 @@
  </section>
 </dialog>
 <script>
+function compactVisit(){
+ const connection=navigator.connection;
+ return matchMedia('(pointer: coarse), (max-width: 720px)').matches ||
+   !!connection?.saveData || /^(slow-2g|2g|3g)$/.test(connection?.effectiveType) ||
+   (connection?.downlink>0&&connection.downlink<2.5)
+}
 const loading=document.getElementById('loading'),loadMsg=document.getElementById('loadText');
-function problem(){
+const stepBar=document.getElementById('loadSteps'),retry=document.getElementById('retry');
+function problem(cause){
  try{if(parent!==window&&parent.cathedralVisit?.frame.contentWindow===window){parent.cathedralVisit.sound.pause();parent.cathedralVisit.early?.remove()}}catch{}
  loading.inert=false;loading.classList.remove('done');
- loadMsg.textContent='3D requires WebGL 2. Try the gallery.';
+ stepBar.hidden=true;
+ const failed=!!cause?.network||navigator.onLine===false;
+ loadMsg.textContent=failed?'Couldn’t load the visit.':'3D requires WebGL 2. Try the gallery.';
+ retry.hidden=!failed;
 }
+retry.onclick=()=>location.reload();
 addEventListener('error',problem);
 addEventListener('unhandledrejection',problem);
 document.getElementById('world').addEventListener('webglcontextlost',problem);
+// Start the material downloads while the 3D module is travelling over the wire.
+// Retain the same image objects for decoding so a cache miss doesn't fetch twice.
+window.valleyPrep=(()=>{
+ const compact=compactVisit(),images={},names=["concrete","earth","grass","iron","marble","road","roof","sky","stone","wall"];
+ stepBar.max=names.length+5;
+ for(const name of names){
+  const img=images[name+'.jpg']=new Image();
+  img.decoding='async';
+  img.onload=()=>{stepBar.value++};
+  img.src=(compact?'art/mobile/':'art/')+name+'.webp';
+ }
+ // On phones let the browser initialize the same WebGL context while the
+ // scene is downloading. On a fast cache hit Three will have it already.
+ if(matchMedia('(pointer: coarse), (max-width: 720px)').matches){
+  const warm=()=>{
+   if(!window.valleyPrep?.waiting||document.hidden||stepBar.hidden)return;
+   try{document.getElementById('world').getContext('webgl2',{alpha:true,antialias:false,powerPreference:'high-performance'})}catch{}
+  };
+  if(window.requestIdleCallback)requestIdleCallback(warm,{timeout:500});
+  else setTimeout(warm,180)
+ }
+ return {compact,images,waiting:true,step(n){this.waiting=false;stepBar.value+=n}}
+})();
 </script>
 <script defer src="share.js?v=bf5b11bd4a18"></script>
-<script type="module" src="scene/valley.js?v=39816f495115" onerror="problem()"></script>
+<script type="module" fetchpriority="high" src="scene/valley.js?v=f06fccf0b55e" onerror="problem({network:true})"></script>
 </body></html>
