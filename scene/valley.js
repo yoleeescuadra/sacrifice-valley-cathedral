@@ -4180,7 +4180,6 @@ function magnify(zoom){
 }
 function jumpTo(i){
  visitTools?.reset();
- $('statues').hidden=i!==4;
  magnify(1);
  stop();closePanels();$('guide').classList.remove('show');
  const [,fly,x,y,z,tx,ty,tz]=views[i];player.p.set(x,fly?y:ground(x,z)+1.64,z);
@@ -4194,7 +4193,6 @@ function jumpTo(i){
 }
 function switchMode(){
  visitTools?.reset();
- $('statues').hidden=true;
  magnify(1);
  stop();closePanels();
  const p=player.p;
@@ -4222,7 +4220,6 @@ function switchMode(){
 }
 function flyover(){
  visitTools?.reset();
- $('statues').hidden=true;
  $('guide').classList.remove('show');closePanels();
  if(touring){stop();return}
  if(hasPausedTour()){resumeTour();return}
@@ -4266,7 +4263,7 @@ function updateTour(dt){
  aim(guidedCurves[1](i,u));
  $('scrub').firstElementChild.style.width=((tourTime-guidedStart)/(guidedEnd-guidedStart)*100)+'%';
  if(tourTime>=guidedEnd){
-  stop();$('statues').hidden=false;
+  stop();
  }
 }
 let wasAtDoor=false;
@@ -4727,7 +4724,6 @@ function makeVisitTools(world){
   const active=!touring&&!prayer,inside=!player.flying&&Math.hypot(player.p.x,player.p.z)<16.05;
   const normal=active&&inside&&!selection&&!walk;
   if(controls.hidden===normal)controls.hidden=!normal;
-  if($('statues').hidden===normal)$('statues').hidden=!normal;
   if(bar.hidden===!!(active&&selection&&!walk))bar.hidden=!(active&&selection&&!walk);
   if(enroute.hidden===!!(active&&walk))enroute.hidden=!(active&&walk)
  }
@@ -4783,7 +4779,6 @@ function makeVisitTools(world){
   if(!origin)return;
   const v=origin;reset();soften();restore(v);sync();world.focus({preventScroll:true})
  }
- $('statues').onclick=browse;
  $('prevStatue').onclick=()=>step(-1);
  $('nextStatue').onclick=()=>step(1);
  $('leaveStatues').onclick=back;
@@ -4879,6 +4874,8 @@ function makeVisitTools(world){
    return true
   }
   if(code==='Escape'&&$('manual').hidden&&(selection||walk)){if(walk)interrupt();else back();return true}
+  // The existing aisle angel key provides a keyboard route to the same detail view.
+  if(code==='Digit7'&&$('manual').hidden&&!controls.hidden&&!e.repeat){browse();return true}
   if(code==='KeyP'&&$('manual').hidden&&!controls.hidden&&!e.repeat){pray();return true}
   if(selection&&(code==='ArrowLeft'||code==='ArrowRight')&&!e.shiftKey){
    e.preventDefault();if(!e.repeat)step(code==='ArrowLeft'?-1:1);return true

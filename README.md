@@ -8,7 +8,7 @@ Visit the circular church in Bataan, Philippines. Choose **Start 3D tour** for a
 
 On touchscreens, use the pad on the left to move, swipe to turn and use + or − to change altitude. The tour ends on foot near the altar. Move at any time to take control, then tap **Resume** to continue the tour. “A Quiet Prayer” begins on piano and cello when you enter. Tap the speaker to mute. This browser remembers your choice.
 
-On foot, tap a statue or the altar to walk closer. Tap again to stop walking. Inside the church, choose **See statues** and swipe through the figures. **Back** restores your view. Choose **Pray** for a quiet moment at the altar, then tap anywhere to return.
+On foot, tap a statue or the altar to walk closer. Tap again to stop walking. Once you reach a figure, swipe to explore the others. **Back** restores your view. Choose **Pray** for a quiet moment at the altar, then tap anywhere to return.
 
 | Keyboard | Action |
 | --- | --- |
@@ -17,7 +17,7 @@ On foot, tap a statue or the altar to walk closer. Tap again to stop walking. In
 | Double-click or + and − | Zoom |
 | F, then Q or E in flight | Switch between walking and flight, descend or climb |
 | Space | Start, pause or resume the tour when the scene has focus |
-| 1–9 | Select a viewpoint |
+| 1–9 | Select a viewpoint. From the sanctuary, 7 opens the aisle angel. |
 | P | Enter or leave prayer in the sanctuary |
 | Left and right arrows, Esc | Browse statues, return to your view |
 | M, H, R | Mute or unmute, hide controls, return to the cathedral |

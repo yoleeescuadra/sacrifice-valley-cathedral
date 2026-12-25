@@ -65,9 +65,7 @@ header{padding-top:max(22px,env(safe-area-inset-top))}
 .visit-bar svg{width:18px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #pray{padding:0 15px;color:#ffdc99}
 #pray:is(:hover,:active,:focus-visible){color:#9b5a15;background:#fae9c8}
-#statues{padding:0 12px 0 16px}
-#statues svg{width:14px}
-#statues:before,#leaveStatues:before{content:"";height:17px;width:1px;background:#dbd4b961;position:absolute;left:0}
+#leaveStatues:before{content:"";height:17px;width:1px;background:#dbd4b961;position:absolute;left:0}
 #prevStatue,#nextStatue{padding:0}
 #statuePosition{font:500 12px/1.15 system-ui,sans-serif;color:#f8e1b9;font-variant-numeric:tabular-nums;text-align:center;min-width:42px}
 #leaveStatues{padding:0 16px}
@@ -76,7 +74,6 @@ header{padding-top:max(22px,env(safe-area-inset-top))}
 @media(pointer:coarse),(max-width:790px){
  .visit-bar{bottom:max(94px,calc(env(safe-area-inset-bottom) + 80px));left:auto;right:max(16px,env(safe-area-inset-right));transform:none}
  .visit-bar button{font-size:13px}
- #statues{padding:0 9px 0 12px}
  #pray{padding:0 12px}
  #leaveStatues{padding:0 12px}
 }
@@ -84,7 +81,6 @@ header{padding-top:max(22px,env(safe-area-inset-top))}
  .visit-bar{right:9px}
  .visit-bar button{font-size:12px;gap:3px}
  #pray{padding:0 9px}
- #statues{padding:0 7px 0 10px}
  #leaveStatues{padding:0 10px}
  #statuePosition{min-width:34px}
 }
