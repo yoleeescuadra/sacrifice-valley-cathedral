@@ -40,6 +40,30 @@ header{padding-top:max(22px,env(safe-area-inset-top))}
  #telemetry{display:none}#dock{bottom:max(12px,env(safe-area-inset-bottom))}#guide{top:22%}
  #manual{top:60px;max-height:calc(100% - 65px)}
 }
+#dock #mode{background:none;color:inherit}
+#dock #places{background:#f5e7c8;color:#233334}
+#dock #places:hover,#dock #places:focus-visible,#dock #mode:hover{background:#fffaf0;color:#233334}
+#dock #tour.on{background:#f5e7c8;color:#233334}
+#hud #viewList:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;width:min(558px,94vw);padding:11px;max-height:calc(100dvh - 112px);border-radius:20px;overscroll-behavior:contain}
+#hud #viewList button{display:flex;flex-direction:column;gap:7px;align-items:stretch;text-align:left;font-size:14px;font-weight:500;line-height:1.13;letter-spacing:0;padding:5px 5px 9px;border-radius:12px}
+#viewList img{width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#223233}
+#hud #viewList button b,#hud #viewList button small{display:none}
+#viewList button:hover,#viewList button:focus-visible{background:#ffffff1c;color:#fff7e1}
+#statues{position:absolute;bottom:max(103px,calc(env(safe-area-inset-bottom) + 91px));left:50%;transform:translateX(-50%);border-color:#ffdfa888;background:#102326de;color:#fff0ce;font:600 14px system-ui,sans-serif;min-height:44px;padding:0 14px 0 18px;white-space:nowrap;gap:4px}
+#statues[hidden],#hud:has(.panel:not([hidden])) #statues{display:none}
+#statues svg{width:16px}
+#pad:after{content:"";position:absolute;inset:7px;pointer-events:none;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 84'%3E%3Cpath stroke='white' opacity='.62' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' fill='none' d='M37 6l5-4 5 4M37 78l5 4 5-4M6 37l-4 5 4 5M78 37l4 5-4 5'/%3E%3C/svg%3E")}
+@media(max-width:600px){
+ #hud #viewList:not([hidden]){padding:7px;gap:3px}
+ #hud #viewList button{font-size:12px;line-height:1.22}
+ #statues{bottom:max(94px,calc(env(safe-area-inset-bottom) + 80px));font-size:12px;padding:0 10px;right:17px;left:auto;transform:none}
+}
+@media(max-height:510px) and (orientation:landscape){
+ #hud #viewList:not([hidden]){width:min(70vw,540px);gap:3px;padding:6px;max-height:calc(100dvh - 97px)}
+ #hud #viewList button{font-size:12px;padding:4px;gap:4px}
+ #hud #viewList img{height:clamp(24px,calc(30dvh - 64px),68px)}
+ #statues{bottom:95px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 #send{padding:0;border:1px solid #fff4;border-radius:24px;background:#132725;color:#fff7eb;max-width:min(420px,95vw);width:100%;font:15px/1.45 system-ui,sans-serif;box-shadow:0 22px 72px #0005}
 #send::backdrop{background:#061616a8;backdrop-filter:blur(5px)}

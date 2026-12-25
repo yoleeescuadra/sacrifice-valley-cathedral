@@ -1,4 +1,9 @@
 *{box-sizing:border-box}
+.visiting,.visiting body{overflow:hidden;overscroll-behavior:none}
+#loadingSound{position:fixed;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));z-index:11;background:#102828e6;color:white}
+#visitFrame{position:fixed;inset:0;border:0;width:100%;height:100%;height:100dvh;z-index:10;background:#132725 url('gallery/cover.webp') no-repeat center/cover}
+.visiting main{visibility:hidden}
+
 :root{color-scheme:dark;--ivory:#fff8ea;--gold:#f3daab;--bg:#132725;--edge:#fff3}
 html,body,h1,h2,h3,p{margin:0}
 body{background:var(--bg);color:var(--ivory);font:16px/1.55 system-ui,"Segoe UI",sans-serif}

@@ -47,7 +47,7 @@
   </div>
   <div id="telemetry"><div class="dial"><b>N</b><i id="needle"></i></div><div><strong id="loc">Cathedral</strong><small id="alt"></small></div></div>
  </div>
- <div id="viewList" role="group" class="panel" hidden></div>
+ <button id="statues" hidden><span></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button><div id="viewList" role="group" class="panel" hidden></div>
  <div id="manual" role="region" aria-labelledby="controlsTitle" class="panel" hidden>
   <button class="close" aria-label="Close controls">×</button>
   <h2 id="controlsTitle">Explore the valley</h2>
@@ -80,6 +80,7 @@ const ph=new URLSearchParams(location.search).get('lang')==='fil';
 const loading=document.getElementById('loading'),loadMsg=document.getElementById('loadText');
 if(ph)loadMsg.textContent='Inihahanda ang katedral…';
 function problem(){
+ try{if(parent!==window&&parent.cathedralVisit?.frame.contentWindow===window){parent.cathedralVisit.sound.pause();parent.cathedralVisit.early?.remove()}}catch{}
  loading.inert=false;loading.classList.remove('done');
  loadMsg.textContent=ph?'Hindi makapagsimula ang 3D. Subukan sa browser na may WebGL 2 o tingnan ang mga larawan.':'3D could not start. Try a browser with WebGL 2 or browse the gallery below.';
 }

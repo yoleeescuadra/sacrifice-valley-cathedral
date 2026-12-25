@@ -4,9 +4,9 @@
 
 ![A view across the courtyard of Sacrifice Valley Cathedral](gallery/social.jpg)
 
-Visit the circular church in Bataan, Philippines. Fly around the dome, walk up the curved steps and enter the blue gate to the right of the main sign. Select **Views** to jump to the sanctuary, bridge or hillside cross.
+Visit the circular church in Bataan, Philippines. Choose **Start 3D tour** for a guided visit through the blue gate, or **Go inside** to start on foot in the sanctuary. Select **Views** to jump to the sanctuary, bridge or hillside cross.
 
-On touchscreens, use the pad on the left to move, swipe to turn and use + or − to change altitude. The tour ends on foot near the altar. Move at any time to take control. Sound is optional.
+On touchscreens, use the pad on the left to move, swipe to turn and use + or − to change altitude. The tour ends on foot near the altar. Move at any time to take control. Courtyard sounds start with the visit. Tap the speaker to mute. This browser remembers your choice.
 
 | Keyboard | Action |
 | --- | --- |

@@ -50,5 +50,60 @@
    if(!touch)return;const dx=e.changedTouches[0].clientX-touch.clientX,dy=e.changedTouches[0].clientY-touch.clientY;
    if(Math.abs(dx)>Math.max(48,Math.abs(dy)*1.5))show(at-Math.sign(dx));touch=null;
  },{passive:true});
+ // Keep the original user gesture for sound, including on mobile Safari.
+ // Ordinary links still work for open-in-new-tab and direct visits.
+ const site=document.querySelector('main');
+ let visit=null,returnTarget,showAlbum=false;
+ function enter(href,source){
+  if(visit)return;
+  const address=new URL(href,location);
+  if(address.origin!==location.origin||!address.pathname.endsWith('/walk.html'))return;
+  returnTarget=source;
+  const frame=document.createElement('iframe');
+  frame.title=fil?'Paglilibot sa katedral':'Cathedral visit';
+  frame.id='visitFrame';frame.allow='autoplay; fullscreen; web-share';frame.allowFullscreen=true;
+  const sound=new Audio();
+  let mute=false;try{mute=localStorage.getItem('valley.muted')==='1'}catch{}
+  sound.loop=true;sound.volume=address.searchParams.get('view')==='sanctuary'?.29:.52;
+  const early=document.createElement('button');
+  early.id='loadingSound';
+  const label=()=>{early.textContent=visit.mute?(fil?'Buksan ang tunog':'Unmute'):(fil?'Patayin ang tunog':'Mute')};
+  const play=()=>{
+   if(!sound.src)sound.src=sound.canPlayType('audio/mp4; codecs="mp4a.40.2"')?'art/courtyard.m4a':'art/courtyard.wav';
+   sound.play().catch(()=>{});
+  };
+  visit=window.cathedralVisit={frame,sound,mute,early,leave:gallery=>{showAlbum=gallery;history.back()}};
+  early.onclick=()=>{
+   visit.mute=!visit.mute;
+   try{localStorage.setItem('valley.muted',visit.mute?'1':'0')}catch{}
+   if(visit.mute)sound.pause();else play();
+   label()
+  };
+  label();if(!mute)play();
+  frame.src=address.href;site.inert=true;
+  document.documentElement.classList.add('visiting');
+  document.body.append(frame,early);
+  frame.focus();
+ }
+ function exit(){
+  if(!visit)return;
+  visit.sound.pause();visit.sound.removeAttribute('src');visit.sound.load();
+  visit.early.remove();visit.frame.remove();visit=null;delete window.cathedralVisit;
+  site.inert=false;document.documentElement.classList.remove('visiting');
+  if(showAlbum){showAlbum=false;$('gallery').scrollIntoView({behavior:'instant'});$('next').focus({preventScroll:true})}
+  else returnTarget?.focus({preventScroll:true});
+ }
+ for(const a of document.querySelectorAll('a[data-walk],a#visit')){
+  a.addEventListener('click',e=>{
+   if(e.button!==0||e.altKey||e.metaKey||e.ctrlKey||e.shiftKey||location.protocol==='file:')return;
+   if(visit)return;
+   e.preventDefault();
+   const url=a.href;
+   history.pushState({cathedral:true},'',url);enter(url,a)
+  });
+ }
+ addEventListener('popstate',e=>{if(e.state?.cathedral)enter(location.href,returnTarget);else exit()});
+ addEventListener('pagehide',()=>visit?.sound.pause());
+ addEventListener('pageshow',e=>{if(e.persisted&&visit&&!visit.mute)visit.sound.play().catch(()=>{})});
  show(0);
 })();

@@ -27,6 +27,12 @@
    catch(e){if(e.name!=='AbortError')$('copied').textContent=fil?'Kopyahin ang link sa itaas.':'Use Copy link instead.'}};
  if($('back')){
   const back=fil?'./?lang=fil':'./';$('back').href=back;$('leave').href=back+'#gallery';
+  if(parent!==window)try{
+   const host=parent.cathedralVisit;
+   if(host?.frame.contentWindow===window){
+    for(const name of ['back','leave'])$(name).onclick=e=>{e.preventDefault();host.leave(name==='leave')};
+   }
+  }catch{}
   if(fil){$('back').setAttribute('aria-label','Bumalik sa simula');$('leave').textContent='Tingnan ang mga larawan';}
  }
 })();
