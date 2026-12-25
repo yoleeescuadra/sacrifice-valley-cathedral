@@ -2,6 +2,10 @@
 
 [**Explore the cathedral**](https://yoleeescuadra.github.io/sacrifice-valley-cathedral/) · [Guided tour](https://yoleeescuadra.github.io/sacrifice-valley-cathedral/walk.html?tour=1) · [Gallery](https://yoleeescuadra.github.io/sacrifice-valley-cathedral/#gallery)
 
+[**Calvary**](https://yoleeescuadra.github.io/sacrifice-valley-cathedral/calvary.html) · [**Nature’s Basilica and the mausoleum of Sta. Maria Virginia**](https://yoleeescuadra.github.io/sacrifice-valley-cathedral/natures-basilica.html)
+
+Both links start a guided visit. Walk back to the signed fork to reach the other sites. From the cathedral courtyard, take the path past the right side of the church. **Share** opens the link and QR code for your current location. Direct visits may need a tap before music starts.
+
 ![A view across the courtyard of Sacrifice Valley Cathedral](gallery/social.jpg)
 
 Visit the circular church in Bataan, Philippines. Choose **Start 3D tour** for a guided visit through the blue gate, or **Go inside** to start on foot in the sanctuary. The home gallery opens any of the nine locations in 3D.
@@ -30,6 +34,8 @@ The 3D scene requires WebGL 2. The gallery works without 3D support. All resourc
 On a phone, pinch or double-tap to study a face or the folds of a robe. The 1× control resets the zoom. The figures are individually modeled interpretations of the painted statues in Judgefloro’s April 2016 photographs. Facial features, inscriptions, the objects in some hands and exact positions are estimates where the photographs are unclear.
 
 The figure of God the Father above the dove follows Judgefloro’s [closer photograph](https://commons.wikimedia.org/wiki/File:01088jfHighway_Churches_Olongapo_Hermosa_Dinalupihan_Bataan_Landmarksfvf_06.JPG) and [wider view of the altar](https://commons.wikimedia.org/wiki/File:01088jfHighway_Churches_Olongapo_Hermosa_Dinalupihan_Bataan_Landmarksfvf_03.JPG). The photographs show the placement, raised arms and broad sleeves. The face, fingers and individual folds are artistic interpretations.
+
+The wooded path between the three sites is an interpretation. The hillside shrines, statues, terraces, chapel and marble tomb are modeled from visual references. Their dimensions and arrangement are approximate. The framed image and medallion of Sta. Maria Virginia use a supplied portrait.
 
 Exterior footage informed the model. The [historical photographs on Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Church_of_the_Most_Holy_Trinity_and_Nature%27s_Basilica_(Sacrifice_Valley,_Dinalupihan,_Bataan)) informed the gates, tower and interior. The geometry is modeled by eye. Dimensions, interior furnishings, terrain and the connecting road are estimates. The houses, bell tower and altar platform are scenery. The gallery shows renders of this reconstruction.
 
