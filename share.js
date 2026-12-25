@@ -10,8 +10,8 @@
  let url=base,title;
  function destination(){
   const page=document.documentElement.dataset, id=page.here??page.place;
-  const place=id==='basilica'?'natures-basilica':id==='calvary'?'calvary':'cathedral';
-  title=id==='basilica'?'Nature’s Basilica · Sacrifice Valley':id==='calvary'?'Calvary · Sacrifice Valley':'Sacrifice Valley Cathedral';
+  const place=id==='basilica'?'natures-basilica':'cathedral';
+  title=id==='basilica'?'Nature’s Basilica · Sacrifice Valley':'Sacrifice Valley Cathedral';
   link.value=url=base+(place==='cathedral'?'':place+'.html');
   link.setAttribute('aria-label',title+' link');
   const png=place+'-qr.png';

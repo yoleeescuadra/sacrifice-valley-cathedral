@@ -2,9 +2,9 @@
 
 [**Explore the cathedral**](https://yoleeescuadra.github.io/sacrifice-valley-cathedral/) · [Guided tour](https://yoleeescuadra.github.io/sacrifice-valley-cathedral/walk.html?tour=1) · [Gallery](https://yoleeescuadra.github.io/sacrifice-valley-cathedral/#gallery)
 
-[**Calvary**](https://yoleeescuadra.github.io/sacrifice-valley-cathedral/calvary.html) · [**Nature’s Basilica and the mausoleum of Sta. Maria Virginia**](https://yoleeescuadra.github.io/sacrifice-valley-cathedral/natures-basilica.html)
+[**Nature’s Basilica and the mausoleum of Sta. Maria Virginia**](https://yoleeescuadra.github.io/sacrifice-valley-cathedral/natures-basilica.html)
 
-Both links start a guided visit. Walk back to the signed fork to reach the other sites. From the cathedral courtyard, take the path past the right side of the church. **Share** opens the link and QR code for your current location. Direct visits may need a tap before music starts.
+The Basilica link starts a guided walk past the shrines to the mausoleum. Follow the signs downhill to return to the cathedral. From the cathedral courtyard, take the path past the right side of the church. **Share** opens the link and QR code for your current location. Direct visits may need a tap before music starts.
 
 ![A view across the courtyard of Sacrifice Valley Cathedral](gallery/social.jpg)
 
@@ -35,7 +35,7 @@ On a phone, pinch or double-tap to study a face or the folds of a robe. The 1× 
 
 The figure of God the Father above the dove follows Judgefloro’s [closer photograph](https://commons.wikimedia.org/wiki/File:01088jfHighway_Churches_Olongapo_Hermosa_Dinalupihan_Bataan_Landmarksfvf_06.JPG) and [wider view of the altar](https://commons.wikimedia.org/wiki/File:01088jfHighway_Churches_Olongapo_Hermosa_Dinalupihan_Bataan_Landmarksfvf_03.JPG). The photographs show the placement, raised arms and broad sleeves. The face, fingers and individual folds are artistic interpretations.
 
-The wooded path between the three sites is an interpretation. The hillside shrines, statues, terraces, chapel and marble tomb are modeled from visual references. Their dimensions and arrangement are approximate. The two wall pictures are taken from a supplied interior view. The medallion on the tomb uses a separate portrait of Sta. Maria Virginia.
+The path between the cathedral and Nature’s Basilica is an interpretation. The outdoor tour follows the filmed order of the shrines. The [historical aerial view](https://delcarmen-r11.blogspot.com/2010/08/natures-basilica.html) guided the spacing. A [church account](https://mahalnaingkong.blogspot.com/2011/09/life-of-st-maria-virginia-english.html) describes 17 Marian images. Distances, inscriptions, faces and obscured details are estimates. The last turn into the mausoleum extends beyond the filmed route. The hillside shrines, statues, terraces, chapel and marble tomb are modeled from visual references. Their dimensions and arrangement are approximate. The two wall pictures are taken from a supplied interior view. The medallion on the tomb uses a separate portrait of Sta. Maria Virginia.
 
 Exterior footage informed the model. The [historical photographs on Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Church_of_the_Most_Holy_Trinity_and_Nature%27s_Basilica_(Sacrifice_Valley,_Dinalupihan,_Bataan)) informed the gates, tower and interior. The geometry is modeled by eye. Dimensions, interior furnishings, terrain and the connecting road are estimates. The houses, bell tower and altar platform are scenery. The gallery shows renders of this reconstruction.
 
