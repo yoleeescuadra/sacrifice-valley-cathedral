@@ -35,7 +35,7 @@
 <div id="hud">
  <header>
   <div id="identity"><a href="./" id="back" aria-label="Return to start"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></a><div><h1>Sacrifice Valley Cathedral</h1><div class="eyebrow">Hermosa &nbsp; · &nbsp; Bataan, Philippines</div></div></div>
-  <div class="toptools"><button id="share" aria-label="Share"><svg><use href="#shareIcon"/></svg></button><button id="audio" aria-label="Enable hymn" aria-pressed="false" title="Hymn (M)"><svg viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2z"/><path id="soundOff" d="m16 10 5 5m0-5-5 5"/><path id="soundOn" style="display:none" d="M16 9q3 3 0 6m3-9q6 6 0 12"/></svg></button><button id="help" aria-controls="manual" aria-expanded="false" aria-label="Show controls" title="Controls (?)">?</button><button id="full" aria-label="Full screen" title="Full screen"><svg><use href="#expandIcon"/></svg></button></div>
+  <div class="toptools"><button id="share" aria-label="Share"><svg><use href="#shareIcon"/></svg></button><button id="audio" aria-label="Enable music" aria-pressed="false" title="Music (M)"><svg viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2z"/><path id="soundOff" d="m16 10 5 5m0-5-5 5"/><path id="soundOn" style="display:none" d="M16 9q3 3 0 6m3-9q6 6 0 12"/></svg></button><button id="help" aria-controls="manual" aria-expanded="false" aria-label="Show controls" title="Controls (?)">?</button><button id="full" aria-label="Full screen" title="Full screen"><svg><use href="#expandIcon"/></svg></button></div>
  </header>
  <div id="guide" role="status"></div>
  <div id="foot">
@@ -53,7 +53,7 @@
   <dt>Zoom</dt><dd>Double-click or + / −</dd><dt>Move faster</dt><dd>Shift</dd><dt>Fly or walk</dt><dd>F</dd>
   <dt>Descend / climb</dt><dd>Q / E</dd><dt>Change view</dt><dd>1 – 9</dd>
   <dt>Guided tour</dt><dd>Space</dd><dt>Hide controls</dt><dd>H</dd>
-  <dt>Hymn</dt><dd>M</dd><dt>Reset view</dt><dd>R</dd></dl>
+  <dt>Music</dt><dd>M</dd><dt>Reset view</dt><dd>R</dd></dl>
   <p class="mobilehelp">Move with the pad. Swipe to look. Pinch or double-tap to zoom. Use + and − to fly higher or lower.</p>
 </div>
  <button id="resetZoom" aria-label="Reset zoom" hidden>1×</button>
@@ -83,5 +83,5 @@ addEventListener('unhandledrejection',problem);
 document.getElementById('world').addEventListener('webglcontextlost',problem);
 </script>
 <script defer src="share.js?v=bf5b11bd4a18"></script>
-<script type="module" src="scene/valley.js?v=bd137998040c" onerror="problem()"></script>
+<script type="module" src="scene/valley.js?v=6c69b86513b6" onerror="problem()"></script>
 </body></html>

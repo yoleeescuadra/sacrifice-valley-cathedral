@@ -58,7 +58,7 @@
   early.id='loadingSound';
   const label=()=>{early.textContent=visit.mute?'Unmute':'Mute'};
   const play=()=>{
-   if(!sound.src)sound.src='art/stillness.mp3?v=2';
+   if(!sound.src)sound.src='art/a-quiet-prayer.mp3';
    sound.play().catch(()=>{});
   };
   visit=window.cathedralVisit={frame,sound,mute,early,leave:gallery=>{showAlbum=gallery;history.back()}};

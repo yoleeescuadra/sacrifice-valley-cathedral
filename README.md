@@ -6,7 +6,7 @@
 
 Visit the circular church in Bataan, Philippines. Choose **Start 3D tour** for a guided visit through the blue gate, or **Go inside** to start on foot in the sanctuary. The home gallery opens any of the nine locations in 3D.
 
-On touchscreens, use the pad on the left to move, swipe to turn and use + or − to change altitude. The tour ends on foot near the altar. Move at any time to take control. A quiet organ hymn starts with your visit. Tap the speaker to mute. This browser remembers your choice.
+On touchscreens, use the pad on the left to move, swipe to turn and use + or − to change altitude. The tour ends on foot near the altar. Move at any time to take control. “A Quiet Prayer” begins on piano and cello when you enter. Tap the speaker to mute. This browser remembers your choice.
 
 | Keyboard | Action |
 | --- | --- |
@@ -38,4 +38,4 @@ The project uses Three.js r180 under the [MIT license](scene/LICENSE.txt). The f
 - [Corrugated Iron 02](https://polyhaven.com/a/corrugated_iron_02), [Rusty Corrugated Iron](https://polyhaven.com/a/rusty_corrugated_iron)
 - [Sparse Grass](https://polyhaven.com/a/sparse_grass), [Aerial Grass Rock](https://polyhaven.com/a/aerial_grass_rock), [Rock Wall 06](https://polyhaven.com/a/rock_wall_06), [Marble 01](https://polyhaven.com/a/marble_01)
 
-“Stillness” is an original instrumental organ hymn generated with Sound for this visit. It was not recorded at the cathedral.
+“A Quiet Prayer” is an original instrumental for piano and cello, generated with Sound for this visit.
