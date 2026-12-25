@@ -3,7 +3,7 @@
 <head>
  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
  <meta name="theme-color" content="#172724"><title>Sacrifice Valley Cathedral</title>
- <link rel="stylesheet" href="walk.css?v=23f62abddd58">
+ <link rel="stylesheet" href="walk.css?v=e43e02c6db5e">
  <meta name="description" content="Explore Sacrifice Valley Cathedral in Bataan, Philippines, in 3D.">
 <link rel="canonical" href="https://yoleeescuadra.github.io/sacrifice-valley-cathedral/">
 <link rel="icon" href="cathedral.svg" type="image/svg+xml">
@@ -46,20 +46,36 @@
   </div>
   <div id="telemetry"><div class="dial"><b>N</b><i id="needle"></i></div><div><strong id="loc">Cathedral</strong><small id="alt"></small></div></div>
  </div>
- <button id="statues" hidden><span></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button><div id="manual" role="region" aria-labelledby="controlsTitle" class="panel" hidden>
+ <div id="sanctuaryActions" class="visit-bar" hidden>
+  <button id="pray" aria-label="Pray at the altar" title="Pray at the altar">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12.4 1c.3 3.5 3.1 4.1 3.1 6.7a3.5 3.5 0 0 1-7 0c0-2.1 2.2-3.6 3.9-6.7Z"/><path d="M12 10.6v3M8 21v-7.5c1.8-1.3 5.7 1.1 8 0V21M5 21.2h14"/></svg>
+   <span>Pray</span>
+  </button>
+  <button id="statues" hidden><span>See statues</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+</div>
+<div id="statueNav" class="visit-bar" role="group" aria-label="Explore statues" hidden>
+  <button id="prevStatue" aria-label="Previous statue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+  <span id="statuePosition" role="status" aria-atomic="true"></span>
+  <button id="nextStatue" aria-label="Next statue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+  <button id="leaveStatues" aria-label="Return to previous view">Back</button>
+</div>
+<div id="approachBar" class="visit-bar" hidden><button id="stopApproach" aria-label="Stop walking"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor" stroke="none"/></svg>Stop</button></div>
+<div id="manual" role="region" aria-labelledby="controlsTitle" class="panel" hidden>
   <button class="close" aria-label="Close controls">×</button>
   <h2 id="controlsTitle">Controls</h2>
 <dl><dt>Move</dt><dd>WASD or arrows</dd><dt>Look around</dt><dd>Drag or IJKL</dd>
   <dt>Zoom</dt><dd>Double-click or + / −</dd><dt>Move faster</dt><dd>Shift</dd><dt>Fly or walk</dt><dd>F</dd>
   <dt>Descend / climb</dt><dd>Q / E</dd><dt>Change view</dt><dd>1 – 9</dd>
   <dt>Guided tour</dt><dd>Space</dd><dt>Hide controls</dt><dd>H</dd>
-  <dt>Music</dt><dd>M</dd><dt>Reset view</dt><dd>R</dd></dl>
-  <p class="mobilehelp">Move with the pad. Swipe to look. Pinch or double-tap to zoom. Use + and − to fly higher or lower.</p>
+  <dt>Pray</dt><dd>P in the sanctuary</dd><dt>Browse statues</dt><dd>← / → then Esc to return</dd><dt>Music</dt><dd>M</dd><dt>Reset view</dt><dd>R</dd></dl>
+  <p class="mobilehelp">Tap a statue or the altar to walk closer. Move with the pad. Swipe to look around or browse statues. Pinch or double-tap to zoom. Use + and − to fly higher or lower.</p>
 </div>
  <button id="resetZoom" aria-label="Reset zoom" hidden>1×</button>
  <div id="pad" role="group" aria-label="Drag to move"><i></i></div><div id="lift"><button data-key="KeyE" aria-label="Climb">+</button><button data-key="KeyQ" aria-label="Descend">−</button></div>
  <div id="scrub"><i></i></div>
 </div>
+<button type="button" id="endPrayer" aria-label="Leave prayer and return to your view" hidden><span id="prayerHint" aria-hidden="true"><span>Tap anywhere to return</span></span></button>
+<div id="visitVeil" aria-hidden="true"></div>
 <div id="loading"><svg><use href="#mark"/></svg><h2>Sacrifice Valley Cathedral</h2><p id="loadText">Loading…</p><a id="leave" href="./#gallery">Gallery</a></div>
 <dialog id="send" aria-labelledby="cta">
  <section>
@@ -83,5 +99,5 @@ addEventListener('unhandledrejection',problem);
 document.getElementById('world').addEventListener('webglcontextlost',problem);
 </script>
 <script defer src="share.js?v=bf5b11bd4a18"></script>
-<script type="module" src="scene/valley.js?v=6c69b86513b6" onerror="problem()"></script>
+<script type="module" src="scene/valley.js?v=d8e7dfe0a3af" onerror="problem()"></script>
 </body></html>

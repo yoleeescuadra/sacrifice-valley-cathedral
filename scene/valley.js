@@ -4107,8 +4107,8 @@ function refresh(){
  $('mode').setAttribute('aria-label',f?'Walk around the valley':'Fly over the valley');
  $('tour').querySelector('use').setAttribute('href',touring?'#stopIcon':'#playIcon');
  $('mode').querySelector('use').setAttribute('href',f?'#walkIcon':'#droneIcon');
- $('tour').querySelector('span').textContent=touring?'Stop':'Tour';
- $('tour').title=(touring?'Stop guided tour':'Guided tour')+' (Space)';
+ $('tour').querySelector('span').textContent=touring?'Stop':hasPausedTour()?'Resume':'Tour';
+ $('tour').title=(touring?'Stop guided tour':hasPausedTour()?'Resume guided tour':'Guided tour')+' (Space)';
  $('tour').setAttribute('aria-label',$('tour').title);$('tour').classList.toggle('on',touring);
  $('air').hidden=$('lift').hidden=!f;
 }
@@ -4116,13 +4116,70 @@ function closePanels(){
  $('help').setAttribute('aria-expanded','false');
  $('manual').hidden=true;
 }
-function stop(){if(!touring)return;touring=false;$('scrub').firstElementChild.style.width='0';refresh()}
+let pausedView=null,returnToTour=null;
+function hasPausedTour(){return !touring && pausedView!==null}
+function tourView(){
+ return {p:player.p.clone(),yaw:player.yaw,pitch:player.pitch,flying:player.flying,zoom:camera.zoom}
+}
+function stop(){
+ if(!touring)return;
+ touring=false;
+ // A second interruption during the return still refers to the original
+ // route position. Never overwrite it with a point halfway through a blend.
+ if(tourTime>=guidedEnd){
+  pausedView=null;
+  $('scrub').firstElementChild.style.width='0';
+ }else if(!returnToTour)pausedView=tourView();
+ if(returnToTour?.fade)$('world').style.opacity='';
+ returnToTour=null;
+ refresh()
+}
+function resumeTour(){
+ const from=tourView(),to=pausedView,distance=from.p.distanceTo(to.p);
+ const dy=to.yaw-from.yaw,turn=Math.atan2(Math.sin(dy),Math.cos(dy));
+ const angle=Math.hypot(turn,to.pitch-from.pitch);
+ const zoom=Math.abs(from.zoom-to.zoom);
+ touring=true;
+ if(distance<.001&&angle<.001&&zoom<.001&&from.flying===to.flying){
+  pausedView=null;
+  updateTour(0);
+ }else{
+  // Only glide through nearby open space. Return across walls, long
+  // distances or different modes under a brief fade of the scene alone.
+  let fade=reduced||from.flying!==to.flying||distance>1.6||angle>1.8;
+  if(!fade&&!from.flying&&distance>.01){
+   const steps=Math.ceil(distance/.1);
+   for(let i=1;i<steps;i++){
+    if(!canWalk(mix(from.p.x,to.p.x,i/steps),mix(from.p.z,to.p.z,i/steps))){fade=true;break}
+   }
+  }
+  const duration=fade?.48:clamp(.24+angle*.34+distance*.13+zoom*.1,.24,.95);
+  returnToTour={from,turn,fade,duration,elapsed:0}
+ }
+ refresh()
+}
+function returnStep(dt){
+ const r=returnToTour,a=r.from,b=pausedView;
+ r.elapsed+=dt;
+ const t=clamp(r.elapsed/r.duration,0,1);
+ const u=r.fade?Number(t>=.5):smooth(0,1,t);
+ if(r.fade)$('world').style.opacity=t===1?'':String(smooth(.08,.5,Math.abs(t-.5)));
+ player.p.lerpVectors(a.p,b.p,u);
+ player.yaw=a.yaw+r.turn*u;
+ player.pitch=mix(a.pitch,b.pitch,u);
+ if(player.flying!==b.flying&&u===1){player.flying=b.flying;refresh()}
+ if(a.zoom!==b.zoom)magnify(mix(a.zoom,b.zoom,u));
+ if(t<1)return 0;
+ returnToTour=pausedView=null;
+ return r.elapsed-r.duration
+}
 function magnify(zoom){
  lastAction=performance.now();
- camera.zoom=clamp(zoom,1,3.6);camera.updateProjectionMatrix();
- $('resetZoom').hidden=camera.zoom<1.02;
+ const base=visitTools?.baseZoom||1;camera.zoom=clamp(zoom,1,Math.max(3.6,base*2.35));camera.updateProjectionMatrix();
+ $('resetZoom').hidden=Math.abs(camera.zoom-base)<.02;
 }
 function jumpTo(i){
+ visitTools?.reset();
  $('statues').hidden=i!==4;
  magnify(1);
  stop();closePanels();$('guide').classList.remove('show');
@@ -4136,6 +4193,7 @@ function jumpTo(i){
  if(i===3)note('Open gate on the right →');
 }
 function switchMode(){
+ visitTools?.reset();
  $('statues').hidden=true;
  magnify(1);
  stop();closePanels();
@@ -4163,9 +4221,12 @@ function switchMode(){
  refresh()
 }
 function flyover(){
+ visitTools?.reset();
  $('statues').hidden=true;
+ $('guide').classList.remove('show');closePanels();
+ if(touring){stop();return}
+ if(hasPausedTour()){resumeTour();return}
  magnify(1);
- $('guide').classList.remove('show');closePanels();if(touring){stop();return}
  tourTime=guidedStart;touring=true;player.flying=true;updateTour(0);refresh();
 }
 function flightFloor(x,z){
@@ -4180,6 +4241,11 @@ function flightFloor(x,z){
  return h
 }
 function updateTour(dt){
+ if(!touring)return;
+ if(returnToTour){
+  dt=returnStep(dt);
+  if(returnToTour)return;
+ }
  tourTime=clamp(tourTime+dt,guidedStart,guidedEnd);
  let i=0;while(i<route.length-2&&route[i+1][0]<=tourTime)i++;
  const u=(tourTime-route[i][0])/(route[i+1][0]-route[i][0]);
@@ -4226,12 +4292,14 @@ function move(dt){
   const atDoor=p.z>=15.96&&p.z<=19.3&&Math.abs(p.x)<1.75;
   if(atDoor&&!wasAtDoor)note('Next gate →');
   wasAtDoor=atDoor;
+  if(hasPausedTour()&&!len&&p.equals(pausedView.p))return;
   const g=ground(p.x,p.z);player.walkTime+=Math.hypot(dx,dz)*3.41;
   p.y=mix(p.y,g+1.64+(len&&!reduced?.026*Math.sin(player.walkTime):0),1-Math.exp(-dt*20));
  }
 }
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function display(){
+ visitTools?.sync();
  const {p,yaw,pitch,flying}=player;
  camera.position.copy(p);camera.rotation.set(pitch,yaw,0,'YXZ');
  const r=Math.hypot(p.x,p.z);
@@ -4254,17 +4322,585 @@ function resize(){
 function frame(now){
  requestAnimationFrame(frame);
  if(document.hidden||$('send').open){last=0;return}
- if(touring||keys.size||stickX||stickY)lastAction=now;
+ if(touring||visitTools.active||keys.size||stickX||stickY)lastAction=now;
  // Nothing animates in the still sanctuary or court. Keep the last image
  // while reading, then resume on the first gesture without a large time step.
+ if(visitTools.isPraying&&!visitTools.active&&now-lastAction>240){last=0;return}
  if(handheld&&frames>3&&now-lastAction>3000&&!player.flying&&player.p.z<58){
   last=0;return
  }
  if(now-lastAction>3000&&last&&now-last<90)return;
  const dt=last?clamp((now-last)*.001,0,.09):0;last=now;lastDt=dt;clock+=dt;
- if(touring)updateTour(dt);else move(dt);
+ if(touring)updateTour(dt);else if(!visitTools.advance(dt))move(dt);
  display();frames++;
  if(frames===2){$('loading').inert=true;$('loading').classList.add('done');document.body.dataset.ready='true'}
+}
+// Only used on demand. The two detail meshes of a sculpture share one
+// parent. The heads on the two separate corpus models represent entire
+// carvings, with their target areas extended to cover the rest of the body.
+function makePilgrimRoutes(){
+ const items=[], figures=new Map(), anchors=new Map(), bodies=new Map();
+ const world=$('world'), ray=new T.Raycaster(), touched=new T.Vector2();
+ const origin=V(), dir=V();
+ scene.updateMatrixWorld(true);
+ const groups=new Set();
+ scene.traverse(m=>{if(m.isMesh&&m.userData.independent)groups.add(m.parent)});
+ function standing(x,z){return V(x,ground(x,z)+1.64,z)}
+ function add(id,title,eye,aim,width,height,limit=3.6){
+  const item={id,title,eye,aim,get zoom(){
+   const half=Math.tan(camera.fov*Math.PI/360), d=eye.distanceTo(aim);
+   return clamp(2*half*d*Math.min(.77/height,.78*camera.aspect/width),1,limit)
+  }};
+  items.push(item);figures.set(id,item);return item
+ }
+ add('altar','Altar',standing(0,-3.83),V(0,4.24,-12.83),4.74,5.82);
+ add('father','God the Father',standing(0,-7.57),V(0,6.31,-12.93),1.34,1.31);
+ add('crucifix','Crucifix',standing(0,-6.72),V(0,4.57,-12.83),1.79,2.35);
+ add('recumbent','Glass shrine',standing(9.3,-6.36),V(11.36,2.11,-8.83),2.38,1.19);
+ // Stable IDs use the model bases, not traversal order or material colours.
+ const bases=[
+  ['entrance','Entrance figure',3.67,16.28],
+  ['crowned','Crowned figure',2.79,-12.16,2.43,-7.87],
+  ['guardian','Guardian angel',3.72,-12.28,3.31,-8.48],
+  ['sacred-heart','Sacred Heart',8.84,-11.29,7.02,-9.43],
+  ['nazarene','Nazarene',9.63,-10.60,8.16,-8.48],
+  ['pilgrim','Pilgrim',14.77,-2.94],
+  ['follower','Follower',14.77,2.94],
+  ['staff','Staff bearer',12.52,8.37],
+  ['dark-veil','Veiled figure',-12.52,8.37],
+  ['gold-trim','Gilded figure',-14.77,2.94],
+  ['blue-veil','Blue mantle',-14.33,-3.86],
+  ['white-veil','White mantle',-12.11,-8.58],
+  ['aisle','Aisle figure',-12.56,-5.32],
+  ['family','Family shrine',-8.05,-12.15],
+  ['child-left','Child at the left',-8.27,-11.68,-7.54,-10.49],
+  ['child-center','Child at the center',-7.79,-11.75,-6.92,-10.38],
+  ['child-right','Child at the right',-7.53,-12.17,-6.36,-10.64],
+  ['matias','Matias',8.10,53.20],['santiago','Santiago',11.55,53.20],
+  ['apostle-3','Apostle',14.97,53.19],['juan','Juan',21.89,53.14],
+  ['apostle-5','Apostle',24.66,53.05],['apostle-6','Apostle',27.30,53],
+  ['apostle-7','Apostle',29.90,52.99],['apostle-8','Apostle',29.64,46.94],
+  ['apostle-9','Apostle',29.64,41.14],['apostle-10','Apostle',-8.12,53.03],
+  ['apostle-11','Apostle',-12.20,49.44]
+ ];
+ for(const s of [1,-1])for(const [i,z] of [7.19,.39,-7.11].entries()){
+  const id=['angel','praying-angel','winged-angel'][i]+(s<0?'-left':'');
+  bases.push([id,'Aisle angel',8.49*s,z])
+ }
+ for(const g of groups){
+  g.getWorldPosition(origin);g.getWorldDirection(dir);
+  let item;
+  if(g.name==='God the Father')item=figures.get('father');
+  else if(Math.abs(origin.x)<.12&&origin.y>4.9)item=figures.get('crucifix');
+  else if(dir.y>.75)item=figures.get('recumbent');
+  else {
+   const spec=bases.find(b=>Math.hypot(b[2]-origin.x,b[3]-origin.z)<.10);
+   if(!spec)continue;
+   const [id,title,,,ex,ez]=spec, h=g.getWorldScale(V()).y;
+   const aim=origin.clone().add(V(0,.53*h,0));
+   let eye;
+   // Most figures face an open aisle. Look for a clear shoulder-height
+   // position slightly off-axis when another pedestal takes that spot.
+   if(ex!==undefined&&canWalk(ex,ez))eye=standing(ex,ez);
+   const a=Math.atan2(dir.x,dir.z), dist=clamp(1.33*h,1.46,3.25);
+   search:for(const shift of [0,.24,-.24,.52,-.52,.78,-.78])for(const delta of [0,.28,-.28,.5,-.56,.84]){
+    if(eye)break search;
+    const x=aim.x+Math.sin(a+shift)*(dist+delta),z=aim.z+Math.cos(a+shift)*(dist+delta);
+    if(!canWalk(x,z)||occupied(x,z,.34))continue;
+    eye=standing(x,z);break search
+   }
+   if(!eye)continue;
+   const wing=id.includes('angel')||id==='guardian';
+   item=add(id,title,eye,aim,h*(wing?.56:.43),h*(wing?1.19:1.09));
+   anchors.set(item,[origin.clone().add(V(0,h*.11,0)),origin.clone().add(V(0,h*.91,0)),h*.108])
+  }
+  bodies.set(g,item);
+ }
+
+ // Merged scenery can contain tens of thousands of triangles in one draw.
+ // Cache local bounds per short index run on demand, so later taps only
+ // check triangles along the view ray. Never change the drawing geometry.
+ const cache=new WeakMap(),inverse=new T.Matrix4(),local=new T.Ray();
+ const A=V(),B=V(),C=V(),at=V(),end=V(),chunk=96*3;
+ function blocks(mesh,hits){
+  const g=mesh.geometry,idx=g.index?.array,p=g.attributes.position;
+  if(!idx||idx.length<chunk*2||!g.boundingSphere||Array.isArray(mesh.material)){
+   hits.length=0;ray.intersectObject(mesh,false,hits);return !!hits.length
+  }
+  inverse.copy(mesh.matrixWorld).invert();
+  local.copy(ray.ray).applyMatrix4(inverse);
+  if(!local.intersectsSphere(g.boundingSphere))return false;
+  ray.ray.at(ray.far,end).applyMatrix4(inverse);
+  const limit=local.origin.distanceToSquared(end);
+  if(g.boundingBox&&(!local.intersectsBox(g.boundingBox)||g.boundingBox.distanceToPoint(local.origin)**2>limit))return false;
+  let bounds=cache.get(g);
+  if(!bounds){
+   bounds=[];
+   for(let i=0;i<idx.length;i+=chunk){
+    const box=new T.Box3(),stop=Math.min(i+chunk,idx.length);
+    for(let j=i;j<stop;j++)box.expandByPoint(at.fromBufferAttribute(p,idx[j]));
+    bounds.push(box)
+   }
+   cache.set(g,bounds)
+  }
+  const side=mesh.material.side;
+  for(let i=0;i<bounds.length;i++){
+   const box=bounds[i];
+   if(!local.intersectsBox(box)||box.distanceToPoint(local.origin)**2>limit)continue;
+   const stop=Math.min((i+1)*chunk,idx.length);
+   for(let j=i*chunk;j<stop;j+=3){
+    A.fromBufferAttribute(p,idx[j]);B.fromBufferAttribute(p,idx[j+1]);C.fromBufferAttribute(p,idx[j+2]);
+    const hit=side===T.BackSide?local.intersectTriangle(C,B,A,true,at):local.intersectTriangle(A,B,C,side!==T.DoubleSide,at);
+    if(hit&&local.origin.distanceToSquared(hit)<=limit&&at.applyMatrix4(mesh.matrixWorld).distanceToSquared(ray.ray.origin)>=ray.near**2)return true
+   }
+  }
+  return false
+ }
+
+ // Test the narrow mesh first. A small touch allowance on the vertical
+ // centerline makes a distant head easier to reach without selecting walls.
+ function pick(x,y){
+  const r=world.getBoundingClientRect();
+  if(!r.width||!r.height||x<r.left||x>r.right||y<r.top||y>r.bottom)return null;
+  camera.updateMatrixWorld();
+  touched.set((x-r.left)*2/r.width-1,1-(y-r.top)*2/r.height);
+  ray.setFromCamera(touched,camera);ray.near=.055;ray.far=34;
+  const line=ray.ray, o=line.origin,d=line.direction;
+  let choice=null, distance=ray.far, allowance=0;
+  const accept=(item,t,margin=0)=>{
+   if(item&&t>.1&&t<distance){choice=item;distance=t;allowance=margin}
+  };
+  const hits=[];
+  for(const [g,item] of bodies){
+   if(item.aim.distanceToSquared(o)>36*36)continue;
+   for(const mesh of g.children)if(mesh.visible&&mesh.userData.independent){
+    hits.length=0;ray.intersectObject(mesh,false,hits);
+    if(hits.length)accept(item,hits[0].distance,.13)
+   }
+  }
+  if(d.z<-.01){
+   const t=(-12.955-o.z)/d.z,X=Math.abs(o.x+t*d.x),Y=o.y+t*d.y;
+   if(X<.59&&Y>5.74&&Y<6.91)accept(figures.get('father'),t,.26);
+   else if((X<.265&&Y>3.29&&Y<5.34)||(X<.86&&Y>4.93&&Y<5.26))accept(figures.get('crucifix'),t,.44);
+   else if(Y>2.76&&Y<6.11&&X<Math.min(1.49,(Y-2.64)*.73))accept(figures.get('altar'),t,.26);
+   const table=(-11.02-o.z)/d.z;
+   if(Math.abs(o.x+table*d.x)<1.65&&o.y+table*d.y>1.38&&o.y+table*d.y<2.51)accept(figures.get('altar'),table,.38)
+  }
+  const q=V();
+  const body=line.distanceSqToSegment(V(10.80,2.13,-9.48),V(12.06,2.07,-8.19),q);
+  if(body<.25*.25)accept(figures.get('recumbent'),q.distanceTo(o),.18);
+  if(!choice){
+   const pxToWorld=2*Math.tan(camera.fov*Math.PI/360)/(r.height*camera.zoom);
+   for(const [item,[foot,head,radius]] of anchors){
+    const ds=line.distanceSqToSegment(foot,head,q),t=q.distanceTo(o);
+    if(ds<(radius+Math.min(.10,t*pxToWorld*5))**2)accept(item,t,radius*.42)
+   }
+  }
+  if(!choice)return null;
+  // The same ray must be unobstructed by the actual static architecture.
+  // A closed gate, column, case frame or altar wall cancels a hidden target.
+  ray.far=distance-allowance-.025;
+  let hidden=false;
+  scene.traverseVisible(m=>{
+   if(hidden||!m.isMesh||m.isInstancedMesh||m.userData.independent||m.material?.transparent)return;
+   hidden=blocks(m,hits)
+  });
+  return hidden?null:choice
+ }
+
+ // Exact capsule clearance in the same local axes and radius as canWalk.
+ // Checking the continuous chord also rejects narrow corner cuts between
+ // samples. The spatial buckets extend two metres beyond each obstacle.
+ function clear(a,b){
+  const dx=b.x-a.x,dz=b.z-a.z,len2=dx*dx+dz*dz;
+  if(!canWalk(b.x,b.z))return false;
+  if(len2<1e-10)return true;
+  const n=Math.ceil(Math.sqrt(len2)/1.5);
+  let previous;
+  for(let j=0;j<=n;j++){
+   const x=a.x+dx*j/n,z=a.z+dz*j/n;
+   if(!canWalk(x,z))return false;
+   const set=cells.get(Math.floor(x/8)*65536+Math.floor(z/8));
+   if(!set||previous===set)continue;
+   previous=set;
+   for(const c of set){
+    const u=a.x-c.x,v=a.z-c.z;
+    if(c.r!==undefined){
+     const t=clamp(-(u*dx+v*dz)/len2,0,1);
+     if((u+t*dx)**2+(v+t*dz)**2<(c.r+.26)**2)return false;
+    }else{
+     const U=u*c.co-v*c.si,W=u*c.si+v*c.co;
+     const X=dx*c.co-dz*c.si,Z=dx*c.si+dz*c.co;
+     const w=c.w+.26,h=c.d+.26;
+     if(Math.abs(2*U+X)>=2*w+Math.abs(X)||Math.abs(2*W+Z)>=2*h+Math.abs(Z))continue;
+     if(Math.abs(U*Z-W*X)<w*Math.abs(Z)+h*Math.abs(X))return false
+    }
+   }
+  }
+  return true
+ }
+ function pathTo(item){
+  if(!item?.eye)return null;
+  const start={x:player.p.x,z:player.p.z},end={x:item.eye.x,z:item.eye.z};
+  if(!canWalk(start.x,start.z)||!canWalk(end.x,end.z))return null;
+  if(clear(start,end))return [end];
+  // Sparse weighted A*. No grid is built during loading or free movement.
+  const step=.4,seen=new Map(),heap=[];
+  function push(p){
+   let i=heap.length;
+   while(i&&heap[(i-1)>>1].rank>p.rank){heap[i]=heap[(i-1)>>1];i=(i-1)>>1}
+   heap[i]=p
+  }
+  function pop(){
+   const a=heap[0],last=heap.pop();
+   if(heap.length){
+    let i=0;
+    while(i*2+1<heap.length){
+     let k=i*2+1;
+     if(k+1<heap.length&&heap[k+1].rank<heap[k].rank)k++;
+     if(heap[k].rank>=last.rank)break;
+     heap[i]=heap[k];i=k
+    }
+    heap[i]=last
+   }
+   return a
+  }
+  const first={...start,i:0,j:0,key:0,cost:0,rank:0};
+  push(first);seen.set(0,first);
+  while(heap.length&&seen.size<27000){
+   const p=pop();
+   if(seen.get(p.key)!==p)continue;
+   if(Math.hypot(end.x-p.x,end.z-p.z)<.85&&clear(p,end)){
+    const chain=[end];
+    for(let a=p;a;a=a.parent)chain.push(a);
+    const result=[];
+    for(let i=chain.length-1;i>0;){
+     let k=0;
+     while(k<i-1&&!clear(chain[i],chain[k]))k++;
+     result.push({x:chain[k].x,z:chain[k].z});i=k
+    }
+    return result
+   }
+   for(let u=-1;u<=1;u++)for(let v=-1;v<=1;v++){
+    if(!u&&!v)continue;
+    const i=p.i+u,j=p.j+v,key=i*2048+j,cost=p.cost+step*(u&&v?Math.SQRT2:1);
+    if((seen.get(key)?.cost??Infinity)<=cost+1e-6)continue;
+    const x=start.x+i*step,z=start.z+j*step;
+    if(!clear(p,{x,z}))continue;
+    const node={i,j,x,z,key,cost,parent:p,rank:cost+1.08*Math.hypot(x-end.x,z-end.z)};
+    seen.set(key,node);push(node)
+   }
+  }
+  return null
+ }
+ return {items,pick,pathTo}
+}
+// The lower edge of the screen crops the wax pillar as a foreground object.
+function makeVotive(parent) {
+  const canvas = document.createElement('canvas');
+  canvas.className = 'sv-votive';
+  canvas.setAttribute('aria-hidden', 'true');
+  canvas.hidden = true;
+  parent.append(canvas);
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let ctx, wax, timer, active = false;
+
+  function gradient(g, stops) {
+    for (const [at, color] of stops) g.addColorStop(at, color);
+    return g;
+  }
+  function fill(c, color, d) {
+    c.fillStyle = color;
+    c.fill(new Path2D(d));
+  }
+  function light(c, x, y, rx, ry, stops) {
+    c.save();
+    c.translate(x, y);
+    c.scale(rx, ry);
+    c.fillStyle = gradient(c.createRadialGradient(0, 0, 0, 0, 0, 1), stops);
+    c.fillRect(-1, -1, 2, 2);
+    c.restore();
+  }
+  function prepare() {
+    const size = devicePixelRatio > 1 ? 480 : 300;
+    wax = document.createElement('canvas');
+    canvas.width = canvas.height = wax.width = wax.height = size;
+    ctx = canvas.getContext('2d');
+    const c = wax.getContext('2d');
+    ctx.scale(size / 200, size / 200);
+    c.scale(size / 200, size / 200);
+
+    // Uneven melted rim, translucent beeswax and a shallow pool around the wick.
+    const body = new Path2D('M67 135 Q68 129 83 128 Q102 124 123 129 Q134 131 134 136 L135 202 H66 Z');
+    c.save();
+    c.clip(body);
+    c.fillStyle = gradient(c.createLinearGradient(66,0,135,0), [
+      [0,'#864b25'],[.06,'#b17b47'],[.24,'#e1ae71'],[.46,'#ffe0a2'],
+      [.69,'#ebba79'],[.94,'#ab6e35'],[1,'#774019']
+    ]);
+    c.fillRect(65,124,71,78);
+    light(c,100,128,52,63,[[0,'#ffffee'],[.34,'#ffda77'],[.7,'#ff8b2190'],[1,'#ff7d1800']]);
+    c.fillStyle = gradient(c.createLinearGradient(0,150,0,204),[[0,'#41200a00'],[1,'#33150654']]);
+    c.fillRect(65,150,71,55);
+    fill(c,'#fef3c344','M75 138 Q80 140 79 148 C77 158 82 169 78 169 Q75 169 76 161 Z');
+    fill(c,'#fff7c736','M119 140 Q124 135 125 140 Q124 146 124 151 C124 155 121 155 121 150 Z');
+    c.restore();
+    fill(c,'#ffde83','M67 135 Q67 130 81 128 C92 127 96 124 109 127 Q135 127 134 136 Q130 141 120 141 C99 147 93 141 82 142 Q70 140 67 135Z');
+    light(c,99,135,31,8,[[0,'#fff5d0'],[.52,'#ffcf59'],[.76,'#d18c2d'],[1,'#ffdf7800']]);
+    fill(c,'#fff6b8','M67 135 Q77 142 95 141 Q123 144 134 135 C128 144 76 148 67 135Z');
+    fill(c,'#3e210f','M98.4 135 Q99 127 96.4 122 L100 121 Q103 130 101 135 Z');
+  }
+
+  function paint() {
+    const t = reduced.matches ? 0 : performance.now() / 1000;
+    const flutter = .59*Math.sin(7.1*t) + .25*Math.sin(16.3*t) + .16*Math.sin(23*t);
+    const lean = 2.3*Math.sin(4.4*t) + 1.7*Math.sin(8.3*t) + flutter;
+    const tip = 77 + 3*flutter + 1.6*Math.cos(11.2*t);
+    ctx.clearRect(0,0,200,200);
+    ctx.drawImage(wax,0,0,200,200);
+    ctx.globalAlpha = .85 + .13*flutter;
+    light(ctx,100,109,88,97,[[0,'#fff69ee0'],[.18,'#ffd56187'],[.44,'#ffac3636'],[.73,'#ff9b2212'],[1,'#ff942400']]);
+    light(ctx,100,117,29,48,[[0,'#ffeda5ac'],[.44,'#ffbe4890'],[1,'#ff8c1d00']]);
+    ctx.globalAlpha = 1;
+    const flame = gradient(ctx.createLinearGradient(0,tip,0,130),[
+      [0,'#f78a23b0'],[.25,'#ffbc35'],[.69,'#fff098'],[.85,'#ffdb74'],[1,'#847aff66']
+    ]);
+    const x = 101 + lean;
+    fill(ctx,flame,`M99 129 C80 121 ${99+lean} 99 ${x} ${tip} C${104+lean} 98 122 121 99 129Z`);
+    fill(ctx,'#fffde3',`M99 125 C86 119 ${99+lean} 99 ${x} ${tip+7} C${103+lean} 100 114 118 99 125Z`);
+    light(ctx,100,127,8,10,[[0,'#29213ec4'],[.66,'#6257b573'],[1,'#5356ce00']]);
+    fill(ctx,'#462116','M98.7 132 Q99.3 125 96 121 L98.6 120 Q102 125 101 132 Z');
+    light(ctx,97.6,120.5,2.6,3.1,[[0,'#ffe597'],[.48,'#ff822d'],[1,'#af1a0000']]);
+  }
+  function sync() {
+    clearInterval(timer);
+    if (!active || document.hidden) return;
+    paint();
+    if (!reduced.matches) timer = setInterval(paint, 50);
+  }
+  return {
+    start() {
+      if (active) return;
+      if (!wax) prepare();
+      active = true;
+      canvas.hidden = false;
+      document.addEventListener('visibilitychange', sync);
+      reduced.addEventListener('change', sync);
+      sync();
+    },
+    stop() {
+      active = false;
+      canvas.hidden = true;
+      clearInterval(timer);
+      document.removeEventListener('visibilitychange', sync);
+      reduced.removeEventListener('change', sync);
+    }
+  };
+}
+// Sanctuary controls live in the same world as the free walk and guided visit.
+let visitTools;
+function makeVisitTools(world){
+ const controls=$('sanctuaryActions'),bar=$('statueNav'),enroute=$('approachBar');
+ const exit=$('endPrayer'),veil=$('visitVeil'),votive=makeVotive(exit);
+ let routes,collection,angel,walk=null,selection=null,origin=null,prayer=null;
+ let viewZoom=1,prayerTime=0,firstPrayer=true,tapTimer=0;
+ function catalogue(){
+  if(!routes){
+   routes=makePilgrimRoutes();
+   angel=routes.items.find(q=>q.id==='angel');
+   collection=[angel,...routes.items.filter(q=>q!==angel&&q.id!=='altar')];
+  }
+  return routes;
+ }
+ const wake=()=>{lastAction=performance.now()};
+ const remember=()=>({p:player.p.clone(),yaw:player.yaw,pitch:player.pitch,zoom:camera.zoom,flying:player.flying});
+ function restore(v){
+  player.p.copy(v.p);player.yaw=v.yaw;player.pitch=v.pitch;player.flying=v.flying;
+  magnify(v.zoom);refresh();wake()
+ }
+ function soften(ms=295){
+  if(reduced||!veil.animate)return;
+  for(const anim of veil.getAnimations())anim.cancel();
+  veil.animate([{opacity:.83},{opacity:0}],{duration:ms,easing:'ease-out'})
+ }
+ function sync(){
+  const active=!touring&&!prayer,inside=!player.flying&&Math.hypot(player.p.x,player.p.z)<16.05;
+  const normal=active&&inside&&!selection&&!walk;
+  if(controls.hidden===normal)controls.hidden=!normal;
+  if($('statues').hidden===normal)$('statues').hidden=!normal;
+  if(bar.hidden===!!(active&&selection&&!walk))bar.hidden=!(active&&selection&&!walk);
+  if(enroute.hidden===!!(active&&walk))enroute.hidden=!(active&&walk)
+ }
+ function cancelTap(){clearTimeout(tapTimer);tapTimer=0}
+ function reset(){
+  const reframed=!!selection;
+  cancelTap();walk=selection=origin=null;
+  if(reframed)magnify(1);
+  sync();wake()
+ }
+ function interrupt(){
+  cancelTap();
+  if(!walk)return false;
+  reset();return true
+ }
+ function stopInput(){
+  keys.clear();stickX=stickY=0;$('pad').firstChild.style.transform='';
+  $('guide').classList.remove('show');closePanels()
+ }
+ function fixedView(item){
+  // Preserve the familiar portrait framing of the first aisle angel.
+  if(item===angel){
+   const [,fly,x,y,z,tx,ty,tz]=views[6],u=camera.aspect<.86?.152:0;
+   const px=mix(x,tx,u),pz=mix(z,tz,u);
+   player.p.set(px,ground(px,pz)+1.64,pz);aim(V(tx,ty,tz));viewZoom=1;
+  }else{
+   player.p.copy(item.eye);aim(item.aim);viewZoom=clamp(item.zoom,1,3.6)
+  }
+  player.flying=false;magnify(viewZoom);refresh();wake()
+ }
+ function present(item,arrived=false){
+  walk=null;selection=item.id==='altar'?null:item;
+  if(!arrived){soften();fixedView(item)}
+  else{viewZoom=camera.zoom;magnify(viewZoom);wake()}
+  if(selection){
+   const index=collection.indexOf(selection)+1;
+   const counter=$('statuePosition');
+   counter.textContent=index+' / '+collection.length;
+   counter.setAttribute('aria-label',(item.title||'Statue')+', '+index+' of '+collection.length);
+  }else origin=null;
+  sync()
+ }
+ function browse(){
+  catalogue();stop();stopInput();cancelTap();origin=remember();
+  present(angel);world.focus({preventScroll:true})
+ }
+ function step(delta){
+  if(!selection)return;
+  const i=collection.indexOf(selection);
+  present(collection[(i+delta+collection.length)%collection.length])
+ }
+ function back(){
+  if(!origin)return;
+  const v=origin;reset();soften();restore(v);sync();world.focus({preventScroll:true})
+ }
+ $('statues').onclick=browse;
+ $('prevStatue').onclick=()=>step(-1);
+ $('nextStatue').onclick=()=>step(1);
+ $('leaveStatues').onclick=back;
+ $('stopApproach').onclick=()=>{interrupt();world.focus()};
+ function begin(item){
+  if(!item||player.flying||prayer||selection||walk)return;
+  const path=catalogue().pathTo(item);
+  if(!path){note('Move closer for a clear path');return}
+  stop();stopInput();origin=remember();
+  if(reduced){present(item);return}
+  const points=[{x:player.p.x,z:player.p.z,at:0}];
+  let length=0;
+  for(const q of path){
+   const last=points[points.length-1],d=Math.hypot(q.x-last.x,q.z-last.z);
+   if(d<.00001)continue;
+   length+=d;points.push({x:q.x,z:q.z,at:length})
+  }
+  // Ramp gently to walking pace. Use the same collision test as the pad.
+  const duration=Math.max(1.06,length/3.45+.62);
+  walk={points,length,duration,item,elapsed:0,index:1};
+  wake();sync()
+ }
+ function follow(dt){
+  const w=walk,p=player.p;w.elapsed+=dt;
+  const t=clamp(w.elapsed/w.duration,0,1),edge=Math.min(.31,.61/w.duration);
+  const fraction=(t<edge?t*t/(2*edge):t>1-edge?1-edge-(1-t)**2/(2*edge):t-edge/2)/(1-edge);
+  const dist=clamp(fraction,0,1)*w.length;
+  if(w.points.length>1){
+   while(w.index<w.points.length-1&&dist>w.points[w.index].at)w.index++;
+   const a=w.points[w.index-1],b=w.points[w.index],u=clamp((dist-a.at)/(b.at-a.at),0,1);
+   const x=mix(a.x,b.x,u),z=mix(a.z,b.z,u);
+   if(!canWalk(x,z)){interrupt();note('Move closer for a clear path');return}
+   p.set(x,mix(p.y,ground(x,z)+1.64,1-Math.exp(-dt*18)),z)
+  }
+  const item=w.item,start=smooth(0,.73,w.elapsed),finish=smooth(0,Math.min(1.32,w.duration),w.duration-w.elapsed);
+  const dx=p.x-item.aim.x,dz=p.z-item.aim.z;
+  const angle=Math.atan2(dx,dz)-origin.yaw;
+  player.yaw=origin.yaw+Math.atan2(Math.sin(angle),Math.cos(angle))*start;
+  player.pitch=mix(origin.pitch,Math.atan2(item.aim.y-p.y,Math.hypot(dx,dz)),start);
+  const z=mix(mix(1,origin.zoom,1-start),item.zoom,1-finish);
+  if(Math.abs(z-camera.zoom)>.001)magnify(z);
+  if(t===1){
+   player.p.copy(item.eye);aim(item.aim);magnify(item.zoom);present(item,true)
+  }
+ }
+ function single(x,y){
+  if(player.flying||prayer||selection||walk||touring||keys.size)return;
+  cancelTap();
+  tapTimer=setTimeout(()=>{
+   tapTimer=0;
+   if(document.hidden||$('send').open||!$('manual').hidden||prayer||selection||walk||touring||player.flying||keys.size||stickX||stickY)return;
+   const item=catalogue().pick(x,y);
+   if(item)begin(item)
+  },390)
+ }
+ function prayerLens(){
+  const half=camera.fov*Math.PI/360;
+  const zoom=Math.tan(half)/Math.max(.443,.258/camera.aspect);
+  return clamp(zoom,1,3.6)
+ }
+ function pray(){
+  if(prayer)return;
+  stop();cancelTap();stopInput();
+  prayer=remember();prayerTime=reduced?2:0;
+  $('hud').inert=true;world.inert=true;document.body.classList.add('praying');
+  soften(650);player.flying=false;player.p.set(0,ground(0,-4.25)+1.64,-4.25);
+  aim(V(0,3.67,-13.05));magnify(prayerLens()*(reduced?1:.92));
+  exit.hidden=false;exit.classList.toggle('show-tip',firstPrayer);firstPrayer=false;
+  votive.start();sync();exit.focus({preventScroll:true});wake()
+ }
+ function leavePrayer(){
+  if(!prayer)return;
+  const v=prayer;prayer=null;votive.stop();exit.hidden=true;exit.classList.remove('show-tip');
+  document.body.classList.remove('praying');$('hud').inert=false;world.inert=false;
+  soften(360);restore(v);sync();world.focus({preventScroll:true})
+ }
+ $('pray').onclick=pray;exit.onclick=leavePrayer;
+ function advance(dt){
+  if(prayer){
+   if(prayerTime<1.4){
+    prayerTime+=dt;magnify(prayerLens()*(.92+.08*smooth(0,1.4,prayerTime)))
+   }
+   return true
+  }
+  if(walk){follow(dt);return true}
+  return false
+ }
+ function key(e){
+  const code=e.code;
+  if(prayer){
+   if(code==='Escape'||code==='KeyP'){e.preventDefault();leavePrayer()}
+   if(code==='KeyM'&&!e.repeat)$('audio').click();
+   return true
+  }
+  if(code==='Escape'&&$('manual').hidden&&(selection||walk)){if(walk)interrupt();else back();return true}
+  if(code==='KeyP'&&$('manual').hidden&&!controls.hidden&&!e.repeat){pray();return true}
+  if(selection&&(code==='ArrowLeft'||code==='ArrowRight')&&!e.shiftKey){
+   e.preventDefault();if(!e.repeat)step(code==='ArrowLeft'?-1:1);return true
+  }
+  return false
+ }
+ function resetDetail(){
+  if(selection)fixedView(selection);else magnify(1)
+ }
+ function resizeVisit(){
+  if(prayer)magnify(prayerLens());
+  else if(selection)fixedView(selection);
+  wake()
+ }
+ addEventListener('blur',cancelTap);
+ return {sync,reset,interrupt,advance,cancelTap,single,step,key,resizeVisit,catalogue,
+  canSwipe:()=>!!selection&&camera.zoom<=viewZoom+.04,
+  get baseZoom(){return selection?viewZoom:1},
+  resetDetail,
+  get active(){return !!walk||!!prayer&&prayerTime<1.4},
+  get target(){return walk?.item.id||selection?.id||null},
+  get isPraying(){return !!prayer}}
 }
 function setupControls(){
  for(const evt of ['pointerdown','pointermove','keydown','resize','focus','visibilitychange'])addEventListener(evt,()=>{lastAction=performance.now()},{passive:true});
@@ -4320,12 +4956,7 @@ function setupControls(){
  document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseBed();else listen()});
  addEventListener('pagehide',pauseBed);addEventListener('pageshow',e=>{if(e.persisted)listen()});
  const world=$('world');
- const statues=$('statues');
- statues.querySelector('span').textContent='See statues';
- statues.onclick=()=>{jumpTo(6);world.focus()};
- const hidePrompt=()=>{statues.hidden=true};
- for(const el of [world,$('pad'),$('mode'),$('tour'),$('help')])el.addEventListener('pointerdown',hidePrompt);
- addEventListener('keydown',e=>{if(!['Tab','Enter','Space'].includes(e.code))hidePrompt()});
+ visitTools=makeVisitTools(world);
  $('mode').onclick=switchMode;$('tour').onclick=flyover;
  $('help').onclick=()=>{const show=$('manual').hidden;closePanels();$('manual').hidden=!show;$('help').setAttribute('aria-expanded',String(show))};
  $('manual').querySelector('button').onclick=()=>{closePanels();$('help').focus()};
@@ -4334,9 +4965,10 @@ function setupControls(){
  const moving=['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyQ','KeyE','KeyI','KeyJ','KeyK','KeyL'];
  addEventListener('keydown',e=>{
   if(e.ctrlKey||e.altKey||e.metaKey)return;
-  const c=e.code;
+  const c=e.code;visitTools.cancelTap();
+  if(!$('send').open&&visitTools.key(e))return;
   if($('send').open||(c==='Space'&&e.target.closest('button,a,input')))return;
-  if(moving.includes(c)){e.preventDefault();stop();closePanels();keys.add(c);return}
+  if(moving.includes(c)){e.preventDefault();stop();visitTools.reset();closePanels();keys.add(c);return}
   if(c.startsWith('Shift')){keys.add(c);return}
   if(c==='Space')e.preventDefault();
   if(e.repeat)return;
@@ -4356,20 +4988,43 @@ function setupControls(){
  const fingers=new Map();
  const gap=()=>{const [a,b]=fingers.values();return Math.max(8,Math.hypot(b[0]-a[0],b[1]-a[1]))};
  const inspectAt=(x,y)=>{
-  if(camera.zoom>1.04){magnify(1);return}
+  if(camera.zoom>visitTools.baseZoom+.04){visitTools.resetDetail();return}
   camera.updateMatrixWorld();
   const r=world.getBoundingClientRect();
   aim(V((x-r.left)*2/r.width-1,1-(y-r.top)*2/r.height,.2).unproject(camera));
-  magnify(2.35)
+  magnify(visitTools.baseZoom*2.35)
  };
- $('resetZoom').onclick=()=>{magnify(1);world.focus()};
+ $('resetZoom').onclick=()=>{visitTools.interrupt();visitTools.resetDetail();world.focus()};
+ let swipe=null;
+ // Some mobile browsers skip a simulated click after a quick swipe. Handle
+ // the next deliberate tap on a visit control at touchend, only once.
+ for(const button of document.querySelectorAll('.visit-bar button,#tour,#mode,#resetZoom')){
+  let start=null;
+  button.addEventListener('touchstart',e=>{
+   start=e.touches.length===1?e.touches[0]:null
+  },{passive:true});
+  button.addEventListener('touchcancel',()=>{start=null},{passive:true});
+  button.addEventListener('touchend',e=>{
+   const a=start,b=e.changedTouches[0];start=null;
+   if(!a||!b||e.touches.length||!e.cancelable)return;
+   e.preventDefault();
+   if(Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)>12||!button.contains(document.elementFromPoint(b.clientX,b.clientY)))return;
+   button.click()
+  },{passive:false})
+ }
+ addEventListener('pointerdown',e=>{
+  if(e.target!==world){visitTools.cancelTap();prior=null}
+ },true);
  world.onpointerdown=e=>{
-  closePanels();stop();world.focus();world.setPointerCapture(e.pointerId);
+  closePanels();world.focus({preventScroll:true});world.setPointerCapture(e.pointerId);
+  const interrupted=visitTools.interrupt();
   fingers.set(e.pointerId,[e.clientX,e.clientY]);
   if(fingers.size===1){
-   drag=[e.clientX,e.clientY,e.pointerId];tap=[e.clientX,e.clientY,e.timeStamp];
+   drag=[e.clientX,e.clientY,e.pointerId];swipe=null;
+   tap=interrupted?null:[e.clientX,e.clientY,e.timeStamp];
+   if(interrupted)prior=null;
   }else{
-   tap=prior=drag=null;span=gap();
+   stop();tap=prior=drag=swipe=null;span=gap();
   }
  };
  world.onpointermove=e=>{
@@ -4378,36 +5033,47 @@ function setupControls(){
   if(fingers.size>=2){
    const next=gap();magnify(camera.zoom*next/span);span=next;return
   }
-  if(!drag||drag[2]!==e.pointerId)return;
-  if(tap&&Math.hypot(tap[0]-e.clientX,tap[1]-e.clientY)>9)tap=null;
+  if(!drag||drag[2]!==e.pointerId||swipe)return;
+  const dx=e.clientX-drag[0],dy=e.clientY-drag[1];
+  if(tap){
+   if(Math.hypot(dx,dy)<8)return;
+   tap=prior=null;
+   if(visitTools.canSwipe()&&Math.abs(dx)>Math.abs(dy)*1.25){swipe=drag;return}
+  }
+  stop();
   const s=(e.pointerType==='touch'?.004:.0033)/camera.zoom;
-  player.yaw-=(e.clientX-drag[0])*s;player.pitch=clamp(player.pitch-(e.clientY-drag[1])*s,-1.545,1.54);
+  player.yaw-=dx*s;player.pitch=clamp(player.pitch-dy*s,-1.545,1.54);
   drag=[e.clientX,e.clientY,e.pointerId]
  };
  world.onpointerup=e=>{
-  if(tap&&e.timeStamp-tap[2]<290){
+  if(swipe&&swipe[2]===e.pointerId){
+   const dx=e.clientX-swipe[0];
+   if(Math.abs(dx)>40)visitTools.step(dx<0?1:-1)
+  }else if(tap&&e.timeStamp-tap[2]<290){
    if(prior&&tap[2]-prior[2]<390&&Math.hypot(tap[0]-prior[0],tap[1]-prior[1])<32){
-    inspectAt(tap[0],tap[1]);prior=null;
-   }else prior=tap;
+    stop();inspectAt(tap[0],tap[1]);prior=null
+   }else{
+    prior=tap;visitTools.single(tap[0],tap[1])
+   }
   }
-  tap=null
+  tap=swipe=null
  };
  world.onlostpointercapture=e=>{
-  fingers.delete(e.pointerId);tap=null;drag=null;
+  fingers.delete(e.pointerId);tap=drag=swipe=null;
   if(fingers.size===1){const [id,p]=fingers.entries().next().value;drag=[...p,id]}
  };
  world.oncontextmenu=e=>e.preventDefault();
  const pad=$('pad');
  const steer=e=>{const r=pad.getBoundingClientRect(),x=e.clientX-r.x-r.width/2,y=e.clientY-r.y-r.height/2,t=Math.max(31,Math.hypot(x,y));stickX=x/t;stickY=y/t;pad.firstChild.style.transform='translate('+stickX*30+'px,'+stickY*30+'px)'};
- pad.onpointerdown=e=>{stop();pad.setPointerCapture(e.pointerId);steer(e)};
+ pad.onpointerdown=e=>{stop();visitTools.reset();pad.setPointerCapture(e.pointerId);steer(e)};
  pad.onpointermove=e=>{if(pad.hasPointerCapture(e.pointerId))steer(e)};
  pad.onlostpointercapture=()=>{stickX=stickY=0;pad.firstChild.style.transform=''};
  for(const b of $('lift').children){
-  b.onpointerdown=e=>{stop();b.setPointerCapture(e.pointerId);keys.add(b.dataset.key)};
+  b.onpointerdown=e=>{stop();visitTools.reset();b.setPointerCapture(e.pointerId);keys.add(b.dataset.key)};
   b.onlostpointercapture=()=>keys.delete(b.dataset.key)
  }
  addEventListener('blur',()=>{fingers.clear();tap=prior=drag=null;keys.clear();pad.onlostpointercapture();last=0});
- addEventListener('resize',resize);
+ addEventListener('resize',()=>{resize();visitTools.resizeVisit()});
 }
 async function boot(){
  resize();await loadMaps();lightValley();makeChurch(ctx);const nave=makeInterior(ctx);makeVillage(ctx);makeApproach(ctx);makeTrees(ctx);makeTerrain();
@@ -4417,7 +5083,7 @@ async function boot(){
  jumpTo(Math.max(0,entry));
  if(options.get('tour')==='1')flyover();
  if(options.has('qa')&&['127.0.0.1','localhost'].includes(location.hostname)){
-  window.inspectValley={player,scene,camera,renderer,ground,canWalk,occupied,move,display,keys,jumpTo,route,updateTour,
+  window.inspectValley={visitTools,hasPausedTour,player,scene,camera,renderer,ground,canWalk,occupied,move,display,keys,jumpTo,route,updateTour,
     get frames(){return frames},get tourTime(){return tourTime},get touring(){return touring}};
  }
  requestAnimationFrame(frame)

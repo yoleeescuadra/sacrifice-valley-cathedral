@@ -41,16 +41,7 @@ header{padding-top:max(22px,env(safe-area-inset-top))}
 #dock #mode,#dock #tour{min-width:clamp(88px,25vw,106px);min-height:44px;padding:0 12px;color:inherit;background:none}
 #dock #mode:hover,#dock #tour:hover,#dock button:focus-visible{background:#fffaf0;color:#233334}
 #dock #tour.on{background:#f5e7c8;color:#233334}
-#statues{position:absolute;bottom:max(103px,calc(env(safe-area-inset-bottom) + 91px));left:50%;transform:translateX(-50%);border-color:#ffdfa888;background:#102326de;color:#fff0ce;font:600 14px system-ui,sans-serif;min-height:44px;padding:0 14px 0 18px;white-space:nowrap;gap:4px}
-#statues[hidden],#hud:has(.panel:not([hidden])) #statues{display:none}
-#statues svg{width:16px}
 #pad:after{content:"";position:absolute;inset:7px;pointer-events:none;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 84'%3E%3Cpath stroke='white' opacity='.62' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' fill='none' d='M37 6l5-4 5 4M37 78l5 4 5-4M6 37l-4 5 4 5M78 37l4 5-4 5'/%3E%3C/svg%3E")}
-@media(max-width:600px){
- #statues{bottom:max(94px,calc(env(safe-area-inset-bottom) + 80px));font-size:12px;padding:0 10px;right:17px;left:auto;transform:none}
-}
-@media(max-height:510px) and (orientation:landscape){
- #statues{bottom:95px}
-}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 #send{padding:0;border:1px solid #fff4;border-radius:24px;background:#132725;color:#fff7eb;max-width:min(420px,95vw);width:100%;font:15px/1.45 system-ui,sans-serif;box-shadow:0 22px 72px #0005}
 #send::backdrop{background:#061616a8;backdrop-filter:blur(5px)}
@@ -65,3 +56,73 @@ header{padding-top:max(22px,env(safe-area-inset-top))}
 #send #qr{font-size:13px;margin-top:4px;color:#ebd6ac}
 #send #copied{min-height:20px;font-size:13px;color:#b8efda}
 #send [hidden]{display:none}
+/* Contextual actions share a single row. No extra strip during the guided tour. */
+.visit-bar{position:absolute;bottom:max(104px,calc(env(safe-area-inset-bottom) + 90px));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:0;border:1px solid #ffdda578;border-radius:28px;background:#102427eb;box-shadow:0 4px 20px #14201f26;backdrop-filter:blur(14px);color:#fff2d9;pointer-events:auto;white-space:nowrap}
+.visit-bar[hidden],.visit-bar button[hidden],#endPrayer[hidden],#hud:has(.panel:not([hidden])) .visit-bar{display:none}
+.visit-bar button{min-height:45px;min-width:44px;gap:4px;background:transparent;box-shadow:none;backdrop-filter:none;border:none;color:inherit;position:relative;font-size:14px}
+.visit-bar button:focus-visible,.visit-bar button:active{background:#fae9c8;color:#172d32}
+@media(hover:hover){.visit-bar button:hover{background:#fae9c8;color:#172d32}}
+.visit-bar svg{width:18px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#pray{padding:0 15px;color:#ffdc99}
+#pray:is(:hover,:active,:focus-visible){color:#9b5a15;background:#fae9c8}
+#statues{padding:0 12px 0 16px}
+#statues svg{width:14px}
+#statues:before,#leaveStatues:before{content:"";height:17px;width:1px;background:#dbd4b961;position:absolute;left:0}
+#prevStatue,#nextStatue{padding:0}
+#statuePosition{font:500 12px/1.15 system-ui,sans-serif;color:#f8e1b9;font-variant-numeric:tabular-nums;text-align:center;min-width:42px}
+#leaveStatues{padding:0 16px}
+#stopApproach{padding:0 18px 0 15px}
+#stopApproach svg{width:16px}
+@media(pointer:coarse),(max-width:790px){
+ .visit-bar{bottom:max(94px,calc(env(safe-area-inset-bottom) + 80px));left:auto;right:max(16px,env(safe-area-inset-right));transform:none}
+ .visit-bar button{font-size:13px}
+ #statues{padding:0 9px 0 12px}
+ #pray{padding:0 12px}
+ #leaveStatues{padding:0 12px}
+}
+@media(max-width:348px){
+ .visit-bar{right:9px}
+ .visit-bar button{font-size:12px;gap:3px}
+ #pray{padding:0 9px}
+ #statues{padding:0 7px 0 10px}
+ #leaveStatues{padding:0 10px}
+ #statuePosition{min-width:34px}
+}
+@media(max-width:306px){
+ .visit-bar{bottom:207px;left:50%;right:auto;width:max-content;transform:translateX(-50%)}
+}
+@media(orientation:landscape) and (pointer:coarse) and (max-height:550px){
+ .visit-bar{bottom:max(16px,env(safe-area-inset-bottom));right:max(14px,env(safe-area-inset-right))}
+}
+@media(orientation:landscape) and (pointer:coarse) and (max-width:654px){
+ .visit-bar{bottom:88px}
+}
+@media(orientation:landscape) and (max-height:550px){
+ #hud:has(#statueNav:not([hidden])) #identity>div,#hud:has(#resetZoom:not([hidden])) #identity>div{display:none}
+}
+@media(pointer:coarse){#lift button{min-height:44px}}
+/* A screen-sized exit target leaves the devotional view free of chrome. */
+#endPrayer{position:fixed;inset:0;z-index:4;display:block;border:0;border-radius:0;width:100%;height:100%;margin:0;padding:0;box-shadow:none;backdrop-filter:none;outline-offset:-4px;touch-action:none;cursor:pointer;-webkit-tap-highlight-color:transparent;background:radial-gradient(ellipse at 50% 41%,transparent 38%,rgba(55,32,10,.05) 70%,#190f0866 115%),linear-gradient(0deg,#120d0996,transparent 20%)}
+#endPrayer:focus-visible{outline:2px solid #ffdfa2}
+body.praying #hud{opacity:0;visibility:hidden}
+body.praying #world{cursor:default}
+#visitVeil{position:fixed;inset:0;z-index:6;background:#101c1d;opacity:0;pointer-events:none}
+#prayerHint{display:block;position:absolute;top:max(5%,calc(env(safe-area-inset-top) + 8px));left:0;right:0;text-align:center;opacity:0;color:#fffcf6;font:500 14px/1.5 system-ui,sans-serif;text-shadow:0 1px 6px #07191d,0 1px 2px #07191d}
+#prayerHint span{padding:6px 13px;border-radius:18px;background:#112723c7}
+@media(min-aspect-ratio:4/5){#prayerHint{left:auto;right:max(16px,env(safe-area-inset-right));font-size:13px}}
+@media(orientation:landscape) and (max-height:480px){#prayerHint{top:max(6%,calc(env(safe-area-inset-top) + 9px))}}
+#endPrayer.show-tip #prayerHint{animation:prayer-tip 2.75s both}
+@keyframes prayer-tip{0%,8%,100%{opacity:0}25%,78%{opacity:1}}
+@media(prefers-reduced-motion:reduce){#endPrayer.show-tip #prayerHint{animation-timing-function:step-end}}
+canvas.sv-votive {
+  position: absolute;
+  bottom: var(--votive-bottom, -1px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(104px, 22vh, 218px);
+  width: clamp(104px, 22dvh, 218px);
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  cursor: default;
+}
