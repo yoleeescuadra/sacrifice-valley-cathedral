@@ -1,7 +1,7 @@
 import * as THREE from './three.module.js';
 const options=new URLSearchParams(location.search);
 const destinations=['cathedral','bridge','cross','steps','sanctuary','dome','angel','shrine','santiago'];
-const ASSETS={"concrete.jpg":"art/concrete.webp","earth.jpg":"art/earth.webp","grass.jpg":"art/grass.webp","iron.jpg":"art/iron.webp","marble.jpg":"art/marble.webp","road.jpg":"art/road.webp","roof.jpg":"art/roof.webp","sky.jpg":"art/sky.webp","stone.jpg":"art/stone.webp","wall.jpg":"art/wall.webp"},HYMN='art/stillness.mp3';
+const ASSETS={"concrete.jpg":"art/concrete.webp","earth.jpg":"art/earth.webp","grass.jpg":"art/grass.webp","iron.jpg":"art/iron.webp","marble.jpg":"art/marble.webp","road.jpg":"art/road.webp","roof.jpg":"art/roof.webp","sky.jpg":"art/sky.webp","stone.jpg":"art/stone.webp","wall.jpg":"art/wall.webp"},HYMN='art/stillness.mp3?v=2';
 const lite=matchMedia('(pointer:coarse)').matches || innerWidth<=720 || (navigator.deviceMemory||8)<=4;
 const T=THREE, V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z), TAU=Math.PI*2;
 const clamp=(n,a,b)=>Math.min(b,Math.max(a,n)), smooth=(a,b,v)=>{const u=clamp((v-a)/(b-a),0,1);return u*u*(3-2*u)};
