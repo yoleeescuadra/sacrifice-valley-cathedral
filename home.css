@@ -32,19 +32,22 @@ header{padding:max(24px,env(safe-area-inset-top)) 3.75vw 16px}
 .brand span{display:block;margin-top:6px;font:600 10px/1.2 system-ui,sans-serif;text-transform:uppercase;letter-spacing:2.1px}
 .brand svg{height:50px;width:42px;color:var(--gold);stroke-width:1.55}
 nav,button,.actions,a,.arrows{gap:10px}
-button,.actions a,nav a,.browse,footer a,.line a,#visit{font-size:14px;font-weight:600;justify-content:center}
+button,.actions a,nav a,footer a,.line a,#visit{font-size:14px;font-weight:600;justify-content:center}
 button:hover,.actions a:hover,.arrows button:hover{background:var(--ivory);color:var(--bg)}
-.intro{text-align:center;padding:clamp(100px,28vh,370px) 16px max(16px,env(safe-area-inset-bottom))}
+.intro{text-align:center;padding:clamp(100px,28vh,370px) 16px max(clamp(28px,6svh,78px),env(safe-area-inset-bottom))}
 h1{font-size:clamp(42px,min(6.25vw,8.6vh),100px);text-shadow:0 3px 24px #0419198a;text-wrap:balance}
 h1 em{font-weight:400;color:var(--gold)}
 .actions{justify-content:center;margin:clamp(16px,3.1vh,32px) 0 10px;gap:14px}
 .actions a{border:1px solid #fff7;border-radius:99px;min-height:54px;padding:0 25px;background:#1d3230;font-size:16px;gap:10px}
 .actions .primary{background:var(--gold);border-color:var(--gold);color:#162e2b}
 .primary svg{stroke-width:2}
-.browse{margin:auto;min-height:44px;width:max-content;color:#dae2d9;font-size:13px}
-.browse svg{width:17px}
-.browse:hover,#visit:hover,.line a:hover,footer a:hover{text-decoration:underline;text-underline-offset:4px}
-#gallery{min-height:100svh;max-width:1510px;margin:auto;padding:clamp(28px,5vw,80px) 5vw 20px}
+
+#visit:hover,.line a:hover,footer a:hover{text-decoration:underline;text-underline-offset:4px}
+#gallery:not(.active),#gallery.active+.hero{display:none}
+#gallery,.details{max-width:1510px;margin:auto;padding:clamp(24px,4vw,60px) 5vw 20px}
+#gallery{outline:none}
+.details nav{justify-content:center}
+.details nav a{min-height:44px;gap:12px}
 .line{gap:12px}
 .line a,footer a{flex-shrink:0;min-height:44px}
 h2{font-size:clamp(30px,4vw,56px);text-wrap:balance}
@@ -65,26 +68,26 @@ footer{margin-top:32px;border-top:1px solid var(--edge);padding:22px 0;gap:4%;fo
 footer p{max-width:80ch}
 @media(min-aspect-ratio:2/1){picture{height:94%}picture img{object-position:50% 71%}.hero:before{background:linear-gradient(#0d21359f,transparent 23%,transparent 43%,#102120eb 85%,#102120 94%)}}
 @media(max-aspect-ratio:3/4){picture{height:100%}picture img{object-position:center 60%}.hero:before{background:linear-gradient(#091e34a6,transparent 25%,transparent 51%,#10212068 61%,#102120f0 86%,#102120)}}
-@media(max-width:860px){.album{grid-template-columns:1fr;gap:12px}.album article{display:grid;grid-template-columns:1fr auto;align-items:center}.album article .line{grid-column:1/-1}h3{margin:0;font-size:clamp(23px,6vw,34px)}#visit{margin:0;gap:6px}#strip{gap:4px}#strip button{padding:2px}.intro{padding-bottom:max(24px,env(safe-area-inset-bottom))}}
+@media(max-width:860px){.album{grid-template-columns:1fr;gap:12px}.album article{display:grid;grid-template-columns:1fr auto;align-items:center}.album article .line{grid-column:1/-1}h3{margin:0;font-size:clamp(23px,6vw,34px)}#visit{margin:0;gap:6px}#strip{gap:4px}#strip button{padding:2px}}
 @media(max-width:610px){
  header{padding: max(20px,env(safe-area-inset-top)) 16px 12px}
  .brand{font-size:21px;gap:7px}.brand span{font-size:8px;letter-spacing:1.2px}.brand svg{height:40px;width:32px}
  nav{gap:6px}header button{font-size:13px;padding:0 12px;gap:7px}
  h1{font-size:clamp(36px,min(12.25vw,6.65svh),66px);letter-spacing:-.04em}h1 em{display:block}
  .actions{gap:9px;margin:22px 0 8px}.actions a{font-size:14px;padding:0 16px;min-height:50px;gap:7px}
- .intro{padding:30vh 8px max(14px,env(safe-area-inset-bottom))}
+ .intro{padding:24vh 8px max(6svh,env(safe-area-inset-bottom),24px)}
  .album{margin:16px auto 10px}#strip{grid-template-columns:repeat(3,1fr);gap:6px}
- #gallery{padding-left:16px;padding-right:16px}footer{flex-direction:column;align-items:flex-start;gap:10px;margin-top:22px}
+ #gallery,.details{padding-left:16px;padding-right:16px}footer{flex-direction:column;align-items:flex-start;gap:10px;margin-top:22px}
 }
 @media(max-width:365px){#share span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.actions a{font-size:13px;padding:0 11px}.actions{gap:6px}}
 @media(max-height:560px) and (orientation:landscape){
  header{padding:10px 3vw 0}.brand svg{width:30px;height:36px}.brand{font-size:19px}.brand span{font-size:8px}
  .intro{padding:9vh 8px max(12px,env(safe-area-inset-bottom))}h1{font-size:clamp(26px,8.2vh,41px)}h1 em{display:inline}
- .actions{display:inline-flex;margin:10px 4px 0;gap:7px;vertical-align:middle}.actions a,.browse{min-height:42px;font-size:13px;padding:0 14px}
- .browse{display:inline-flex;vertical-align:middle;margin-top:10px;padding:0 6px}
+ .actions{display:inline-flex;margin:10px 4px 0;gap:7px;vertical-align:middle}.actions a{min-height:44px;font-size:13px;padding:0 14px}
+
  picture{height:89%}picture img{object-position:50% 73%}.hero:before{background:linear-gradient(#0c253a9a,transparent 26%,transparent 46%,#102120c9 74%,#102120 89%)}
 }
-@media(max-height:620px) and (orientation:portrait){picture img{object-position:50% 77%}.intro{padding-bottom:6px}.actions{margin:15px 0 4px}}
+@media(max-height:620px) and (orientation:portrait){picture img{object-position:50% 77%}.intro{padding-bottom:max(22px,env(safe-area-inset-bottom))}.actions{margin:15px 0 4px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 #share{min-width:44px;min-height:44px;background:#0866df;color:white;border-color:#ffffffb0;box-shadow:0 2px 7px #051c3440;backdrop-filter:none}
 #share svg{width:26px;height:26px}

@@ -1,6 +1,6 @@
 # Sacrifice Valley Cathedral
 
-[**Explore the cathedral**](https://yoleeescuadra.github.io/sacrifice-valley-cathedral/) · [Guided tour](https://yoleeescuadra.github.io/sacrifice-valley-cathedral/walk.html?tour=1) · [Gallery](https://yoleeescuadra.github.io/sacrifice-valley-cathedral/#gallery)
+[**Explore the cathedral**](https://yoleeescuadra.github.io/sacrifice-valley-cathedral/) · [Guided tour](https://yoleeescuadra.github.io/sacrifice-valley-cathedral/walk.html?tour=1)
 
 [**Nature’s Basilica and the mausoleum of Sta. Maria Virginia**](https://yoleeescuadra.github.io/sacrifice-valley-cathedral/natures-basilica.html)
 
@@ -8,7 +8,7 @@ The Basilica link starts a guided walk past the shrines to the mausoleum. On foo
 
 ![A view across the courtyard of Sacrifice Valley Cathedral](gallery/social.jpg)
 
-Visit the circular church in Bataan, Philippines. Choose **Start 3D tour** for a guided visit through the blue gate, or **Go inside** to start on foot in the sanctuary. The home gallery opens any of the nine locations in 3D.
+Visit the circular church in Bataan, Philippines. Choose **Start 3D tour** for a guided visit through the blue gate, or **Go inside** to start on foot in the sanctuary.
 
 Swipe to look around. Tap the forward arrow for one step, or hold it to walk and slide sideways to steer. Lift your finger to stop. Under **•••** you can choose the walking pad or **Fly**. In flight, use + or − to change altitude. Tap **Walk** to return to the ground.
 
@@ -29,7 +29,7 @@ On foot, tap a statue or the altar to walk closer. Tap again to stop walking. On
 | M, H, R | Mute or unmute, hide controls, return to the cathedral |
 | ? or Esc | Show help or close a panel |
 
-The 3D scene requires WebGL 2. The gallery works without 3D support. All resources are served from this repository. To run locally, serve the repository root with a static HTTP server.
+The 3D scene requires WebGL 2. If 3D fails to load, select **Gallery** to see still views of the Cathedral. All resources are served from this repository. To run locally, serve the repository root with a static HTTP server.
 
 ## Reconstruction
 
