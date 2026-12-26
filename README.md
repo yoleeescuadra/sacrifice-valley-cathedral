@@ -4,7 +4,7 @@
 
 [**Nature’s Basilica and the mausoleum of Sta. Maria Virginia**](https://yoleeescuadra.github.io/sacrifice-valley-cathedral/natures-basilica.html)
 
-The Basilica link starts a guided walk past the shrines to the mausoleum. On foot, follow the arrow and green signs or tap the destination to walk there automatically. Tap again or move to stop. The shortened route leaves through the cathedral’s front gate and follows the village street and uphill left fork past roadside Mary to the clearing. Distances follow the path in the 3D world. **Share** opens the link and QR code for your current location. Direct visits may need a tap before music starts.
+The Basilica link starts a guided walk past the shrines to the mausoleum. You can also [start at the Lourdes steps](https://yoleeescuadra.github.io/sacrifice-valley-cathedral/natures-basilica.html#lourdes). On foot, follow the arrow and green signs or tap the destination to walk there automatically. Tap again or move to stop. The shortened route leaves through the cathedral’s front gate and follows the village street and uphill left fork past roadside Mary to the clearing. Distances follow the path in the 3D world. **Share** gives you the link and QR code for the Cathedral or Basilica entrance.
 
 ![A view across the courtyard of Sacrifice Valley Cathedral](gallery/social.jpg)
 
@@ -12,9 +12,9 @@ Visit the circular church in Bataan, Philippines. Choose **Start 3D tour** for a
 
 Swipe to look around. Tap the forward arrow for one step, or hold it to walk and slide sideways to steer. Lift your finger to stop. Under **•••** you can choose the walking pad or **Fly**. In flight, use + or − to change altitude. Tap **Walk** to return to the ground.
 
-Tap **Pause** to look around during a tour and **Resume** to continue. The cathedral tour ends on foot near the altar. “A Quiet Prayer” begins on piano and cello when you enter. Tap the speaker to mute. This browser remembers your choice.
+Tap **Pause** to look around during a tour and **Resume** to continue. The cathedral tour ends on foot near the altar. Tap the speaker to turn “A Quiet Prayer” on or off. Direct visits may need a tap before music starts.
 
-On foot, tap a statue or the altar to walk closer. Tap again to stop walking. Once you reach a figure, swipe to explore the others. **Back** restores your view. Choose **Pray** for a quiet moment at the altar, then tap anywhere to return.
+At the Cathedral, tap a statue or the altar while on foot to walk closer. Tap again to stop walking. Once you reach a figure, swipe to explore the others. **Back** restores your view. At the sanctuary, Adoration Chapel or a Basilica prayer stop, choose **Pray** for a quiet moment, then tap anywhere to return.
 
 | Keyboard | Action |
 | --- | --- |
@@ -24,12 +24,12 @@ On foot, tap a statue or the altar to walk closer. Tap again to stop walking. On
 | F, then Q or E in flight | Switch between walking and flight, descend or climb |
 | Space | Start, pause or resume the tour when the scene has focus |
 | 1–9 | Select a viewpoint. From the sanctuary, 7 opens the aisle angel. |
-| P | Enter or leave prayer in the sanctuary |
-| Left and right arrows, Esc | Browse statues, return to your view |
-| M, H, R | Mute or unmute, hide controls, return to the cathedral |
+| P | Enter or leave prayer where available |
+| Left and right arrows, Esc | Browse Cathedral statues, return to your view |
+| M, H, R | Toggle music, hide controls, reset the view at your current site |
 | ? or Esc | Show help or close a panel |
 
-The 3D scene requires WebGL 2. If 3D fails to load, select **Gallery** to see still views of the Cathedral. All resources are served from this repository. To run locally, serve the repository root with a static HTTP server.
+The 3D scene requires WebGL 2. If a download fails, choose **Retry** after reconnecting or **Back** to return to the start. All resources are served from this repository. To run locally, serve the repository root with a static HTTP server.
 
 ## Reconstruction
 
@@ -39,7 +39,7 @@ The figure of God the Father above the dove follows Judgefloro’s [closer photo
 
 The path between the cathedral and Nature’s Basilica is an interpretation. The outdoor tour follows the filmed order of the shrines. The [historical aerial view](https://delcarmen-r11.blogspot.com/2010/08/natures-basilica.html) guided the spacing. A [church account](https://mahalnaingkong.blogspot.com/2011/09/life-of-st-maria-virginia-english.html) describes 17 Marian images. Distances, inscriptions, faces and obscured details are estimates. The last turn into the mausoleum extends beyond the filmed route. The hillside shrines, statues, terraces, chapel and marble tomb are modeled from visual references. Their dimensions and arrangement are approximate. The two wall pictures are taken from a supplied interior view. The medallion on the tomb uses a separate portrait of Sta. Maria Virginia.
 
-Exterior footage informed the model. The [historical photographs on Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Church_of_the_Most_Holy_Trinity_and_Nature%27s_Basilica_(Sacrifice_Valley,_Dinalupihan,_Bataan)) informed the gates, tower and interior. The geometry is modeled by eye. Dimensions, interior furnishings, terrain and the connecting road are estimates. The houses, bell tower and altar platform are scenery. The gallery shows renders of this reconstruction.
+Exterior footage informed the model. The [historical photographs on Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Church_of_the_Most_Holy_Trinity_and_Nature%27s_Basilica_(Sacrifice_Valley,_Dinalupihan,_Bataan)) informed the gates, tower and interior. The geometry is modeled by eye. Dimensions, interior furnishings, terrain and the connecting road are estimates. The houses, bell tower and altar platform are scenery.
 
 ## Credits
 

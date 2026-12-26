@@ -19,10 +19,9 @@
 <meta property="og:image:alt" content="Sacrifice Valley Cathedral in the wooded hills of Bataan, rendered in 3D">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://yoleeescuadra.github.io/sacrifice-valley-cathedral/gallery/social.jpg">
-<link rel="stylesheet" href="home.css?v=fcd123d5887e">
-<noscript><style>#gallery:not(.active){display:block}.hero,#gallery .album,#gallery .line a{display:none}#gallery nav a{min-height:44px}</style></noscript>
-<script defer src="share.js?v=9b18a842d191"></script>
-<script defer src="home.js?v=89829cf6d621"></script>
+<link rel="stylesheet" href="home.css?v=c75894e34920">
+<noscript><style>.actions,.details nav{display:none}</style></noscript>
+<script defer src="home.js?v=85511addc469"></script>
 </head>
 <body>
 <svg style="display:none" aria-hidden="true"><defs>
@@ -31,19 +30,6 @@
  <symbol id="playIcon" viewBox="0 0 24 24"><path d="M6 4v16l14-8z"/></symbol>
 <symbol id="shareIcon" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M22 10.5a1 1 0 0 1 0 1.6l-8.1 6.7a1 1 0 0 1-1.65-.78v-3.3c-4.48.1-7.41 1.75-9.78 4.95-.36.49-1.13.19-1.06-.43C2.1 12.26 5.48 8.1 12.25 7.62v-3.4a1 1 0 0 1 1.65-.76Z"/></symbol></defs></svg>
 <main>
- <section id="gallery" tabindex="-1" aria-labelledby="gallery-title">
-   <div class="line"><h2 id="gallery-title">Gallery</h2><a href="#home">← Home</a></div>
-   <div class="album">
-    <div class="frame"><img id="photo" width="1280" height="720" alt="Cathedral with a white bell tower and a blue cupola" decoding="async"></div>
-    <article>
-     <div class="line"><span class="count" id="count">01 / 09</span><div class="arrows"><button id="prev" aria-label="Previous view">←</button><button id="next" aria-label="Next view">→</button></div></div>
-     <h3 id="viewName" aria-live="polite" aria-atomic="true">Cathedral</h3>
-     <a id="visit" href="walk.html?view=cathedral"><span>Open in 3D</span> ↗</a>
-    </article>
-   </div>
-   <nav id="strip" aria-label="Choose a view"></nav>
-   <noscript><nav style="flex-wrap:wrap"><a href="gallery/cathedral.webp">Cathedral</a><a href="gallery/steps.webp">Entrance</a><a href="gallery/sanctuary.webp">Sanctuary</a><a href="gallery/angel.webp">Angel</a><a href="gallery/shrine.webp">Side shrine</a><a href="gallery/santiago.webp">Santiago</a><a href="gallery/dome.webp">Dome</a><a href="gallery/bridge.webp">Bridge</a><a href="gallery/cross.webp">Pietà</a></nav></noscript>
- </section>
  <section class="hero" id="home" aria-labelledby="title">
   <picture>
     <source type="image/avif" media="(max-aspect-ratio: 3/4)" srcset="gallery/entry-tall.avif">
@@ -58,7 +44,7 @@
     const prepare=()=>{
      if(document.hidden||location.hash||document.documentElement.classList.contains('visiting'))return;
      const warm=document.createElement('link');
-     warm.rel='modulepreload';warm.href='scene/valley.js?v=ab9aae8df5bc';warm.fetchPriority='low';
+     warm.rel='modulepreload';warm.href='scene/valley.js?v=197f85f94b7d';warm.fetchPriority='low';
      document.head.append(warm)
     };
     // Let the first screen get its image and controls ahead of the tour.
@@ -71,11 +57,12 @@
   <header>
     <div class="brand"><svg aria-hidden="true"><use href="#mark"/></svg><div>Hermosa<span>Bataan, Philippines</span></div></div>
     <nav>
-      <button id="share" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#shareIcon"/></svg><span>Share</span></button>
+      <button id="share" hidden aria-haspopup="dialog"><svg aria-hidden="true"><use href="#shareIcon"/></svg><span>Share</span></button>
     </nav>
   </header>
   <div class="intro">
    <h1 id="title">Sacrifice Valley <em>Cathedral</em></h1>
+   <noscript><p>Enable JavaScript to visit in 3D.</p></noscript>
    <div class="actions">
     <a class="primary" data-walk href="walk.html?tour=1"><svg aria-hidden="true"><use href="#playIcon"/></svg><span>Start 3D tour</span></a>
     <a data-walk href="walk.html?view=sanctuary"><svg aria-hidden="true"><use href="#walkIcon"/></svg><span>Go inside</span></a>
@@ -92,6 +79,10 @@
    </footer>
  </div>
 </main>
+<section id="visitRecovery" hidden aria-label="Visit options">
+ <div><h2>Sacrifice Valley Cathedral</h2><p id="visitMessage" role="status"></p></div>
+ <nav><button type="button" id="visitBack">Back</button><button type="button" id="visitRetry">Retry</button></nav>
+</section>
 <dialog id="send" aria-labelledby="cta">
  <section>
   <button id="dismiss" aria-label="Close">×</button><h2 id="cta">Share this visit</h2>
@@ -102,4 +93,5 @@
   <div id="copied" role="status"></div>
  </section>
 </dialog>
+<script async src="share.js?v=8f0c89e0a2ec"></script>
 </body></html>
