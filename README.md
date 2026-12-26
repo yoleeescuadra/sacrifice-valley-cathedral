@@ -22,7 +22,7 @@ Swipe to look around. On foot, tap or click a spot on the ground to walk there. 
 
 Under **•••**, choose **Step arrow** or **Walking pad** for extra control. Choose the checked option again to hide it. Tap the arrow for one step, or hold it to walk and slide sideways to steer. For an aerial view, choose **Fly** and use + or − to change altitude. Tap **Walk** to return to the ground.
 
-Tap **Pause** to look around during a tour and **Resume** to continue. The cathedral tour ends on foot near the altar. Tap the speaker to turn “A Quiet Prayer” on or off. Direct visits may need a tap before music starts.
+Tap **Pause** to look around during a tour and **Resume** to continue. The cathedral tour ends on foot near the altar. The music follows your walk. The Cathedral plays “A Quiet Prayer”, Nature’s Basilica plays “Under Her Mantle” and Calvary plays “A Contrite Heart”. The speaker mutes all three. A direct visit may need a tap before music starts.
 
 At the Cathedral, tap a statue or the altar while on foot to walk closer. Tap again to stop walking. Once you reach a figure, swipe to explore the others. **Back** restores your view. At the sanctuary, Adoration Chapel, a Basilica prayer stop or a Calvary station, choose **Pray** for a quiet moment, then tap anywhere to return.
 
