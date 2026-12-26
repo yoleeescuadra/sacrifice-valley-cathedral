@@ -44,7 +44,7 @@
     const prepare=()=>{
      if(document.hidden||location.hash||document.documentElement.classList.contains('visiting'))return;
      const warm=document.createElement('link');
-     warm.rel='modulepreload';warm.href='scene/valley.js?v=bbadf27aef9e';warm.fetchPriority='low';
+     warm.rel='modulepreload';warm.href='scene/valley.js?v=d3e099a97365';warm.fetchPriority='low';
      document.head.append(warm)
     };
     // Let the first screen get its image and controls ahead of the tour.
@@ -86,12 +86,12 @@
 <dialog id="send" aria-labelledby="cta">
  <section>
   <button id="dismiss" aria-label="Close">×</button><h2 id="cta">Share this visit</h2>
-  <img alt="QR code" src="cathedral-qr.png" width="176" height="176" loading="lazy">
+  <img alt="QR code" width="176" height="176">
   <input id="link" readonly aria-label="Cathedral link" dir="ltr">
   <div><button id="copy">Copy link</button><button id="native" hidden>Share via app</button></div>
   <a id="qr" href="cathedral-qr.png" download="Sacrifice-Valley-Cathedral-QR.png">Download QR code</a>
   <div id="copied" role="status"></div>
  </section>
 </dialog>
-<script async src="share.js?v=8f0c89e0a2ec"></script>
+<script async src="share.js?v=58803fb5edb0"></script>
 </body></html>

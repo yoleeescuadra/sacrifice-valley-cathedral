@@ -4,7 +4,9 @@
 
 [**Nature’s Basilica and the mausoleum of Sta. Maria Virginia**](https://yoleeescuadra.github.io/sacrifice-valley-cathedral/natures-basilica.html)
 
-The Basilica link starts a guided walk past the shrines to the mausoleum. You can also [start at the Lourdes steps](https://yoleeescuadra.github.io/sacrifice-valley-cathedral/natures-basilica.html#lourdes). On foot, follow the arrow and green signs or tap the destination to walk there automatically. Tap again or move to stop. The shortened route leaves through the cathedral’s front gate and follows the village street and uphill left fork past roadside Mary to the clearing. Distances follow the path in the 3D world. **Share** gives you the link and QR code for the Cathedral or Basilica entrance.
+The Basilica link starts a guided walk past the shrines to the mausoleum. You can also [start at the Lourdes steps](https://yoleeescuadra.github.io/sacrifice-valley-cathedral/natures-basilica.html#lourdes). On foot, follow the green signs or tap the destination to walk there automatically. Tap again or move to stop. The shortened route leaves through the cathedral’s front gate and follows the village street and uphill left fork past roadside Mary to the clearing. Distances follow the path in the 3D world.
+
+In 3D, **Share** captures your viewpoint. The link and QR code open at the same spot, direction and zoom, ready to explore. Screen shape affects how much of the scene fits around the edges. The home page still shares the main entrance.
 
 ![A view across the courtyard of Sacrifice Valley Cathedral](gallery/social.jpg)
 
@@ -12,7 +14,7 @@ Visit the circular church in Bataan, Philippines. Choose **Start 3D tour** for a
 
 Swipe to look around. On foot, tap or click a spot on the ground to walk there. Tap another spot to change direction. Drag or choose **Stop** to stop walking. A double-tap still zooms in.
 
-Tap the forward arrow for one step, or hold it to walk and slide sideways to steer. Lift your finger to stop. Under **•••** you can choose the walking pad or **Fly**. In flight, use + or − to change altitude. Tap **Walk** to return to the ground.
+Under **•••**, choose **Step arrow** or **Walking pad** for extra control. Choose the checked option again to hide it. Tap the arrow for one step, or hold it to walk and slide sideways to steer. For an aerial view, choose **Fly** and use + or − to change altitude. Tap **Walk** to return to the ground.
 
 Tap **Pause** to look around during a tour and **Resume** to continue. The cathedral tour ends on foot near the altar. Tap the speaker to turn “A Quiet Prayer” on or off. Direct visits may need a tap before music starts.
 
