@@ -10,7 +10,9 @@ The Basilica link starts a guided walk past the shrines to the mausoleum. You ca
 
 Visit the circular church in Bataan, Philippines. Choose **Start 3D tour** for a guided visit through the blue gate, or **Go inside** to start on foot in the sanctuary.
 
-Swipe to look around. Tap the forward arrow for one step, or hold it to walk and slide sideways to steer. Lift your finger to stop. Under **•••** you can choose the walking pad or **Fly**. In flight, use + or − to change altitude. Tap **Walk** to return to the ground.
+Swipe to look around. On foot, tap or click a spot on the ground to walk there. Tap another spot to change direction. Drag or choose **Stop** to stop walking. A double-tap still zooms in.
+
+Tap the forward arrow for one step, or hold it to walk and slide sideways to steer. Lift your finger to stop. Under **•••** you can choose the walking pad or **Fly**. In flight, use + or − to change altitude. Tap **Walk** to return to the ground.
 
 Tap **Pause** to look around during a tour and **Resume** to continue. The cathedral tour ends on foot near the altar. Tap the speaker to turn “A Quiet Prayer” on or off. Direct visits may need a tap before music starts.
 
