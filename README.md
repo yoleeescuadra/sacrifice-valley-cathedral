@@ -6,6 +6,12 @@
 
 The Basilica link starts a guided walk past the shrines to the mausoleum. You can also [start at the Lourdes steps](https://yoleeescuadra.github.io/sacrifice-valley-cathedral/natures-basilica.html#lourdes). On foot, follow the green signs or tap the destination to walk there automatically. Tap again or move to stop. The shortened route leaves through the cathedral’s front gate and follows the village street and uphill left fork past roadside Mary to the clearing. Distances follow the path in the 3D world.
 
+[**Calvary · Stations of the Cross**](https://yoleeescuadra.github.io/sacrifice-valley-cathedral/calvary.html)
+
+Take the right branch from the Cathedral or start directly at the entrance steps. Follow the fourteen stations to the white gated tomb at Station XIV, then descend the broad stairs and follow the road back to the starting steps. You can [open Station XII](https://yoleeescuadra.github.io/sacrifice-valley-cathedral/calvary.html#12) or change the number from 1 to 14. The separate crosses at the entrance are a landmark. Station XII shows three bare white crosses as filmed. The route follows a drone recording and the village approach follows street-level footage. Holy Week processions in 2015 and 2024 informed the sculptures, including the scene behind the covering at Station XI. This interpretation combines views from different years and omits construction clutter and wire barriers around the sculptures. Grades, spacing, faces and obscured details are estimates.
+
+**Continue** on the home page reopens your last walking view on this device. The browser remembers one location locally when you leave. Prayer sessions and running tours are excluded.
+
 In 3D, **Share** captures your viewpoint. The link and QR code open at the same spot, direction and zoom, ready to explore. Screen shape affects how much of the scene fits around the edges. The home page still shares the main entrance.
 
 ![A view across the courtyard of Sacrifice Valley Cathedral](gallery/social.jpg)
@@ -18,7 +24,7 @@ Under **•••**, choose **Step arrow** or **Walking pad** for extra control.
 
 Tap **Pause** to look around during a tour and **Resume** to continue. The cathedral tour ends on foot near the altar. Tap the speaker to turn “A Quiet Prayer” on or off. Direct visits may need a tap before music starts.
 
-At the Cathedral, tap a statue or the altar while on foot to walk closer. Tap again to stop walking. Once you reach a figure, swipe to explore the others. **Back** restores your view. At the sanctuary, Adoration Chapel or a Basilica prayer stop, choose **Pray** for a quiet moment, then tap anywhere to return.
+At the Cathedral, tap a statue or the altar while on foot to walk closer. Tap again to stop walking. Once you reach a figure, swipe to explore the others. **Back** restores your view. At the sanctuary, Adoration Chapel, a Basilica prayer stop or a Calvary station, choose **Pray** for a quiet moment, then tap anywhere to return.
 
 | Keyboard | Action |
 | --- | --- |
@@ -37,7 +43,7 @@ The 3D scene requires WebGL 2. If a download fails, choose **Retry** after recon
 
 ## Reconstruction
 
-On a phone, pinch or double-tap to study a face or the folds of a robe. The 1× control resets the zoom. The figures are individually modeled interpretations of the painted statues in Judgefloro’s April 2016 photographs. Facial features, inscriptions, the objects in some hands and exact positions are estimates where the photographs are unclear.
+On a phone, pinch or double-tap to study a face or the folds of a robe. The 1× control resets the zoom. The Cathedral figures are individually modeled interpretations of the painted statues in Judgefloro’s April 2016 photographs. Facial features, inscriptions, the objects in some hands and exact positions are estimates where the photographs are unclear.
 
 The figure of God the Father above the dove follows Judgefloro’s [closer photograph](https://commons.wikimedia.org/wiki/File:01088jfHighway_Churches_Olongapo_Hermosa_Dinalupihan_Bataan_Landmarksfvf_06.JPG) and [wider view of the altar](https://commons.wikimedia.org/wiki/File:01088jfHighway_Churches_Olongapo_Hermosa_Dinalupihan_Bataan_Landmarksfvf_03.JPG). The photographs show the placement, raised arms and broad sleeves. The face, fingers and individual folds are artistic interpretations.
 

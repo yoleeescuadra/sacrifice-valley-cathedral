@@ -48,7 +48,11 @@ footer a{flex-shrink:0;min-height:44px}
 .details nav{justify-content:center}
 .details nav a{min-height:44px;gap:12px}
 p{color:#d1dcd5}
-#share[hidden],#visitRecovery[hidden]{display:none}
+#share[hidden],#visitRecovery[hidden],#continueWalk[hidden]{display:none}
+#continueWalk{width:fit-content;min-height:44px;margin:auto;gap:7px;color:var(--gold);font-size:14px;font-weight:600}
+#continueWalk svg{width:18px;height:18px}
+#continueWalk:hover span{text-decoration:underline}
+@media(max-height:560px) and (orientation:landscape){#continueWalk{display:inline-flex;vertical-align:middle;margin:10px 4px 0}}
 #visitRecovery{position:fixed;z-index:12;inset:auto 0 max(18px,env(safe-area-inset-bottom));display:grid;justify-items:center;text-align:center;pointer-events:none}
 #visitRecovery div{display:none}
 #visitRecovery.failed{inset:0;align-content:center;padding:16px;background:linear-gradient(#0c2226bc,#0c2226ed),var(--cover) center/cover,#132725;pointer-events:auto}
