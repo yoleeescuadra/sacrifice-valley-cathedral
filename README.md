@@ -39,7 +39,9 @@ At the Cathedral, tap a statue or the altar while on foot to walk closer. Tap ag
 | M, H, R | Toggle music, hide controls, reset the view at your current site |
 | ? or Esc | Show help or close a panel |
 
-The 3D scene requires WebGL 2. If a download fails, choose **Retry** after reconnecting or **Back** to return to the start. All resources are served from this repository. To run locally, serve the repository root with a static HTTP server.
+The 3D scene requires WebGL 2. If a download fails, choose **Retry** after reconnecting or **Back** to return to the start. All scene resources are served from this repository. To run locally, serve the repository root with a static HTTP server.
+
+The published site uses optional daily visit counts through Google Apps Script. [Privacy and opt-out](https://yoleeescuadra.github.io/sacrifice-valley-cathedral/privacy.html) explains the totals, local browser settings and network requests. Local builds skip counting.
 
 ## Reconstruction
 
