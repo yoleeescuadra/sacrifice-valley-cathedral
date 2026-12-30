@@ -19,9 +19,9 @@
 <meta property="og:image:alt" content="Sacrifice Valley Cathedral in the wooded hills of Bataan, rendered in 3D">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://yoleeescuadra.github.io/sacrifice-valley-cathedral/gallery/social.jpg">
-<link rel="stylesheet" href="home.css?v=f38733cfec99">
+<link rel="stylesheet" href="home.css?v=e2ff64ee67ed">
 <noscript><style>.actions,.details nav{display:none}</style></noscript>
-<script defer src="home.js?v=460536073b49"></script>
+<script defer src="home.js?v=1be1acd9826c"></script>
 </head>
 <body>
 <svg style="display:none" aria-hidden="true"><defs>
@@ -44,7 +44,7 @@
     const prepare=()=>{
      if(document.hidden||location.hash||document.documentElement.classList.contains('visiting'))return;
      const warm=document.createElement('link');
-     warm.rel='modulepreload';warm.href='scene/valley.js?v=fa8ef070f6a9';warm.fetchPriority='low';
+     warm.rel='modulepreload';warm.href='scene/valley.js?v=b06653814959';warm.fetchPriority='low';
      document.head.append(warm)
     };
     // Let the first screen get its image and controls ahead of the tour.
@@ -64,7 +64,7 @@
    <h1 id="title">Sacrifice Valley <em>Cathedral</em></h1>
    <noscript><p>Enable JavaScript to visit in 3D.</p></noscript>
    <div class="actions">
-    <a class="primary" data-walk href="walk.html?tour=1"><svg aria-hidden="true"><use href="#playIcon"/></svg><span>Start 3D tour</span></a>
+    <a class="primary" data-walk href="walk.html?tour=1"><svg aria-hidden="true"><use href="#playIcon"/></svg><span>Guided tour</span></a>
     <a data-walk href="walk.html?view=sanctuary"><svg aria-hidden="true"><use href="#walkIcon"/></svg><span>Go inside</span></a>
    </div>
    <a data-walk id="continueWalk" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7M12 7v5l3 2"/></svg><span></span></a>
@@ -72,8 +72,8 @@
  </section>
  <div class="details">
    <nav aria-label="Other places in Sacrifice Valley">
-    <a href="natures-basilica.html">Nature’s Basilica ↗</a>
-    <a href="calvary.html">Calvary ↗</a>
+    <a href="natures-basilica.html">Nature’s Basilica <span aria-hidden="true">↗</span></a>
+    <a href="calvary.html">Calvary <span aria-hidden="true">↗</span></a>
    </nav>
    <footer>
     <p>Reconstructed from video and photos. Some details are approximate.</p>
@@ -88,12 +88,16 @@
 <dialog id="send" aria-labelledby="cta">
  <section>
   <button id="dismiss" aria-label="Close">×</button><h2 id="cta">Share this visit</h2>
-  <img alt="QR code" width="176" height="176">
-  <input id="link" readonly aria-label="Cathedral link" dir="ltr">
-  <div><button id="copy">Copy link</button><button id="native" hidden>Share via app</button></div>
-  <a id="qr" href="cathedral-qr.png" download="Sacrifice-Valley-Cathedral-QR.png">Download QR code</a>
+  <div><button id="native" hidden>Share via app</button><button id="copy">Copy link</button></div>
+  <input id="link" hidden readonly aria-label="Cathedral link" dir="ltr">
   <div id="copied" role="status"></div>
+  <details>
+   <summary>QR code</summary>
+   <div id="qrNotice" role="status"></div>
+   <img hidden alt="QR code" width="176" height="176">
+   <a id="qr" hidden download>Download QR code</a>
+  </details>
  </section>
 </dialog>
-<script async src="share.js?v=be2099ff8871"></script>
+<script async src="share.js?v=7b589503f7ca"></script>
 </body></html>

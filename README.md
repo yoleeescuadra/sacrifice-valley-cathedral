@@ -10,13 +10,13 @@ The Basilica link starts a guided walk past the shrines to the mausoleum. You ca
 
 Take the right branch from the Cathedral or start directly at the entrance steps. Pass the return stairs on your left, then continue along the road to the white steps leading to Station I. At Station XIV, walk through the open gates, pass either side of the stone table aligned with the doorway and take the rear steps up to a short wooded path. The main tour descends from the front terrace, turns onto the village road and follows it back to the white steps. You can [open Station XII](https://yoleeescuadra.github.io/sacrifice-valley-cathedral/calvary.html#12) or change the number from 1 to 14. The three white crosses seen from the entrance are Station XII. From the Pietà the path climbs to the tomb. The route follows a drone recording and the village approach follows street-level footage. Holy Week processions in 2015 and 2024 informed the sculptures, including the scene behind the covering at Station XI. This interpretation combines views from different years and omits construction clutter and the wire screens in front of the sculptures. Four broad steps lead to the narrow white flight with sloping concrete shoulders. A short flight leads up from Station V, and the return stairs narrow below the landing. The room and upper path follow a local description. Dimensions, stair counts, grades, faces and obscured details are estimates.
 
-**Continue** on the home page reopens your last walking view on this device. The browser remembers one location locally when you leave. Prayer sessions and running tours are excluded.
+**Continue** reopens your last walk or paused tour on this device, including a special edition you visited. The browser remembers one place locally. Prayer sessions are excluded.
 
 In 3D, **Share** captures your viewpoint. The link and QR code open at the same spot, direction and zoom, ready to explore. Screen shape affects how much of the scene fits around the edges. The home page still shares the main entrance.
 
 ![A view across the courtyard of Sacrifice Valley Cathedral](gallery/social.jpg)
 
-Visit the circular church in Bataan, Philippines. Choose **Start 3D tour** for a guided visit through the blue gate, or **Go inside** to start on foot in the sanctuary.
+Visit the circular church in Bataan, Philippines. Choose **Guided tour** for a guided visit through the blue gate, or **Go inside** to start on foot in the sanctuary.
 
 Swipe to look around. On foot, tap or click a spot on the ground to walk there. Tap another spot to change direction. Drag or choose **Stop** to stop walking. A double-tap still zooms in.
 
