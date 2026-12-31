@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#132725">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-title" content="Sacrifice Valley">
+<title>Save Sacrifice Valley</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="app-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#132725 radial-gradient(ellipse at 50% 27%,#27534e 0,#15312f 46%,#0c201f 94%);color:#fff9eb;font:16px/1.5 system-ui,sans-serif;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:max(env(safe-area-inset-top),22px) 18px max(env(safe-area-inset-bottom),22px);text-align:center}
+main{width:min(100%,340px)}
+img{display:block;margin:auto;border-radius:24%;box-shadow:0 0 0 1px #ffe2a463,0 10px 30px #091b1a80}
+h1{font:normal clamp(29px,9vw,37px)/1.15 Georgia,serif;margin:26px 0 9px;letter-spacing:-.02em}
+p{margin:0 auto;text-wrap:balance}
+#intro{color:#dfede5}
+#action{margin:25px auto 0}
+button{background:#ffe3a9;color:#132725;border:none;border-radius:32px;padding:14px 28px;min-height:52px;min-width:208px;cursor:pointer;font:650 17px/1.3 system-ui,sans-serif}
+#install svg{vertical-align:-4px;margin-right:9px}
+#saveSteps{max-width:300px;line-height:1.7}
+b{color:#ffe3a9}
+small,.copiedHome{display:block;font-size:14px;color:#cae0d6;margin:8px auto}
+#manual:not(:empty){margin-top:18px}
+.copyHome{margin-top:15px}
+#install:not([hidden]) + #manual button{background:transparent;color:#ffe3a9;border:1px solid #ffe3a980;margin-top:4px;min-height:44px;padding:9px 18px}
+input{width:95%;font:inherit;color:inherit;background:#102522;border:1px solid #ffffff50;border-radius:6px;padding:6px}
+a{display:inline-block;min-height:46px;padding:10px 18px;color:#ffe3a9;text-underline-offset:4px}
+footer{margin-top:28px}
+footer small{font-size:13px;margin:0 auto;color:#b4cdc5}
+@media(max-height:540px){img{width:58px;height:58px}h1{margin-top:12px}#action,footer{margin-top:10px}}
+@media(orientation:landscape) and (max-height:480px) and (min-width:590px){main{width:min(100%,720px);display:grid;grid-template-columns:1fr 1.15fr;align-items:center}h1{font-size:29px}#action{margin-top:0}footer{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<main>
+<header><img src="app-192.png" width="104" height="104" alt=""><h1>Sacrifice Valley</h1>
+<p id="intro">Add to Home Screen</p></header>
+<div id="action">
+<button hidden id="install"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H5v18h11v-7M9 18h3m7-14v8m-4-4h8"/></svg><span>Install</span></button>
+<div id="manual" aria-live="polite"></div>
+<noscript>Open the browser menu and choose Add to Home Screen.</noscript>
+</div>
+<footer><a href="./">Visit now</a><small>Internet required</small></footer>
+</main>
+<script>(()=>{function g(){const e=navigator.userAgent,s=/iPhone|iPod|iPad/i.test(e)||/Macintosh/.test(e)&&navigator.maxTouchPoints>1,l=/Android/i.test(e),n=/FBAN|FBAV|FB_IAB|FB4A|FBIOS|Messenger|Instagram|; wv\)/i.test(e),a=navigator.standalone||matchMedia("(display-mode: standalone)").matches,i=new URL("save.html",location.href).href;return{apple:s,android:l,embedded:n,standalone:a,page:i,phone:s||l||/Mobi/i.test(e)}}function S(e){if(e.startsWith("https://"))try{location.assign("intent://"+e.slice(8)+"#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url="+encodeURIComponent(e)+";end")}catch{}}function w(e,s,l=()=>{}){let n,a=!1,i=!e.apple&&!e.embedded&&typeof navigator.install=="function";function c(){a||(a=!0,n=null,s())}return addEventListener("beforeinstallprompt",t=>{t.preventDefault(),n=t,l()}),addEventListener("appinstalled",c),{get done(){return a},get available(){return!a&&!!(n||i)},async ask(){if(a)return!0;const t=n;n=null;try{if(t)return(await t.prompt()||await t.userChoice)?.outcome==="accepted"&&c(),!0;if(i)return await navigator.install(),c(),!0}catch(u){if(u?.name==="AbortError")return!0;t||(i=!1)}return!1}}}function k(e,{embedded:s,apple:l,android:n,page:a}){const i=l?"Safari":n?"Chrome":"your browser",c='<svg width="19" height="21" style="vertical-align:-4px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8H4v14h16V8h-4m-4 6V2m-4 4 4-4 4 4"/></svg>';let t;if(s?t="Tap <b>•••</b> at the top, then <b>Open in browser</b>.":l?t="Tap <b>"+c+" Share</b>, then <b>Add to Home Screen</b> and <b>Add</b>.<small>Share may be under •••.</small>":n?t="Tap <b>⋮</b> by the address bar, then <b>Install and create shortcut</b> → <b>Install</b>.<small>Some browsers say “Add to Home screen”.</small>":t="Look for <b>Install</b> in your browser menu.",e.innerHTML='<p id="saveSteps">'+t+"</p>",!s)return;e.insertAdjacentHTML("beforeend",'<button class="copyHome">Copy link</button><p role="status" class="copiedHome"></p><input hidden readonly aria-label="Save Sacrifice Valley link">');const u=e.querySelector(".copyHome"),f=e.querySelector("input"),v=e.querySelector(".copiedHome");f.value=a,u.onclick=async()=>{try{await navigator.clipboard.writeText(a),f.hidden=!0,u.textContent="Link copied",v.textContent="Paste in "+i+"."}catch{f.hidden=!1,f.focus(),f.select(),v.textContent="Copy the selected link and paste in "+i+"."}}}const r=g();if(r.standalone){location.replace("./");return}const d=document.getElementById("install"),m=document.getElementById("manual"),p=document.getElementById("intro"),y=r.embedded&&r.android;let b=!1;const o=w(r,()=>{try{localStorage.setItem("valley.homeOffer","1")}catch{}h()},h);function h(){if(o.done){d.hidden=!0,p.hidden=!0,m.textContent="Installation requested.";return}b||(d.hidden=!(y||o.available),d.querySelector("span").textContent=o.available?"Install":"Open in Chrome",p.textContent=r.embedded&&!o.available&&r.apple?"Open in Safari":"Add to Home Screen",o.available?m.replaceChildren():k(m,r))}d.onclick=async()=>{if(!(b||o.done)){if(!o.available&&y){S(r.page);return}b=!0,d.disabled=!0;try{await o.ask()}finally{b=!1,d.disabled=!1,h()}}},h()})();</script>
+</body>
+</html>
