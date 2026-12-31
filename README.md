@@ -14,8 +14,6 @@ Take the right branch from the Cathedral or start directly at the entrance steps
 
 In 3D, **Share** captures your viewpoint. The link and QR code open at the same spot, direction and zoom, ready to explore. Screen shape affects how much of the scene fits around the edges. The home page still shares the main entrance.
 
-Tap the arrow to step forward, or hold it to keep walking. The arrow goes away once you walk by tapping the ground. Choose **••• → Step arrow** to keep it on, or choose **Walking pad**. This browser remembers your choice.
-
 On a phone, open **••• → Add to Home Screen** during a walk to save Sacrifice Valley. The app needs an internet connection. Your phone may ask you to open the link in its browser first.
 
 ![A view across the courtyard of Sacrifice Valley Cathedral](gallery/social.jpg)
@@ -24,7 +22,9 @@ Visit the circular church in Bataan, Philippines. Choose **Guided tour** for a g
 
 Swipe to look around. On foot, tap or click a spot on the ground to walk there. Tap another spot to change direction. Drag or choose **Stop** to stop walking. A double-tap still zooms in.
 
-Under **•••**, choose **Step arrow** or **Walking pad** for extra control. Choose the checked option again to hide it. Tap the arrow for one step, or hold it to walk and slide sideways to steer. For an aerial view, choose **Fly** and use + or − to change altitude. Tap **Walk** to return to the ground.
+Tap the arrow to step forward, or hold it and slide sideways to steer. The arrow stays available after a ground tap whenever the path ahead is clear. Under **•••**, tap **Step arrow** to hide or restore it, or choose **Walking pad**. This browser remembers your choice.
+
+For an aerial view, choose **Fly** and use + or − to change altitude. Tap **Walk** to return to the ground.
 
 Tap **Pause** to look around during a tour and **Resume** to continue. The cathedral tour ends on foot near the altar. The music follows your walk. The Cathedral plays “A Quiet Prayer”, Nature’s Basilica plays “Under Her Mantle” and Calvary plays “A Contrite Heart”. The speaker mutes all three. A direct visit may need a tap before music starts.
 
