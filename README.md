@@ -14,6 +14,8 @@ Take the right branch from the Cathedral or start directly at the entrance steps
 
 In 3D, **Share** captures your viewpoint. The link and QR code open at the same spot, direction and zoom, ready to explore. Screen shape affects how much of the scene fits around the edges. The home page still shares the main entrance.
 
+On a phone, open **••• → Add to Home Screen** during a walk to save Sacrifice Valley. The app needs an internet connection. Your phone may ask you to open the link in its browser first.
+
 ![A view across the courtyard of Sacrifice Valley Cathedral](gallery/social.jpg)
 
 Visit the circular church in Bataan, Philippines. Choose **Guided tour** for a guided visit through the blue gate, or **Go inside** to start on foot in the sanctuary.
