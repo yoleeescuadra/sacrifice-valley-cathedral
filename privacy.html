@@ -37,13 +37,13 @@ button{font:inherit;font-weight:650;cursor:pointer;padding:12px 22px;background:
 <p>This browser remembers whether it has shown the home screen invitation. That setting stays on your device.</p>
 <h2>Network requests</h2>
 <p>GitHub Pages hosts the visit. When counting is on, Google Apps Script receives the totals. Like any web request, these connections expose network information such as your IP address to the service handling them.</p>
-<p>We skip counting when the browser signals Global Privacy Control, Do Not Track or Data Saver, or blocks the storage we need.</p>
+<p>We skip test visits and visits from browsers that report automation, signal Global Privacy Control, Do Not Track or Data Saver, or block the storage we need.</p>
 </main>
 <script>
 const statusText=document.getElementById('status'),button=document.querySelector('button');
 function refresh(toggle=false){
  try{
-  const off='sv.counts.off',blocked=navigator.globalPrivacyControl||navigator.doNotTrack==='1'||navigator.connection?.saveData;
+  const off='sv.counts.off',blocked=navigator.webdriver||sessionStorage.getItem('sv.qa')||navigator.globalPrivacyControl||navigator.doNotTrack==='1'||navigator.connection?.saveData;
   if(toggle){
    if(localStorage.getItem(off))localStorage.removeItem(off);
    else{
