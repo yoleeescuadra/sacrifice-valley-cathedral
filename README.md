@@ -14,7 +14,7 @@ Take the right branch from the Cathedral or start directly at the entrance steps
 
 In 3D, **Share** captures your viewpoint. The link and QR code open at the same spot, direction and zoom, ready to explore. Screen shape affects how much of the scene fits around the edges. The home page still shares the main entrance.
 
-On a phone, [save Sacrifice Valley](https://yoleeescuadra.github.io/sacrifice-valley-cathedral/save.html) or open **•••** during a walk and choose **Add to Home Screen** or **Save via Chrome**. If Facebook or Messenger keeps the page open, use its browser menu or copy the link to your browser. The shortcut opens Sacrifice Valley and requires an internet connection.
+On a phone, [install Sacrifice Valley](https://yoleeescuadra.github.io/sacrifice-valley-cathedral/save.html) or open **•••** during a walk and choose **Install app**. Follow your browser’s instructions to finish. If Facebook or Messenger keeps the page open, use its browser menu or copy the link to your browser. The app requires an internet connection.
 
 ![A view across the courtyard of Sacrifice Valley Cathedral](gallery/social.jpg)
 
